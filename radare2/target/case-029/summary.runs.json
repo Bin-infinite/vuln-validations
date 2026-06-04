@@ -1,0 +1,10 @@
+{
+  "file": "libr/util/str.c",
+  "function": "r_str_word_get0set",
+  "id": "case-029",
+  "runs": 4,
+  "sanitizers_detected": [
+    "ASan"
+  ],
+  "type": "Integer Overflow"
+}

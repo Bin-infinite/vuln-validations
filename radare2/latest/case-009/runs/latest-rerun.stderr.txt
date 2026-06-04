@@ -1,0 +1,80 @@
+../subprojects/sdb/src/ht.inc.c:20:26: runtime error: call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/include/sdb/sdb.h:336: note: sdb_hash defined here
+    #0 0x71835d11317e in hashfn /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:20:26
+    #1 0x71835d11317e in bucketfn /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:24:9
+    #2 0x71835d113736 in ht_pp_find_kv /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:307:31
+    #3 0x71835d1513c3 in sdb_const_get_len /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/sdb.c:236:24
+    #4 0x71835d1526b5 in sdb_get_len /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/sdb.c:290:22
+    #5 0x71835d1526b5 in sdb_get /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/sdb.c:295:9
+    #6 0x71835cee9f70 in r_print_format_internal /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:2032:29
+    #7 0x71835cf05dd2 in r_print_format2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:2944:9
+    #8 0x615c8f76484e in main /home/kery-qi/yf/radare2/latest-validation-output/case-009/pocs/pf2_hexpairs_overflow_harness.c:9:8
+    #9 0x71835c82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x71835c82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x615c8f68b374 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-009/build/pf2_hexpairs_overflow_harness.latest-rerun+0x2b374) (BuildId: 6746803fd1bb29daf18a75578f292fb2233601e8)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:20:26 
+../libr/util/format.c:1789:9: runtime error: signed integer overflow: 1 + 2147483647 cannot be represented in type 'int'
+    #0 0x71835cee906b in r_print_format_sizeof /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c
+    #1 0x71835ceeb64f in r_print_format_internal /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:2219:13
+    #2 0x71835cf05dd2 in r_print_format2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:2944:9
+    #3 0x615c8f76484e in main /home/kery-qi/yf/radare2/latest-validation-output/case-009/pocs/pf2_hexpairs_overflow_harness.c:9:8
+    #4 0x71835c82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x71835c82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x615c8f68b374 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-009/build/pf2_hexpairs_overflow_harness.latest-rerun+0x2b374) (BuildId: 6746803fd1bb29daf18a75578f292fb2233601e8)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/format.c:1789:9 
+=================================================================
+==1603701==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5030000000e2 at pc 0x71835cef9452 bp 0x7ffc7cedbc40 sp 0x7ffc7cedbc38
+READ of size 1 at 0x5030000000e2 thread T0
+    #0 0x71835cef9451 in r_print_format_hexpairs /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:928:18
+    #1 0x71835ceee230 in r_print_format_internal /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:2561:13
+    #2 0x71835cf05dd2 in r_print_format2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:2944:9
+    #3 0x615c8f76484e in main /home/kery-qi/yf/radare2/latest-validation-output/case-009/pocs/pf2_hexpairs_overflow_harness.c:9:8
+    #4 0x71835c82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x71835c82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x615c8f68b374 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-009/build/pf2_hexpairs_overflow_harness.latest-rerun+0x2b374) (BuildId: 6746803fd1bb29daf18a75578f292fb2233601e8)
+
+0x5030000000e2 is located 0 bytes after 18-byte region [0x5030000000d0,0x5030000000e2)
+allocated by thread T0 here:
+    #0 0x615c8f7263ad in calloc (/home/kery-qi/yf/radare2/latest-validation-output/case-009/build/pf2_hexpairs_overflow_harness.latest-rerun+0xc63ad) (BuildId: 6746803fd1bb29daf18a75578f292fb2233601e8)
+    #1 0x71835ceea2b6 in r_print_format_internal /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:2057:13
+    #2 0x71835cf05dd2 in r_print_format2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:2944:9
+    #3 0x615c8f76484e in main /home/kery-qi/yf/radare2/latest-validation-output/case-009/pocs/pf2_hexpairs_overflow_harness.c:9:8
+    #4 0x71835c82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x71835c82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x615c8f68b374 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-009/build/pf2_hexpairs_overflow_harness.latest-rerun+0x2b374) (BuildId: 6746803fd1bb29daf18a75578f292fb2233601e8)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/format.c:928:18 in r_print_format_hexpairs
+Shadow bytes around the buggy address:
+  0x502ffffffe00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502ffffffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x503000000000: fa fa 00 00 00 fa fa fa 00 00 00 00 fa fa fd fd
+=>0x503000000080: fd fd fa fa fd fd fd fd fa fa 00 00[02]fa fa fa
+  0x503000000100: fd fd fd fd fa fa fd fd fd fd fa fa fd fd fd fd
+  0x503000000180: fa fa fd fd fd fd fa fa fd fd fd fd fa fa fa fa
+  0x503000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1603701==ABORTING

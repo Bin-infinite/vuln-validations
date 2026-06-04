@@ -1,0 +1,33 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/artifacts",
+  "classification": {
+    "findings": [],
+    "sanitizer_detected": false,
+    "sanitizers": []
+  },
+  "command": [
+    "/home/kery-qi/yf/openjpeg/build/bin/opj_compress",
+    "--OutFor",
+    "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  ],
+  "cwd": "/home/kery-qi/yf/openjpeg",
+  "duration_seconds": 0.004472,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 1,
+  "finished_utc": "2026-06-03T17:33:57.059394+00:00",
+  "id": "case-006",
+  "input_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/inputs",
+  "output_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006",
+  "poc_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/pocs",
+  "started_utc": "2026-06-03T17:33:57.054922+00:00",
+  "stderr": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/runs/20260603T173357Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/runs/20260603T173357Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 10.0
+}

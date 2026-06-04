@@ -1,0 +1,25 @@
+harness: forcing gf_malloc(16) to fail at return address 0x71ba2b6710f1
+harness: naludmx_set_hevc_oinf returned -2
+
+=================================================================
+==618138==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0x71ba2c6fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x6090694c95d2 in gf_malloc /home/kery-qi/yf/gpac/row-validation-output/case-029/pocs/oinf_oom_harness.c:169
+    #2 0x71ba2b670d69 in naludmx_set_hevc_oinf /home/kery-qi/yf/gpac/src/filters/reframe_nalu.c:931
+    #3 0x6090694c9a01 in main /home/kery-qi/yf/gpac/row-validation-output/case-029/pocs/oinf_oom_harness.c:230
+
+Objects leaked above:
+0x503000001000 (32 bytes)
+
+Indirect leak of 48 byte(s) in 3 object(s) allocated from:
+    #0 0x71ba2c6fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x6090694c95d2 in gf_malloc /home/kery-qi/yf/gpac/row-validation-output/case-029/pocs/oinf_oom_harness.c:169
+
+Objects leaked above:
+0x502000000b50 (16 bytes)
+0x502000000b70 (16 bytes)
+0x502000000b90 (16 bytes)
+
+SUMMARY: AddressSanitizer: 80 byte(s) leaked in 4 allocation(s).

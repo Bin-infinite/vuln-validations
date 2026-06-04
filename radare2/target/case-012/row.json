@@ -1,0 +1,6 @@
+{
+  "file": "libr/io/p/io_dsc.c",
+  "function": "rebase_bytes_v2",
+  "id": "case-012",
+  "type": "Divide By Zero"
+}

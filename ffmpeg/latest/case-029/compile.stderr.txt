@@ -1,0 +1,10 @@
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:29: warning: 'parser_parse' is deprecated [-Wdeprecated-declarations]
+   70 |     return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
+      |                             ^
+/home/kery-qi/yf/ffmpeg-latest/libavcodec/avcodec.h:2783:5: note: 'parser_parse' has been explicitly marked deprecated here
+ 2783 |     attribute_deprecated
+      |     ^
+/home/kery-qi/yf/ffmpeg-latest/libavutil/attributes.h:131:49: note: expanded from macro 'attribute_deprecated'
+  131 | #    define attribute_deprecated __attribute__((deprecated))
+      |                                                 ^
+1 warning generated.

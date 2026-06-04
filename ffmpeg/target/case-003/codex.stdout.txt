@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+The PoC triggered UBSan signed integer overflow in `libavformat/hlsenc.c:parse_playlist` via the sanitizer-built `ffmpeg` executable, using validation mode `executable-poc`. Final gate passed with 2 captured sanitizer runs.
+
+`result.json`: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-003/result.json`

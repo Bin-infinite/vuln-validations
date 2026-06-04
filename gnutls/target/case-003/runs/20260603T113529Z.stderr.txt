@@ -1,0 +1,10 @@
+../../../../lib/accelerated/x86/hmac-x86-ssse3.c:297:2: runtime error: call to function x86_hmac_sha256_set_key through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/hmac-x86-ssse3.c:84: note: x86_hmac_sha256_set_key defined here
+    #0 0x7cc3d057c4e5 in wrap_x86_hmac_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/hmac-x86-ssse3.c:297
+    #1 0x7cc3d01ab0dc in _gnutls_mac_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:167
+    #2 0x7cc3d0252da8 in gnutls_hmac_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:801
+    #3 0x60d6da2443df in main /home/kery-qi/yf/gnutls/row-validation-output/case-003/pocs/hmac_null_text.c:22
+    #4 0x7cc3cf22a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x7cc3cf22a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x60d6da2441e4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-003/build/hmac_null_text+0x11e4) (BuildId: bc6388f6f8075acc47e5c71cb5ef8fc5c2efa4ce)
+

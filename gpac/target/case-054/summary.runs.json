@@ -1,0 +1,10 @@
+{
+  "file": "src/filters/reframe_mpgvid.c",
+  "function": "mpgviddmx_process",
+  "id": "case-054",
+  "runs": 4,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

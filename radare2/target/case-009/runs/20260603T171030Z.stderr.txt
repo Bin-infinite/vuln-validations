@@ -1,0 +1,40 @@
+../subprojects/sdb/src/ht.inc.c:20:26: runtime error: call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'
+../subprojects/sdb/include/sdb/sdb.h:336: note: sdb_hash defined here
+    #0 0x7b708ccc1bde in hashfn ../subprojects/sdb/src/ht.inc.c:20
+    #1 0x7b708ccc1bde in bucketfn ../subprojects/sdb/src/ht.inc.c:24
+    #2 0x7b708ccc2375 in ht_pp_find_kv ../subprojects/sdb/src/ht.inc.c:308
+    #3 0x7b708ccfed9d in sdb_const_get_len /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:236
+    #4 0x7b708ccfff85 in sdb_get_len /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:290
+    #5 0x7b708ccfff85 in sdb_get /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:295
+    #6 0x7b70842d64d2 in r_print_format_internal /home/kery-qi/yf/radare2/build/../libr/util/format2.c:2037
+    #7 0x7b70842f0072 in r_print_format2 /home/kery-qi/yf/radare2/build/../libr/util/format2.c:2898
+    #8 0x6433a8d85509 in main /home/kery-qi/yf/radare2/row-validation-output/case-009/pocs/pf2_hexpairs_overflow_harness.c:9
+    #9 0x7b708342a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x7b708342a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x6433a8d85224 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-009/build/pf2_hexpairs_overflow_harness+0x1224) (BuildId: b1555190c4f8eff22b1fe554f1c19d20e49cbc14)
+
+../libr/util/format.c:1710:9: runtime error: signed integer overflow: 1 + 2147483647 cannot be represented in type 'int'
+    #0 0x7b70842c210b in r_print_format_struct_size /home/kery-qi/yf/radare2/build/../libr/util/format.c
+    #1 0x7b70842d76d5 in r_print_format_internal /home/kery-qi/yf/radare2/build/../libr/util/format2.c:2208
+    #2 0x7b70842f0072 in r_print_format2 /home/kery-qi/yf/radare2/build/../libr/util/format2.c:2898
+    #3 0x6433a8d85509 in main /home/kery-qi/yf/radare2/row-validation-output/case-009/pocs/pf2_hexpairs_overflow_harness.c:9
+    #4 0x7b708342a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #5 0x7b708342a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #6 0x6433a8d85224 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-009/build/pf2_hexpairs_overflow_harness+0x1224) (BuildId: b1555190c4f8eff22b1fe554f1c19d20e49cbc14)
+
+../libr/util/format2.c:2532:8: runtime error: signed integer overflow: 1 + 2147483647 cannot be represented in type 'int'
+    #0 0x7b70842da397 in r_print_format_internal /home/kery-qi/yf/radare2/build/../libr/util/format2.c
+    #1 0x7b70842f0072 in r_print_format2 /home/kery-qi/yf/radare2/build/../libr/util/format2.c:2898
+    #2 0x6433a8d85509 in main /home/kery-qi/yf/radare2/row-validation-output/case-009/pocs/pf2_hexpairs_overflow_harness.c:9
+    #3 0x7b708342a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7b708342a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x6433a8d85224 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-009/build/pf2_hexpairs_overflow_harness+0x1224) (BuildId: b1555190c4f8eff22b1fe554f1c19d20e49cbc14)
+
+../libr/util/format2.c:2801:30: runtime error: signed integer overflow: -2147483648 - 1 cannot be represented in type 'int'
+    #0 0x7b70842dc63f in r_print_format_internal /home/kery-qi/yf/radare2/build/../libr/util/format2.c:2801
+    #1 0x7b70842f0072 in r_print_format2 /home/kery-qi/yf/radare2/build/../libr/util/format2.c:2898
+    #2 0x6433a8d85509 in main /home/kery-qi/yf/radare2/row-validation-output/case-009/pocs/pf2_hexpairs_overflow_harness.c:9
+    #3 0x7b708342a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7b708342a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x6433a8d85224 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-009/build/pf2_hexpairs_overflow_harness+0x1224) (BuildId: b1555190c4f8eff22b1fe554f1c19d20e49cbc14)
+

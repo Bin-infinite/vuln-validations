@@ -1,0 +1,9 @@
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:434:9: runtime error: call to function opj_j2k_setup_decoder through pointer to incorrect function type 'void (*)(void *, struct opj_dparameters *)'
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/j2k.c:6749: note: opj_j2k_setup_decoder defined here
+    #0 0x72b7dd50754e in opj_setup_decoder /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:434:9
+    #1 0x5e2d0e4a6af0 in main /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c:1492:14
+    #2 0x72b7dce2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x72b7dce2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e2d0e3c77c4 in _start (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x757c4) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:434:9 

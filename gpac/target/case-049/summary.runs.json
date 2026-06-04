@@ -1,0 +1,10 @@
+{
+  "file": "src/scenegraph/vrml_js.c",
+  "function": "gf_sg_script_to_node_field",
+  "id": "case-049",
+  "runs": 23,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Null Pointer Dereference"
+}

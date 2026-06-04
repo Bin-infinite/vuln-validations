@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/core/cmd_anal.inc.c",
+  "function": "cmd_anal_opcode_bits",
+  "harness": {
+    "harness_design_rationale": "not applicable",
+    "harness_evidence_role": "not applicable",
+    "harness_necessity": "not applicable",
+    "harness_used": "no",
+    "related_library": "/home/kery-qi/yf/radare2/build/libr/core/libr_core.so.6.0.0",
+    "related_library_entrypoint": "not applicable"
+  },
+  "id": "case-007",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-007",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-007/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-007/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-007/summary.zh.md"
+}

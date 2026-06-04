@@ -1,0 +1,8 @@
+utils/xml_bin_custom.c:556:53: runtime error: member access within null pointer of type 'GF_XMLNode' (aka 'struct _xml_node')
+    #0 0x76e501138e59 in gf_xml_parse_bit_sequence_bs /tmp/gpac-latest-wt/src/utils/xml_bin_custom.c:556:53
+    #1 0x569d4d20c792 in main /tmp/gpac-latest-recheck-20260604/cases/case-059/pocs/null_bsroot_harness.c:18:13
+    #2 0x76e4ffa2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x76e4ffa2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x569d4d133374 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-059/build/null_bsroot_harness+0x2c374) (BuildId: e49ca5af6cc0e610dee4cdb3c8dcf824f03b63be)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior utils/xml_bin_custom.c:556:53 

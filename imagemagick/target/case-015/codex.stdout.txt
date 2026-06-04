@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+LSan confirmed a memory leak in `coders/tiff.c:WriteTIFFImage` via the sanitizer-built `magick` executable. The final completion gate passed with the required Chinese report.
+
+`result.json`: `/home/kery-qi/yf/imagemagick/row-validation-output/case-015/result.json`

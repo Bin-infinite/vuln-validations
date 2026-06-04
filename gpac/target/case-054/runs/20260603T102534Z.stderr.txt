@@ -1,0 +1,6 @@
+[37m
+[0m[37mFilters connected:
+[0m[37mfin[0m[37m ([0m[37msrc=/home/kery-qi/yf/gpac/row-validation-output/case-054/inputs/tiny.m2v:ext=m2v[0m[37m)[0m[37m (idx=1)
+[0m[37m-[0m[37m(PID tiny.m2v)[0m[37m [0m[37mrfmpgvid[0m[37m (idx=2)
+[0m[37m-[0m[37m-[0m[37m(PID tiny.m2v)[0m[37m [0m[37mfout[0m[37m ([0m[37mdst=null[0m[37m)[0m[37m (idx=3)
+[0m

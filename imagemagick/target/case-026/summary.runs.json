@@ -1,0 +1,12 @@
+{
+  "file": "coders/tiff.c",
+  "function": "TIFFWritePhotoshopLayers",
+  "id": "case-026",
+  "runs": 4,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

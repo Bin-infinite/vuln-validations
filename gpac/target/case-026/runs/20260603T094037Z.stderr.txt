@@ -1,0 +1,96 @@
+od_track=2 sample_count=1
+gf_isom_get_sample failed as expected: Bad Parameter
+
+=================================================================
+==610901==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x5a9ca3ad4343 in malloc (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0xc8343) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+    #1 0x7217ba5c2717 in gf_odf_new_esd_update /home/kery-qi/yf/gpac/src/odf/odf_command.c:299:42
+    #2 0x7217ba5bea64 in gf_odf_com_new /home/kery-qi/yf/gpac/src/odf/odf_codec.c:219:11
+    #3 0x7217ba4f5746 in Media_RewriteODFrame /home/kery-qi/yf/gpac/src/isomedia/media_odf.c:160:29
+    #4 0x7217ba4ee7bd in Media_GetSample /home/kery-qi/yf/gpac/src/isomedia/media.c:696:8
+    #5 0x7217ba456756 in gf_isom_get_sample_ex /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:1966:6
+    #6 0x5a9ca3b133da in read_input /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:105:14
+    #7 0x5a9ca3b133da in main /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:126:42
+    #8 0x7217b902a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #9 0x7217b902a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #10 0x5a9ca3a394f4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0x2d4f4) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x5a9ca3ad4343 in malloc (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0xc8343) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+    #1 0x7217ba5c2717 in gf_odf_new_esd_update /home/kery-qi/yf/gpac/src/odf/odf_command.c:299:42
+    #2 0x7217ba5c164e in gf_odf_parse_command /home/kery-qi/yf/gpac/src/odf/odf_command.c:54:11
+    #3 0x7217ba5be75c in gf_odf_codec_decode /home/kery-qi/yf/gpac/src/odf/odf_codec.c:167:7
+    #4 0x7217ba4f4cc8 in Media_RewriteODFrame /home/kery-qi/yf/gpac/src/isomedia/media_odf.c:69:6
+    #5 0x7217ba4ee7bd in Media_GetSample /home/kery-qi/yf/gpac/src/isomedia/media.c:696:8
+    #6 0x7217ba456756 in gf_isom_get_sample_ex /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:1966:6
+    #7 0x5a9ca3b133da in read_input /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:105:14
+    #8 0x5a9ca3b133da in main /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:126:42
+    #9 0x7217b902a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7217b902a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5a9ca3a394f4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0x2d4f4) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+
+Indirect leak of 80 byte(s) in 1 object(s) allocated from:
+    #0 0x5a9ca3ad4760 in realloc (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0xc8760) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+    #1 0x7217b9ef2c30 in realloc_chain /home/kery-qi/yf/gpac/src/utils/list.c:643:23
+    #2 0x7217b9ef2c30 in gf_list_add /home/kery-qi/yf/gpac/src/utils/list.c:652:39
+    #3 0x7217ba5c2aed in AddToESDUpdate /home/kery-qi/yf/gpac/src/odf/odf_command.c:335:10
+    #4 0x7217ba5c2aed in gf_odf_read_esd_update /home/kery-qi/yf/gpac/src/odf/odf_command.c:356:7
+    #5 0x7217ba5c1691 in gf_odf_parse_command /home/kery-qi/yf/gpac/src/odf/odf_command.c:62:8
+    #6 0x7217ba5be75c in gf_odf_codec_decode /home/kery-qi/yf/gpac/src/odf/odf_codec.c:167:7
+    #7 0x7217ba4f4cc8 in Media_RewriteODFrame /home/kery-qi/yf/gpac/src/isomedia/media_odf.c:69:6
+    #8 0x7217ba4ee7bd in Media_GetSample /home/kery-qi/yf/gpac/src/isomedia/media.c:696:8
+    #9 0x7217ba456756 in gf_isom_get_sample_ex /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:1966:6
+    #10 0x5a9ca3b133da in read_input /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:105:14
+    #11 0x5a9ca3b133da in main /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:126:42
+    #12 0x7217b902a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7217b902a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x5a9ca3a394f4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0x2d4f4) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x5a9ca3ad4343 in malloc (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0xc8343) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+    #1 0x7217b9ef2905 in gf_list_new /home/kery-qi/yf/gpac/src/utils/list.c:612:22
+    #2 0x7217ba5c2726 in gf_odf_new_esd_update /home/kery-qi/yf/gpac/src/odf/odf_command.c:302:26
+    #3 0x7217ba5c164e in gf_odf_parse_command /home/kery-qi/yf/gpac/src/odf/odf_command.c:54:11
+    #4 0x7217ba5be75c in gf_odf_codec_decode /home/kery-qi/yf/gpac/src/odf/odf_codec.c:167:7
+    #5 0x7217ba4f4cc8 in Media_RewriteODFrame /home/kery-qi/yf/gpac/src/isomedia/media_odf.c:69:6
+    #6 0x7217ba4ee7bd in Media_GetSample /home/kery-qi/yf/gpac/src/isomedia/media.c:696:8
+    #7 0x7217ba456756 in gf_isom_get_sample_ex /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:1966:6
+    #8 0x5a9ca3b133da in read_input /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:105:14
+    #9 0x5a9ca3b133da in main /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:126:42
+    #10 0x7217b902a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x7217b902a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x5a9ca3a394f4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0x2d4f4) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x5a9ca3ad4343 in malloc (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0xc8343) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+    #1 0x7217b9ef2905 in gf_list_new /home/kery-qi/yf/gpac/src/utils/list.c:612:22
+    #2 0x7217ba5c2726 in gf_odf_new_esd_update /home/kery-qi/yf/gpac/src/odf/odf_command.c:302:26
+    #3 0x7217ba5bea64 in gf_odf_com_new /home/kery-qi/yf/gpac/src/odf/odf_codec.c:219:11
+    #4 0x7217ba4f5746 in Media_RewriteODFrame /home/kery-qi/yf/gpac/src/isomedia/media_odf.c:160:29
+    #5 0x7217ba4ee7bd in Media_GetSample /home/kery-qi/yf/gpac/src/isomedia/media.c:696:8
+    #6 0x7217ba456756 in gf_isom_get_sample_ex /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:1966:6
+    #7 0x5a9ca3b133da in read_input /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:105:14
+    #8 0x5a9ca3b133da in main /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:126:42
+    #9 0x7217b902a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7217b902a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5a9ca3a394f4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0x2d4f4) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+
+Indirect leak of 4 byte(s) in 1 object(s) allocated from:
+    #0 0x5a9ca3ad4343 in malloc (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0xc8343) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+    #1 0x7217ba5bc285 in gf_odf_new_esd_ref /home/kery-qi/yf/gpac/src/odf/odf_code.c:1371:43
+    #2 0x7217ba5a0077 in gf_odf_parse_descriptor /home/kery-qi/yf/gpac/src/odf/descriptors.c:85:12
+    #3 0x7217ba5c2a9e in gf_odf_read_esd_update /home/kery-qi/yf/gpac/src/odf/odf_command.c:354:7
+    #4 0x7217ba5c1691 in gf_odf_parse_command /home/kery-qi/yf/gpac/src/odf/odf_command.c:62:8
+    #5 0x7217ba5be75c in gf_odf_codec_decode /home/kery-qi/yf/gpac/src/odf/odf_codec.c:167:7
+    #6 0x7217ba4f4cc8 in Media_RewriteODFrame /home/kery-qi/yf/gpac/src/isomedia/media_odf.c:69:6
+    #7 0x7217ba4ee7bd in Media_GetSample /home/kery-qi/yf/gpac/src/isomedia/media.c:696:8
+    #8 0x7217ba456756 in gf_isom_get_sample_ex /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:1966:6
+    #9 0x5a9ca3b133da in read_input /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:105:14
+    #10 0x5a9ca3b133da in main /home/kery-qi/yf/gpac/row-validation-output/case-026/pocs/media_rewrite_odf_leak_poc.c:126:42
+    #11 0x7217b902a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #12 0x7217b902a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #13 0x5a9ca3a394f4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-026/build/media_rewrite_odf_leak_poc+0x2d4f4) (BuildId: c0adbe2a353107524e468c2f58bdbdbd54886336)
+
+SUMMARY: AddressSanitizer: 148 byte(s) leaked in 6 allocation(s).

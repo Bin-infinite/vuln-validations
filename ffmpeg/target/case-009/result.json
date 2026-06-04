@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavfilter/vf_v360.c",
+  "function": "config_output",
+  "harness": {
+    "harness_design_rationale": "Not used.",
+    "harness_evidence_role": "Not used; all confirming evidence comes from executable runs.",
+    "harness_necessity": "No harness was needed because `ffmpeg -vf v360=...` reaches the target callback through the public executable interface.",
+    "harness_used": "no",
+    "related_library": "libavfilter, filter `v360`",
+    "related_library_entrypoint": "FFmpeg filter graph configuration calls `config_output` for `v360`."
+  },
+  "id": "case-009",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/result.json",
+  "run_count": 4,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/summary.zh.md"
+}

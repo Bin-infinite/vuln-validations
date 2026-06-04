@@ -1,0 +1,10 @@
+{
+  "file": "src/utils/bitstream.c",
+  "function": "gf_bs_write_data",
+  "id": "case-052",
+  "runs": 4,
+  "sanitizers_detected": [
+    "ASan"
+  ],
+  "type": "Integer Overflow"
+}

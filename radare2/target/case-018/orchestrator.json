@@ -1,0 +1,50 @@
+{
+  "case_id": "case-018",
+  "codex_returncode": 0,
+  "duration_seconds": 543.287019,
+  "finished_utc": "2026-06-03T17:22:26.605670+00:00",
+  "last_message": "/home/kery-qi/yf/radare2/row-validation-output/case-018/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018",
+  "prompt": "/home/kery-qi/yf/radare2/row-validation-output/case-018/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/radare2/build",
+    "complete": true,
+    "file": "libr/core/disasm.c",
+    "function": "r_core_disasm_pde",
+    "harness": {
+      "harness_design_rationale": "No custom harness was written; the PoC is a radare2 command script.",
+      "harness_evidence_role": "none",
+      "harness_necessity": "No harness was needed because the vulnerable function is reachable through `radare2 -i <script> malloc://256`.",
+      "harness_used": "no",
+      "related_library": "libr/core/libr_core.so.6.0.0, exercised through the executable.",
+      "related_library_entrypoint": "CLI command `pdeqq 4`, dispatched through `cmd_print` to `r_core_disasm_pde`."
+    },
+    "id": "case-018",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/radare2/row-validation-output/case-018",
+    "repo": "/home/kery-qi/yf/radare2",
+    "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+    "report": "/home/kery-qi/yf/radare2/row-validation-output/case-018/reports/case.md",
+    "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-018/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Use After Free",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-018/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-018/result.json",
+  "row": {
+    "file": "libr/core/disasm.c",
+    "function": "r_core_disasm_pde",
+    "id": "case-018",
+    "type": "Use After Free"
+  },
+  "row_number": 18,
+  "started_utc": "2026-06-03T17:13:23.318651+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-018/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-018/codex.stdout.txt"
+}

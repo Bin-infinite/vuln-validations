@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gnutls/build/src",
+  "complete": true,
+  "file": "lib/accelerated/x86/sha-x86-ssse3.c",
+  "function": "wrap_x86_hash_fast",
+  "harness": {
+    "harness_design_rationale": "The harness initializes GnuTLS, forces the available SSSE3 provider with `GNUTLS_CPUID_OVERRIDE=0x4`, and passes a NULL input pointer with a 64-byte length so the accelerated update path must process one SHA-256 block from address zero.",
+    "harness_evidence_role": "Confirming evidence. The harness links against the sanitized local `libgnutls` and reaches the suspected source stack in two reproduced captured runs.",
+    "harness_necessity": "A harness is needed because the vulnerable code is a library digest backend and the supplied sanitizer path is not an executable that can be driven directly to this internal backend with a file or command-line input.",
+    "harness_used": "yes",
+    "related_library": "`/home/kery-qi/yf/gnutls/build/lib/.libs/libgnutls.so.30.34.5` (`libgnutls`)",
+    "related_library_entrypoint": "Public API `gnutls_hash_fast(GNUTLS_DIG_SHA256, NULL, 64, digest)`, which calls `_gnutls_hash_fast`, then the registered `.fast` backend `wrap_x86_hash_fast`."
+  },
+  "id": "case-005",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gnutls/row-validation-output/case-005",
+  "repo": "/home/kery-qi/yf/gnutls",
+  "repo_commit": "e21700cebd9f02c89b760fbc4001761c686b490a",
+  "report": "/home/kery-qi/yf/gnutls/row-validation-output/case-005/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gnutls/row-validation-output/case-005/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gnutls/row-validation-output/case-005/summary.zh.md"
+}

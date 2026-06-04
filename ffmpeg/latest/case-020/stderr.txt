@@ -1,0 +1,13 @@
+src/libavfilter/vf_w3fdif.c:299:37: runtime error: signed integer overflow: 2147483632 + 32 cannot be represented in type 'int'
+    #0 0x5660de37af2e in config_input /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_w3fdif.c:299:37
+    #1 0x5660dd587709 in ff_filter_config_links /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:443:28
+    #2 0x5660dd585900 in ff_filter_config_links /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:361:24
+    #3 0x5660dd59e8b6 in graph_config_links /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfiltergraph.c:257:24
+    #4 0x5660dd59e8b6 in avfilter_graph_config /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfiltergraph.c:1444:16
+    #5 0x5660dd44928e in main /home/kery-qi/yf/ffmpeg/row-validation-output/case-020/pocs/w3fdif_config_harness.c:57:11
+    #6 0x75ecc8c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x75ecc8c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x5660dd36fa84 in _start (/home/kery-qi/yf/ffmpeg-latest/latest-recheck/case-020/build/w3fdif_config_harness+0x39fea84) (BuildId: 92046872c7739a7058db0f7c80fc4c51dcbf4a06)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_w3fdif.c:299:37 
+timeout: the monitored command dumped core

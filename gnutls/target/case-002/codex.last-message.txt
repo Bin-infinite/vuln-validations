@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case validates as a `library-harness` issue in `gnutls_pkcs7_get_signature_info`: ASan repeatedly reports heap-use-after-free on the cleanup path after `gnutls_pkcs7_add_attr` frees an attribute list and the caller later deinitializes the stale pointer.
+
+Final gate passed with Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/gnutls/row-validation-output/case-002/result.json`

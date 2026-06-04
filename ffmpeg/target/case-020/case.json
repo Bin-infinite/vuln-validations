@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/artifacts",
+  "build_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/build",
+  "id": "case-020",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/pocs",
+  "record": {
+    "file": "libavfilter/vf_w3fdif.c",
+    "function": "config_input",
+    "id": "case-020",
+    "type": "Integer Overflow"
+  },
+  "report_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/reports",
+  "run_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/runs",
+  "tmp_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/tmp",
+  "workspace_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/workspace"
+}

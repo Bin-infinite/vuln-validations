@@ -1,0 +1,9 @@
+/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer
+    #0 0x5847d5f48819 in r_read_at_le64 /home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35
+    #1 0x5847d5f48819 in call_r_read_at_le64 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9
+    #2 0x5847d5f487a5 in main /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15
+    #3 0x7c76bd42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x7c76bd42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x5847d5e6f354 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness+0x2b354) (BuildId: cd456ad69335d927f5d8bbac578b270ae938efd3)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35 

@@ -1,0 +1,10 @@
+{
+  "case_id": "case-030",
+  "row": {
+    "file": "libavformat/mov.c",
+    "function": "mov_build_index",
+    "id": "case-030",
+    "type": "Integer Overflow"
+  },
+  "row_number": 30
+}

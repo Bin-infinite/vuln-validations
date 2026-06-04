@@ -1,0 +1,6 @@
+{
+  "file": "coders/tiff.c",
+  "function": "TIFFWritePhotoshopLayers",
+  "id": "case-026",
+  "type": "Memory Leak"
+}

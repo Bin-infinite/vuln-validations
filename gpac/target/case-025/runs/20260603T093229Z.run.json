@@ -1,0 +1,33 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-025/artifacts",
+  "classification": {
+    "findings": [],
+    "sanitizer_detected": false,
+    "sanitizers": []
+  },
+  "command": [
+    "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/MP4Box",
+    "-fuzz-chk",
+    "/home/kery-qi/yf/gpac/row-validation-output/case-025/inputs/seed-fragmented.mp4"
+  ],
+  "cwd": "/home/kery-qi/yf/gpac/row-validation-output/case-025",
+  "duration_seconds": 0.020303,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=1:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=1",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-06-03T09:32:29.583458+00:00",
+  "id": "case-025",
+  "input_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-025/inputs",
+  "output_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-025",
+  "poc_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-025/pocs",
+  "started_utc": "2026-06-03T09:32:29.563155+00:00",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-025/runs/20260603T093229Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-025/runs/20260603T093229Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 20.0
+}

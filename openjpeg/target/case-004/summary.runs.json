@@ -1,0 +1,10 @@
+{
+  "file": "tests/pdf2jp2.c",
+  "function": "main",
+  "id": "case-004",
+  "runs": 3,
+  "sanitizers_detected": [
+    "ASan"
+  ],
+  "type": "Buffer Overflow"
+}

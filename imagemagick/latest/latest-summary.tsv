@@ -1,0 +1,16 @@
+case	file	function	type	latest_status	exit	evidence
+case-007	MagickCore/enhance.c	CLAHEImage	Integer Overflow	not_reproduced_fixed	0	no sanitizer report; trace enters target for case-007
+case-008	coders/xcf.c	load_level	Integer Overflow	still_exists	1	1:../coders/xcf.c:756:15: runtime error: 9.22337e+18 is outside the range of representable values of type 'long long' 18:SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/xcf.c:756:15  
+case-015	coders/tiff.c	WriteTIFFImage	Memory Leak	still_exists	1	6:==1592267==ERROR: LeakSanitizer: detected memory leaks 251:SUMMARY: AddressSanitizer: 7243 byte(s) leaked in 12 allocation(s). 
+case-017	coders/miff.c	WriteMIFFImage	Memory Leak	still_exists	1	5:==1592612==ERROR: LeakSanitizer: detected memory leaks 87:SUMMARY: AddressSanitizer: 4360 byte(s) leaked in 4 allocation(s). 
+case-018	coders/icon.c	WriteICONImage	Memory Leak	still_exists	134	21:==1592792==ERROR: LeakSanitizer: detected memory leaks 548:SUMMARY: AddressSanitizer: 100270 byte(s) leaked in 56 allocation(s). 
+case-019	coders/viff.c	WriteVIFFImage	Memory Leak	still_exists	0	6:==1593090==ERROR: LeakSanitizer: detected memory leaks 32:SUMMARY: AddressSanitizer: 4384 byte(s) leaked in 2 allocation(s). 
+case-022	coders/miff.c	WriteMIFFImage	Memory Leak	still_exists	1	5:==1593146==ERROR: LeakSanitizer: detected memory leaks 87:SUMMARY: AddressSanitizer: 4360 byte(s) leaked in 4 allocation(s). 
+case-025	coders/yuv.c	ReadYUVImage	Memory Leak	still_exists	1	3:==1593357==ERROR: LeakSanitizer: detected memory leaks 440:SUMMARY: AddressSanitizer: 56413 byte(s) leaked in 23 allocation(s). 
+case-026	coders/tiff.c	TIFFWritePhotoshopLayers	Memory Leak	still_exists	1	4:==1593612==ERROR: LeakSanitizer: detected memory leaks 494:SUMMARY: AddressSanitizer: 42643 byte(s) leaked in 29 allocation(s). 
+case-028	coders/png.c	WriteOneJNGImage	Memory Leak	still_exists	1	6:==1593874==ERROR: LeakSanitizer: detected memory leaks 491:SUMMARY: AddressSanitizer: 59559 byte(s) leaked in 26 allocation(s). 
+case-033	MagickCore/feature.c	RenderHoughLines	Memory Leak	still_exists	23	4:==1593953==ERROR: LeakSanitizer: detected memory leaks 47:SUMMARY: AddressSanitizer: 14160 byte(s) leaked in 2 allocation(s). 
+case-036	MagickCore/colorspace.c	TransformsRGBImage	Memory Leak	still_exists	1	4:==1594106==ERROR: LeakSanitizer: detected memory leaks 21:SUMMARY: AddressSanitizer: 262144 byte(s) leaked in 1 allocation(s). 
+case-039	coders/ps.c	ReadPSImage	Integer Overflow	still_exists	1	1:../coders/ps.c:693:28: runtime error: 1e+20 is outside the range of representable values of type 'long' 15:SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/ps.c:693:28  16:../coders/ps.c:695:29: runtime error: 1e+20 is outside the range of representable values of type 'long' 
+case-056	coders/tiff.c	WriteGROUP4Image	Memory Leak	still_exists	134	5:==1595094==ERROR: LeakSanitizer: detected memory leaks 371:SUMMARY: AddressSanitizer: 42436 byte(s) leaked in 24 allocation(s). 
+case-057	coders/ps.c	ReadPSImage	Integer Overflow	still_exists	0	1:../coders/ps.c:693:28: runtime error: inf is outside the range of representable values of type 'long' 15:SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/ps.c:693:28  16:../coders/ps.c:695:29: runtime error: inf is outside the range of representable values of type 'long' 

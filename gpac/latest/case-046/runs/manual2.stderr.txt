@@ -1,0 +1,8 @@
+isomedia/isom_write.c:4658:2: runtime error: store to null pointer of type 'u32' (aka 'unsigned int')
+    #0 0x7458cd0bd39d in gf_isom_clone_track /tmp/gpac-latest-wt/src/isomedia/isom_write.c:4658:14
+    #1 0x642fa2cc69ec in main /tmp/gpac-latest-recheck-20260604/cases/case-046/pocs/clone_track_null_dest_track.c:34:6
+    #2 0x7458cb42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7458cb42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x642fa2bed394 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-046/build/clone_track_null_dest_track+0x2c394) (BuildId: 136fdb72473eb7cad131d35ea51d3e9e0853b00f)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior isomedia/isom_write.c:4658:2 

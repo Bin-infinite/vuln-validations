@@ -1,0 +1,6 @@
+{
+  "file": "coders/icon.c",
+  "function": "WriteICONImage",
+  "id": "case-018",
+  "type": "Memory Leak"
+}

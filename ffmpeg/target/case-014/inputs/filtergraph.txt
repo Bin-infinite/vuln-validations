@@ -1,0 +1,1 @@
+format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'

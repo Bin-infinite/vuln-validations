@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+Validated `case-019` as a `library-harness` case. The confirming runs reproduce an LSan-reported leak through `coders/viff.c::WriteVIFFImage`, with the leaked allocation stack at `coders/viff.c:1101` after the forced failure at `coders/viff.c:1149`.
+
+Final gate passed, and `result.json` is here:
+
+`/home/kery-qi/yf/imagemagick/row-validation-output/case-019/result.json`

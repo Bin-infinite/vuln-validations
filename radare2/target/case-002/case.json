@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts",
+  "build_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/build",
+  "id": "case-002",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs",
+  "record": {
+    "file": "libr/include/r_endian.h",
+    "function": "r_read_at_le64",
+    "id": "case-002",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/reports",
+  "run_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/runs",
+  "tmp_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/tmp",
+  "workspace_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/workspace"
+}

@@ -1,0 +1,42 @@
+{
+  "case_id": "case-028",
+  "codex_returncode": null,
+  "duration_seconds": 0.000815,
+  "finished_utc": "2026-06-03T11:44:48.832483+00:00",
+  "last_message": "/home/kery-qi/yf/gpac/row-validation-output/case-028/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-028",
+  "prompt": "/home/kery-qi/yf/gpac/row-validation-output/case-028/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+    "complete": true,
+    "file": "src/isomedia/media_odf.c",
+    "function": "Media_ParseODFrame",
+    "id": "case-028",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/home/kery-qi/yf/gpac/row-validation-output/case-028",
+    "repo": "/home/kery-qi/yf/gpac",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/home/kery-qi/yf/gpac/row-validation-output/case-028/reports/case.md",
+    "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-028/result.json",
+    "run_count": 4,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Memory Leak",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-028/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-028/result.json",
+  "row": {
+    "file": "src/isomedia/media_odf.c",
+    "function": "Media_ParseODFrame",
+    "id": "case-028",
+    "type": "Memory Leak"
+  },
+  "row_number": 28,
+  "started_utc": "2026-06-03T11:44:48.831668+00:00",
+  "status": "skipped-existing",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-028/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-028/codex.stdout.txt"
+}

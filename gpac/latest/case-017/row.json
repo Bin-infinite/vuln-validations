@@ -1,0 +1,6 @@
+{
+  "file": "src/isomedia/track.c",
+  "function": "GetESD",
+  "id": "case-017",
+  "type": "Null Pointer Dereference"
+}

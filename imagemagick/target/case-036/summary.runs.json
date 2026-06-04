@@ -1,0 +1,12 @@
+{
+  "file": "MagickCore/colorspace.c",
+  "function": "TransformsRGBImage",
+  "id": "case-036",
+  "runs": 5,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

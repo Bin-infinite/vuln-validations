@@ -1,0 +1,19 @@
+Group {
+ children [
+  Shape {
+   geometry DEF T Text {
+    string ["seed"]
+   }
+  }
+  Script {
+   field SFNode target USE T
+   url "javascript:
+function initialize()
+{
+  print('case049 initialize');
+  target.string = Symbol('case049');
+}
+"
+  }
+ ]
+}

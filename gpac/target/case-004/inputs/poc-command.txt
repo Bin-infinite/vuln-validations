@@ -1,0 +1,5 @@
+LD_LIBRARY_PATH=/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc \
+/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac \
+'fin:src=null:pck=10@0:ptime=1/1000:#CodecID=stpp:#StreamType=text' \
+'nhmlw:nhmlonly' \
+-o /home/kery-qi/yf/gpac/row-validation-output/case-004/inputs/stpp-null-packet.nhml

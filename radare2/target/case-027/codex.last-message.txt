@@ -1,0 +1,10 @@
+Verdict: `confirmed`.
+
+The harnessed library validation triggered UBSan signed integer overflow in `r_str_append` at `libr/util/str.c:870` in two captured runs. Reports were written to:
+
+- English: `/home/kery-qi/yf/radare2/row-validation-output/case-027/reports/case.md`
+- Chinese: `/home/kery-qi/yf/radare2/row-validation-output/case-027/summary.zh.md`
+
+Final gate passed. Orchestrator result JSON:
+
+`/home/kery-qi/yf/radare2/row-validation-output/case-027/result.json`

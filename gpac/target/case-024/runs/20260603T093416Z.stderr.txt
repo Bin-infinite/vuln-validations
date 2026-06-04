@@ -1,0 +1,13 @@
+[37mIsoMedia import case024_svc_bad_pps.mp4 - track ID 1 - Video (size 16 x 16)
+[0mImporting ISO File: |====================| (100/100)
+                                                          
+/home/kery-qi/yf/gpac/src/media_tools/isom_tools.c:1881:32: runtime error: member access within null pointer of type 'AVC_PPS'
+    #0 0x70607a3e7d8d in gf_media_split_svc /home/kery-qi/yf/gpac/src/media_tools/isom_tools.c:1881:32
+    #1 0x60cc4ef10db6 in import_file /home/kery-qi/yf/gpac/applications/mp4box/fileimport.c:2142:8
+    #2 0x60cc4eed40de in do_add_cat /home/kery-qi/yf/gpac/applications/mp4box/mp4box.c:4633:11
+    #3 0x60cc4eed0165 in mp4box_main /home/kery-qi/yf/gpac/applications/mp4box/mp4box.c:6377:13
+    #4 0x706078e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x706078e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x60cc4ede2e54 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/MP4Box+0x8ee54) (BuildId: 8dc490d1bcd7f7e7aaf1e9fa21c16d09f1f6da45)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/media_tools/isom_tools.c:1881:32 

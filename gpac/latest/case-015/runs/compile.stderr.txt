@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/stbl_remove_chunk_underflow_harness-b76198.o: in function `main':
+/tmp/gpac-latest-recheck-20260604/cases/case-015/pocs/stbl_remove_chunk_underflow_harness.c:45:(.text+0x346): undefined reference to `stbl_RemoveChunk'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

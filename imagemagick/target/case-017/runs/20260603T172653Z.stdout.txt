@@ -1,0 +1,9 @@
+
+Path: /home/kery-qi/yf/imagemagick/row-validation-output/case-017/inputs/policy.xml
+  Policy: System
+    name: max-memory-request
+    value: 16MiB
+
+Path: [built-in]
+  Policy: Undefined
+    rights: None 

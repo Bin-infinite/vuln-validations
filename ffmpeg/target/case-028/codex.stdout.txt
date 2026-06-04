@@ -1,0 +1,6 @@
+Case `case-028` is complete.
+
+Verdict: `confirmed`  
+Evidence: UBSan reports signed integer overflow in `adx_parse` at `src/libavcodec/adx_parser.c:78` through the `library-harness` validation path. Final completion gate passed with Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/result.json`

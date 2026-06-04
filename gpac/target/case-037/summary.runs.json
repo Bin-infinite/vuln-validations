@@ -1,0 +1,10 @@
+{
+  "file": "src/media_tools/av_parsers.c",
+  "function": "av1_read_ns",
+  "id": "case-037",
+  "runs": 9,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

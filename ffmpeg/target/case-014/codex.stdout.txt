@@ -1,0 +1,9 @@
+Verdict: `confirmed`.
+
+UBSan reproducibly detected signed integer overflow in `libavfilter/vf_convolution.c`, with the stack reaching `filter_3x3` and the suspected `filter_slice` path. Validation mode was `executable-poc`; no harness was used. Final gate passed with 3 sanitizer-detected runs.
+
+Result JSON: [result.json](/home/kery-qi/yf/ffmpeg/row-validation-output/case-014/result.json)
+
+Reports:
+- [case.md](/home/kery-qi/yf/ffmpeg/row-validation-output/case-014/reports/case.md)
+- [summary.zh.md](/home/kery-qi/yf/ffmpeg/row-validation-output/case-014/summary.zh.md)

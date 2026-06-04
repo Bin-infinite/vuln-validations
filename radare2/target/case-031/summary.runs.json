@@ -1,0 +1,11 @@
+{
+  "file": "libr/core/cmd_print.inc.c",
+  "function": "cmd_print",
+  "id": "case-031",
+  "runs": 2,
+  "sanitizers_detected": [
+    "ASan",
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

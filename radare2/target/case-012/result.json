@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/io/p/io_dsc.c",
+  "function": "rebase_bytes_v2",
+  "harness": {
+    "harness_design_rationale": "The harness includes the original `io_dsc.c`, constructs the minimum `RIODscSlice` and `RDyldRebaseInfo2` state, sets `page_size` to zero, and calls `rebase_bytes_v2` with an 8-byte buffer so execution reaches the divisor at `io_dsc.c:1197`.",
+    "harness_evidence_role": "confirming evidence; the sanitizer stack frames point to the original `libr/io/p/io_dsc.c` function and the harness caller.",
+    "harness_necessity": "`rebase_bytes_v2` is a static internal entrypoint of the `dsc` IO plugin, and the sanitized executable in this checkout does not register `dsc://`; a library harness is necessary to reach the compiled library code for this case.",
+    "harness_used": "yes",
+    "related_library": "`/home/kery-qi/yf/radare2/build/libr/io/libr_io.so.6.0.0` and source file `/home/kery-qi/yf/radare2/libr/io/p/io_dsc.c`",
+    "related_library_entrypoint": "internal `rebase_bytes_v2(RIODscSlice *, RDyldRebaseInfo2 *, ut8 *, ut64, int, ut64)` included from the original source file."
+  },
+  "id": "case-012",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-012",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-012/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-012/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Divide By Zero",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-012/summary.zh.md"
+}

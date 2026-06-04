@@ -1,0 +1,10 @@
+{
+  "case_id": "case-042",
+  "row": {
+    "file": "src/filters/mux_gsf.c",
+    "function": "gsfmx_send_packets",
+    "id": "case-042",
+    "type": "Integer Overflow"
+  },
+  "row_number": 42
+}

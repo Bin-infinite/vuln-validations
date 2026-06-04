@@ -1,0 +1,10 @@
+{
+  "file": "libavformat/hlsenc.c",
+  "function": "parse_playlist",
+  "id": "case-003",
+  "runs": 1,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

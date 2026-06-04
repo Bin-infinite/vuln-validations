@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+`case-026` was validated with a `library-harness` PoC against sanitizer `libgpac.so`; LeakSanitizer reproduced the memory leak through `Media_RewriteODFrame`.
+
+Final gate passed with Chinese report present. Machine-readable result:
+
+`/home/kery-qi/yf/gpac/row-validation-output/case-026/result.json`

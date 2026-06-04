@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+  "complete": true,
+  "file": "coders/yuv.c",
+  "function": "ReadYUVImage",
+  "harness": {
+    "harness_design_rationale": "Not used",
+    "harness_evidence_role": "Not used",
+    "harness_necessity": "No harness was needed because the normal ImageMagick CLI can drive the YUV decoder.",
+    "harness_used": "No",
+    "related_library": "Not used",
+    "related_library_entrypoint": "Not used"
+  },
+  "id": "case-025",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-025",
+  "repo": "/home/kery-qi/yf/imagemagick",
+  "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+  "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-025/reports/case.md",
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-025/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Memory Leak",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-025/summary.zh.md"
+}

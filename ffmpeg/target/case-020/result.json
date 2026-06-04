@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavfilter/vf_w3fdif.c",
+  "function": "config_input",
+  "harness": {
+    "harness_design_rationale": "The harness creates a `GRAY16LE` buffer source with `video_size=1073741816x4`, links it to `w3fdif`, and calls `avfilter_graph_config`. For 16-bit planar input, `av_image_fill_linesizes` returns `s->linesize[0] = 2147483632`, which is below `INT_MAX`; `FFALIGN(..., 32)` then evaluates `2147483632 + 31` in `int` arithmetic and UBSan reports signed overflow at the target line.",
+    "harness_evidence_role": "Confirming evidence for this library target.",
+    "harness_necessity": "Needed because the FFmpeg CLI executable rejects the boundary dimensions in its source/graph input validation before `libavfilter/vf_w3fdif.c::config_input` is reached; direct library graph configuration reaches the vulnerable library function.",
+    "harness_used": "yes",
+    "related_library": "libavfilter static library at /home/kery-qi/yf/ffmpeg/build/libavfilter/libavfilter.a",
+    "related_library_entrypoint": "public `avfilter_graph_create_filter`, `avfilter_link`, and `avfilter_graph_config` APIs, configuring `buffer -> w3fdif -> buffersink`."
+  },
+  "id": "case-020",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/result.json",
+  "run_count": 4,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/summary.zh.md"
+}

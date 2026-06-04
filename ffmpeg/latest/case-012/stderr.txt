@@ -1,0 +1,11 @@
+src/libavfilter/vf_estdif.c:358:33: runtime error: signed integer overflow: 2000000 * 1074 cannot be represented in type 'int'
+    #0 0x5dad543bbee5 in deinterlace_slice /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_estdif.c:358:33
+    #1 0x5dad53eb5204 in worker_func /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/pthread.c:48:15
+    #2 0x5dad5ac36495 in run_jobs /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/slicethread.c:65:9
+    #3 0x5dad5ac3577c in thread_worker /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/slicethread.c:89:13
+    #4 0x5dad53aa40ac in asan_thread_start(void*) asan_interceptors.cpp.o
+    #5 0x7fdfd549caa3 in start_thread nptl/pthread_create.c:447:8
+    #6 0x7fdfd5529c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_estdif.c:358:33 
+timeout: the monitored command dumped core

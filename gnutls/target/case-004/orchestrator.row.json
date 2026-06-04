@@ -1,0 +1,10 @@
+{
+  "case_id": "case-004",
+  "row": {
+    "file": "lib/accelerated/x86/hmac-x86-ssse3.c",
+    "function": "wrap_x86_hmac_fast",
+    "id": "case-004",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 4
+}

@@ -1,0 +1,35 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-024/artifacts",
+  "classification": {
+    "findings": [],
+    "sanitizer_detected": false,
+    "sanitizers": []
+  },
+  "command": [
+    "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/MP4Box",
+    "-add",
+    "/home/kery-qi/yf/gpac/row-validation-output/case-024/inputs/case024_svc_bad_pps.mp4:svcmode=split",
+    "-new",
+    "/home/kery-qi/yf/gpac/row-validation-output/case-024/tmp/case024_out.mp4"
+  ],
+  "cwd": "/home/kery-qi/yf/gpac/row-validation-output/case-024",
+  "duration_seconds": 0.039674,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 1,
+  "finished_utc": "2026-06-03T09:32:49.008336+00:00",
+  "id": "case-024",
+  "input_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-024/inputs",
+  "output_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-024",
+  "poc_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-024/pocs",
+  "started_utc": "2026-06-03T09:32:48.968662+00:00",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-024/runs/20260603T093248Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-024/runs/20260603T093248Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 10.0
+}

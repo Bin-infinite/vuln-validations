@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gnutls/build/src",
+  "complete": true,
+  "file": "lib/x509/pkcs7.c",
+  "function": "gnutls_pkcs7_get_signature_info",
+  "harness": {
+    "harness_design_rationale": "it reuses the certificate/key and PKCS7 signed-attribute generation pattern from GnuTLS' own `tests/pkcs7-gen.c`, imports the generated PKCS7 object, then installs counting allocator wrappers only for the target API call. `FAIL_AFTER=9` forces `gnutls_strdup()` inside `gnutls_pkcs7_add_attr()` to fail after an attribute node has already been linked.",
+    "harness_evidence_role": "confirming evidence.",
+    "harness_necessity": "the defect is in an exported library API and requires a deterministic allocation failure after PKCS7 signed attributes have already been appended. A small harness can drive the public API and set GnuTLS' exported allocation function pointers without editing the repository.",
+    "harness_used": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c",
+    "related_library": "`/home/kery-qi/yf/gnutls/build/lib/.libs/libgnutls.so`",
+    "related_library_entrypoint": "`gnutls_pkcs7_get_signature_info(gnutls_pkcs7_t, unsigned, gnutls_pkcs7_signature_info_st *)`"
+  },
+  "id": "case-002",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gnutls/row-validation-output/case-002",
+  "repo": "/home/kery-qi/yf/gnutls",
+  "repo_commit": "e21700cebd9f02c89b760fbc4001761c686b490a",
+  "report": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/result.json",
+  "run_count": 5,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Double Free",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/summary.zh.md"
+}

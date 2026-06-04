@@ -1,0 +1,8 @@
+/home/kery-qi/yf/gpac/src/isomedia/hint_track.c:120:12: runtime error: member access within null pointer of type 'GF_HintMediaHeaderBox'
+    #0 0x7afe5b18c0fe in gf_isom_setup_hint_track /home/kery-qi/yf/gpac/src/isomedia/hint_track.c:120:12
+    #1 0x59ea5a5f8935 in main /home/kery-qi/yf/gpac/row-validation-output/case-044/pocs/setup_hint_harness.c:24:24
+    #2 0x7afe59c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7afe59c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x59ea5a51f394 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-044/build/setup_hint_harness+0x2c394) (BuildId: 7e545a661216b222d3e6a1d4631db49a11d95d62)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/isomedia/hint_track.c:120:12 

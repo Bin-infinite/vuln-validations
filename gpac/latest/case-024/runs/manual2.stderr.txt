@@ -1,0 +1,11 @@
+[37mIsoMedia import case024_svc_bad_pps.mp4 - track ID 1 - Video (size 16 x 16)
+[0mImporting ISO File: |====================| (100/100)                                                          media_tools/isom_tools.c:1881:32: runtime error: member access within null pointer of type 'AVC_PPS'
+    #0 0x719979de7ebd in gf_media_split_svc /tmp/gpac-latest-wt/src/media_tools/isom_tools.c:1881:32
+    #1 0x584444fecdb6 in import_file /tmp/gpac-latest-wt/applications/mp4box/fileimport.c:2142:8
+    #2 0x584444fb00de in do_add_cat /tmp/gpac-latest-wt/applications/mp4box/mp4box.c:4633:11
+    #3 0x584444fac165 in mp4box_main /tmp/gpac-latest-wt/applications/mp4box/mp4box.c:6377:13
+    #4 0x71997882a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x71997882a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x584444ebee54 in _start (/tmp/gpac-latest-wt/bin/gcc/MP4Box+0x8ee54) (BuildId: 86bcdd59ebe5dad32f6bb15f61e1a9391d3acecf)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior media_tools/isom_tools.c:1881:32 

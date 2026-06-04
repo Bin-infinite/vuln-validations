@@ -1,0 +1,17 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1022512==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x76b4697988b9 bp 0x7ffc63053e50 sp 0x7ffc63053e20 T0)
+==1022512==The signal is caused by a READ memory access.
+==1022512==Hint: address points to the zero page.
+    #0 0x76b4697988b9 in nettle_sha256_update (/lib/x86_64-linux-gnu/libnettle.so.8+0x258b9) (BuildId: d87efbe254c8664752e0941c2e33f5357cef0804)
+    #1 0x76b4693baf88 in wrap_nettle_mac_fast /home/kery-qi/yf/gnutls/build/lib/nettle/../../../lib/nettle/mac.c:446
+    #2 0x76b468fab16e in _gnutls_mac_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:178
+    #3 0x76b469052da8 in gnutls_hmac_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:801
+    #4 0x5bb472a813df in main /home/kery-qi/yf/gnutls/row-validation-output/case-003/pocs/hmac_null_text.c:22
+    #5 0x76b46802a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #6 0x76b46802a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #7 0x5bb472a811e4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-003/build/hmac_null_text+0x11e4) (BuildId: bc6388f6f8075acc47e5c71cb5ef8fc5c2efa4ce)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/lib/x86_64-linux-gnu/libnettle.so.8+0x258b9) (BuildId: d87efbe254c8664752e0941c2e33f5357cef0804) in nettle_sha256_update
+==1022512==ABORTING

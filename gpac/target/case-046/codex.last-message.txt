@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+UBSan reproduced a null-pointer store in `gf_isom_clone_track` at `src/isomedia/isom_write.c:4658` using a library harness against the sanitizer-built `libgpac.so`.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/home/kery-qi/yf/gpac/row-validation-output/case-046/result.json`

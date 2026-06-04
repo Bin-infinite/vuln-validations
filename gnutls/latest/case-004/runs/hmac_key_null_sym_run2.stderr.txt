@@ -1,0 +1,28 @@
+../../../../lib/accelerated/x86/hmac-x86-ssse3.c:280:2: runtime error: call to function x86_hmac_sha1_set_key through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/hmac-x86-ssse3.c:63: note: x86_hmac_sha1_set_key defined here
+    #0 0x7ec86c5ee985 in wrap_x86_hmac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/hmac-x86-ssse3.c:280:2
+    #1 0x7ec86c1da235 in _gnutls_mac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/hash_int.c:201:7
+    #2 0x7ec86c28509d in gnutls_hmac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/crypto-api.c:803:8
+    #3 0x55d6f0e4d996 in main /home/kery-qi/yf/gnutls-latest-validation/case-004/pocs/hmac_null_poc.c
+    #4 0x7ec86ba2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7ec86ba2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x55d6f0d74374 in _start (/home/kery-qi/yf/gnutls-latest-validation/case-004/build/hmac_null_poc+0x2c374) (BuildId: 9539ca8d64410c339fa686a922f5c8dc148a110b)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/hmac-x86-ssse3.c:280:2 
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1695145==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7ec86bc87bfb bp 0x7ffdc4a55110 sp 0x7ffdc4a55058 T0)
+==1695145==The signal is caused by a READ memory access.
+==1695145==Hint: address points to the zero page.
+    #0 0x7ec86bc87bfb in nettle_memxor /home/kery-qi/yf/gnutls-latest-scratch/nettle-3.10.2-nofat/memxor.s:164
+    #1 0x7ec86c5ee831 in wrap_x86_hmac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/hmac-x86-ssse3.c:280:2
+    #2 0x7ec86c1da235 in _gnutls_mac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/hash_int.c:201:7
+    #3 0x7ec86c28509d in gnutls_hmac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/crypto-api.c:803:8
+    #4 0x55d6f0e4d996 in main /home/kery-qi/yf/gnutls-latest-validation/case-004/pocs/hmac_null_poc.c
+    #5 0x7ec86ba2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7ec86ba2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x55d6f0d74374 in _start (/home/kery-qi/yf/gnutls-latest-validation/case-004/build/hmac_null_poc+0x2c374) (BuildId: 9539ca8d64410c339fa686a922f5c8dc148a110b)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /home/kery-qi/yf/gnutls-latest-scratch/nettle-3.10.2-nofat/memxor.s:164 in nettle_memxor
+==1695145==ABORTING

@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavcodec/adx_parser.c",
+  "function": "adx_parse",
+  "harness": {
+    "harness_design_rationale": "The harness creates a zeroed parser context and codec context, assigns `AV_CODEC_ID_ADPCM_ADX`, leaves the input byte as non-header data so `s->header_size` remains zero, then sets `avctx->ch_layout.nb_channels` to `INT_MAX / 18 + 1`. That drives line 78, `s->block_size = avctx->ch_layout.nb_channels * BLOCK_SIZE`, with `BLOCK_SIZE == 18`.",
+    "harness_evidence_role": "confirming evidence",
+    "harness_necessity": "The target code is a library parser, not executable-only code. The vulnerable `adx_parse` function is `static`, so the harness reaches it through the exported `ff_adx_parser` descriptor and the parser callback shape used by `libavcodec`.",
+    "harness_used": "yes",
+    "related_library": "FFmpeg `libavcodec`, specifically `libavcodec/adx_parser.c`",
+    "related_library_entrypoint": "`ff_adx_parser.parser_parse`, with `AVCodecParserContext` and `AVCodecContext` fields matching the ADX parser's normal callback contract"
+  },
+  "id": "case-028",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-028",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/summary.zh.md"
+}

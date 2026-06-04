@@ -1,0 +1,10 @@
+{
+  "file": "src/isomedia/stbl_write.c",
+  "function": "stbl_RemoveChunk",
+  "id": "case-015",
+  "runs": 2,
+  "sanitizers_detected": [
+    "ASan"
+  ],
+  "type": "Integer Overflow"
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "case-049",
+  "row": {
+    "file": "src/scenegraph/vrml_js.c",
+    "function": "gf_sg_script_to_node_field",
+    "id": "case-049",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 49
+}

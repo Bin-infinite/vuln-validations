@@ -1,0 +1,21 @@
+{
+  "binary": "/tmp/gpac-latest-wt/bin/gcc",
+  "complete": true,
+  "file": "src/media_tools/av_parsers.c",
+  "function": "av1_read_ns",
+  "id": "case-037",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/tmp/gpac-latest-recheck-20260604/cases/case-037",
+  "repo": "/tmp/gpac-latest-wt",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/tmp/gpac-latest-recheck-20260604/cases/case-037/reports/case.md",
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-037/result.json",
+  "run_count": 9,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-037/summary.zh.md"
+}

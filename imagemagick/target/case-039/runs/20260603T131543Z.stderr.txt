@@ -1,0 +1,81 @@
+../MagickCore/splay-tree.c:372:43: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x77951271a8c1 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:372:43
+    #1 0x77951253d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x779512487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x7795121c1f8f in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:313:13
+    #4 0x7795121c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #5 0x77951112733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #6 0x7795111b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #7 0x56035527c003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #8 0x56035527c003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #9 0x77950f62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x77950f62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5603551a0424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:372:43 
+../MagickCore/splay-tree.c:373:7: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x77951271a8fc in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:373:7
+    #1 0x77951253d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x779512487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x7795121c1f8f in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:313:13
+    #4 0x7795121c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #5 0x77951112733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #6 0x7795111b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #7 0x56035527c003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #8 0x56035527c003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #9 0x77950f62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x77950f62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5603551a0424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:373:7 
+../coders/ps.c:693:28: runtime error: 1e+20 is outside the range of representable values of type 'long'
+    #0 0x779512bebbd3 in ReadPSImage /home/kery-qi/yf/imagemagick/build/../coders/ps.c:693:28
+    #1 0x7795121c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #2 0x77951275c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #3 0x7795121c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #4 0x7795121c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #5 0x77951112733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #6 0x7795111b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #7 0x56035527c003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #8 0x56035527c003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #9 0x77950f62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x77950f62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5603551a0424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/ps.c:693:28 
+../coders/ps.c:695:29: runtime error: 1e+20 is outside the range of representable values of type 'long'
+    #0 0x779512bebbf1 in ReadPSImage /home/kery-qi/yf/imagemagick/build/../coders/ps.c:695:29
+    #1 0x7795121c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #2 0x77951275c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #3 0x7795121c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #4 0x7795121c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #5 0x77951112733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #6 0x7795111b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #7 0x56035527c003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #8 0x56035527c003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #9 0x77950f62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x77950f62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5603551a0424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/ps.c:695:29 
+Error: /configurationerror in --setpagedevice--
+Additional information: [/PageSize [1e+20 1e+20]]
+Operand stack:   --nostringval--   (%%BoundingBox: 0 0 100000000000000000000 100000000000000000000)   --dict:1/2(ro)(G)--   --nostringval--   --nostringval--   (%%BoundingBox: 0 0 100000000000000000000 100000000000000000000)   1   0   0   false   --dict:1/1(L)--
+Execution stack:   %interp_exit   .runexec2   --nostringval--   0Policy   --nostringval--   2   %stopped_push   --nostringval--   0Policy   0Policy   false   1   %stopped_push   1944   1   3   %oparray_pop   1943   1   3   %oparray_pop   1942   1   3   %oparray_pop   0Policy   1928   1   3   %oparray_pop   1801   1   3   %oparray_pop   --nostringval--   %errorexec_pop   .runexec2   --nostringval--   0Policy   --nostringval--   2   %stopped_push   --nostringval--   %ztokenexec_continue   (scanner state)   0Policy   0Policy   0Policy   0Policy   1940   8   3   %oparray_pop   0Policy   1938   11   3   %oparray_pop   0Policy   1907   10   3   %oparray_pop   0Policy   1906   16   3   %oparray_pop   0Policy   --dict:1/10(L)--   0Policy   3   %dict_continue   1903   19   3   %oparray_pop
+Dictionary stack:   --dict:753/1123(ro)(G)--   --dict:0/20(G)--   --dict:90/200(L)--
+Current allocation mode is local
+Current file position is 87
+GPL Ghostscript 10.02.1: Unrecoverable error, exit code 1
+Error: /configurationerror in --setpagedevice--
+Additional information: [/PageSize [1e+20 1e+20]]
+Operand stack:   --nostringval--   (%%BoundingBox: 0 0 100000000000000000000 100000000000000000000)   --dict:1/2(ro)(G)--   --nostringval--   --nostringval--   (%%BoundingBox: 0 0 100000000000000000000 100000000000000000000)   1   0   0   false   --dict:1/1(L)--
+Execution stack:   %interp_exit   .runexec2   --nostringval--   0Policy   --nostringval--   2   %stopped_push   --nostringval--   0Policy   0Policy   false   1   %stopped_push   1944   1   3   %oparray_pop   1943   1   3   %oparray_pop   1942   1   3   %oparray_pop   0Policy   1928   1   3   %oparray_pop   1801   1   3   %oparray_pop   --nostringval--   %errorexec_pop   .runexec2   --nostringval--   0Policy   --nostringval--   2   %stopped_push   --nostringval--   %ztokenexec_continue   (scanner state)   0Policy   0Policy   0Policy   0Policy   1940   8   3   %oparray_pop   0Policy   1938   11   3   %oparray_pop   0Policy   1907   10   3   %oparray_pop   0Policy   1906   16   3   %oparray_pop   0Policy   --dict:1/10(L)--   0Policy   3   %dict_continue   1903   19   3   %oparray_pop
+Dictionary stack:   --dict:753/1123(ro)(G)--   --dict:0/20(G)--   --dict:90/200(L)--
+Current allocation mode is local
+Current file position is 87
+GPL Ghostscript 10.02.1: Unrecoverable error, exit code 1
+identify: UnableToOpenConfigureFile `delegates.xml' @ warning/configure.c/GetConfigureOptions/722.
+identify: FailedToExecuteCommand `'gs' -sstdout=%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=500000000 -dAlignToPixels=0 -dGridFitTT=2 '-sDEVICE=pngalpha' -dTextAlphaBits=4 -dGraphicsAlphaBits=4 '-r72x72' -dEPSCrop  '-sOutputFile=/tmp/magick-bV6NrV4tLWZLmoAsXi5D8a35DpDHLRTM%d' '-f/tmp/magick-uFBd7M3zYVpjWuLDdaTux4omEO5DoAVh' '-f/tmp/magick-OmGE7RzU4kuQduFMS5JL1Z1oSLghm9tG'' (256) @ error/ghostscript-private.h/ExecuteGhostscriptCommand/75.
+identify: FailedToExecuteCommand `'gs' -sstdout=%stderr -dQUIET -dSAFER -dBATCH -dNOPAUSE -dNOPROMPT -dMaxBitmap=500000000 -dAlignToPixels=0 -dGridFitTT=2 '-sDEVICE=pngalpha' -dTextAlphaBits=4 -dGraphicsAlphaBits=4 '-r72x72' -dEPSCrop  '-sOutputFile=/tmp/magick-bV6NrV4tLWZLmoAsXi5D8a35DpDHLRTM%d' '-f/tmp/magick-uFBd7M3zYVpjWuLDdaTux4omEO5DoAVh' '-f/tmp/magick-OmGE7RzU4kuQduFMS5JL1Z1oSLghm9tG' -c showpage' (256) @ error/ghostscript-private.h/ExecuteGhostscriptCommand/75.

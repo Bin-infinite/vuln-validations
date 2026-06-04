@@ -1,0 +1,33 @@
+[Parsed_nullsrc_0 @ 0x510000000040] size:16x8 rate:25/1 duration:0.100000 sar:1/1
+Input #0, lavfi, from 'nullsrc=s=16x8:d=0.1':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p, 16x8 [SAR 1:1 DAR 2:1], 25 fps, 25 tbr, 25 tbn
+[out#0/null @ 0x511000000400] No explicit maps, mapping streams automatically...
+[vost#0:0/wrapped_avframe @ 0x517000000080] Created video stream from input stream 0:0
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> wrapped_avframe (native))
+[vost#0:0/wrapped_avframe @ 0x517000000080] Starting thread...
+[vf#0:0 @ 0x50e00006a1c0] Starting thread...
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Starting thread...
+[in#0/lavfi @ 0x512000000040] Starting thread...
+Press [q] to stop, [?] for help
+[in#0/lavfi @ 0x512000000040] EOF while reading input
+[in#0/lavfi @ 0x512000000040] Terminating thread with return code 0 (success)
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Decoder thread received EOF packet
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Decoder returned EOF, finishing
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Terminating thread with return code 0 (success)
+[graph 0 input from stream 0:0 @ 0x510000008140] w:16 h:8 pixfmt:yuv420p tb:1/25 fr:25/1 sar:1/1 csp:unknown range:unknown
+src/libavfilter/vf_v360.c:4780:13: runtime error: -8.59003e+19 is outside the range of representable values of type 'int'
+    #0 0x5f7675265943 in config_output /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_v360.c:4780:13
+    #1 0x5f7674514b73 in ff_filter_config_links /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:371:31
+    #2 0x5f767452ef67 in graph_config_links /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfiltergraph.c:254:24
+    #3 0x5f767452ef67 in avfilter_graph_config /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfiltergraph.c:1251:16
+    #4 0x5f76742cf307 in configure_filtergraph /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:1763:16
+    #5 0x5f76742beaa3 in send_frame /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2673:15
+    #6 0x5f76742beaa3 in filter_thread /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2829:19
+    #7 0x5f76743729e6 in task_wrapper /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_sched.c:2447:11
+    #8 0x5f7674218b0c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #9 0x7d8630a9caa3 in start_thread nptl/pthread_create.c:447:8
+    #10 0x7d8630b29c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_v360.c:4780:13 

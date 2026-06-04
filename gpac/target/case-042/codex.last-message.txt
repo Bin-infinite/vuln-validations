@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The executable PoC (`gsfmx:mpck=1`) reproducibly triggers ASan `heap-buffer-overflow` in `src/filters/mux_gsf.c:264` inside `gsfmx_send_packets`, caused by unsigned 32-bit wrap in the fragmentation size arithmetic.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/home/kery-qi/yf/gpac/row-validation-output/case-042/result.json`

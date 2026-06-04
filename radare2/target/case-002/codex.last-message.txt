@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+UBSan reproduced the null-pointer undefined behavior twice in `r_read_at_le64` at `libr/include/r_endian.h:223` using `library-harness` validation. The final completion gate passed with the Chinese report required.
+
+Result JSON: `/home/kery-qi/yf/radare2/row-validation-output/case-002/result.json`

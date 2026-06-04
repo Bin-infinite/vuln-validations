@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+The ASan run reproduced a heap-buffer-overflow in `src/laser/lsr_dec.c:796` inside `lsr_read_id` using `library-harness` mode. Final gate passed with `--require-zh-report`.
+
+`result.json`: [result.json](/tmp/gpac-latest-recheck-20260604/cases/case-001/result.json)

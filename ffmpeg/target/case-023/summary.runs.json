@@ -1,0 +1,11 @@
+{
+  "file": "libavformat/iamf_writer.c",
+  "function": "write_parameter_block",
+  "id": "case-023",
+  "runs": 3,
+  "sanitizers_detected": [
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "case-045",
+  "row": {
+    "file": "src/isomedia/isom_read.c",
+    "function": "gf_isom_release_segment",
+    "id": "case-045",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 45
+}

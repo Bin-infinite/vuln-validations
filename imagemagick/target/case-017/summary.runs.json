@@ -1,0 +1,12 @@
+{
+  "file": "coders/miff.c",
+  "function": "WriteMIFFImage",
+  "id": "case-017",
+  "runs": 6,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

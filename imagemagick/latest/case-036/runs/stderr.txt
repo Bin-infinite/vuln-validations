@@ -1,0 +1,21 @@
+magick: CacheResourcesExhausted `/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-036/inputs/palette-2048.gif' @ error/cache.c/OpenPixelCache/3995.
+
+=================================================================
+==1594106==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 262144 byte(s) in 1 object(s) allocated from:
+    #0 0x59137ada8273 in malloc (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0xc8273) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+    #1 0x77bceb350541 in TransformsRGBImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/colorspace.c:2438:26
+    #2 0x77bcea61d51f in CLISimpleOperatorImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:2101:18
+    #3 0x77bcea60647f in CLISimpleOperatorImages /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:3802:12
+    #4 0x77bcea5f19c5 in CLIOption /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:5488:16
+    #5 0x77bcea3b8662 in ProcessCommandOptions /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:706:7
+    #6 0x77bcea3ba504 in MagickImageCommand /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:1392:5
+    #7 0x77bcea3b5e45 in MagickCommandGenesis /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:177:14
+    #8 0x59137ade9003 in MagickMain /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:162:10
+    #9 0x59137ade9003 in main /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:193:10
+    #10 0x77bce8a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x77bce8a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x59137ad0d424 in _start (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0x2d424) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+
+SUMMARY: AddressSanitizer: 262144 byte(s) leaked in 1 allocation(s).

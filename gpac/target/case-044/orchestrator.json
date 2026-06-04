@@ -1,0 +1,50 @@
+{
+  "case_id": "case-044",
+  "codex_returncode": null,
+  "duration_seconds": 0.00084,
+  "finished_utc": "2026-06-03T11:44:48.851817+00:00",
+  "last_message": "/home/kery-qi/yf/gpac/row-validation-output/case-044/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-044",
+  "prompt": "/home/kery-qi/yf/gpac/row-validation-output/case-044/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+    "complete": true,
+    "file": "src/isomedia/hint_track.c",
+    "function": "gf_isom_setup_hint_track",
+    "harness": {
+      "harness_design_rationale": "The harness opens a local malformed MP4 in edit mode, finds the parsed hint track by media type, then calls the public setup API exactly once. The input generator creates valid top-level ISO boxes with one hint track whose `minf` contains `dinf` and `stbl` but intentionally omits the media header box.",
+      "harness_evidence_role": "confirming evidence; both captured PoC runs are from this harness linked against the sanitizer-built target library.",
+      "harness_necessity": "The normal `MP4Box -hint` path creates a new hint track with an `hmhd` box through `gf_isom_new_track`, so it does not expose the malformed parsed-library state needed to test the exported setup API with a missing `InfoHeader`.",
+      "harness_used": "yes",
+      "related_library": "sanitizer-built libgpac shared library at `/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0`",
+      "related_library_entrypoint": "`gf_isom_open(..., GF_ISOM_OPEN_EDIT, ...)`, `gf_isom_get_track_count`, `gf_isom_get_media_type`, and confirming call `gf_isom_setup_hint_track(file, hint_track, GF_ISOM_HINT_RTP)`"
+    },
+    "id": "case-044",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/home/kery-qi/yf/gpac/row-validation-output/case-044",
+    "repo": "/home/kery-qi/yf/gpac",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/home/kery-qi/yf/gpac/row-validation-output/case-044/reports/case.md",
+    "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-044/result.json",
+    "run_count": 2,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Null Pointer Dereference",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-044/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-044/result.json",
+  "row": {
+    "file": "src/isomedia/hint_track.c",
+    "function": "gf_isom_setup_hint_track",
+    "id": "case-044",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 44,
+  "started_utc": "2026-06-03T11:44:48.850977+00:00",
+  "status": "skipped-existing",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-044/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-044/codex.stdout.txt"
+}

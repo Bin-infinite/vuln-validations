@@ -1,0 +1,10 @@
+{
+  "file": "libr/util/str.c",
+  "function": "r_str_replace",
+  "id": "case-028",
+  "runs": 3,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

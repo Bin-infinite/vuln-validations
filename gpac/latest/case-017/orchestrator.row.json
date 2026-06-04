@@ -1,0 +1,10 @@
+{
+  "case_id": "case-017",
+  "row": {
+    "file": "src/isomedia/track.c",
+    "function": "GetESD",
+    "id": "case-017",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 17
+}

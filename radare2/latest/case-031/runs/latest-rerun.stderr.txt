@@ -1,0 +1,398 @@
+../libr/util/libstore.c:80:10: runtime error: call to function r_asm_plugin_add through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/asm/asm.c:18: note: r_asm_plugin_add defined here
+    #0 0x729c9473ed72 in r_libstore_add /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/libstore.c:80:10
+    #1 0x729c9473dd31 in libstore_add_static /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/libstore.c:105:3
+    #2 0x729c9473dd31 in r_libstore_load /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/libstore.c:120:8
+    #3 0x729c9473d990 in r_libstore_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/libstore.c:29:3
+    #4 0x729c8fb05a65 in r_asm_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/asm/asm.c:306:2
+    #5 0x729c8c2b306d in r_egg_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/egg/egg.c:55:14
+    #6 0x729c8eea39b0 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2554:14
+    #7 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #8 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #9 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #10 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/libstore.c:80:10 
+../libr/lang/lang.c:186:16: runtime error: call to function lang_c_init through pointer to incorrect function type 'bool (*)(struct r_lang_session_t *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/lang/p/c.c:94: note: lang_c_init defined here
+    #0 0x729c8a7e7fb6 in r_lang_plugin_add /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/lang/lang.c:186:16
+    #1 0x729c8a7e7c2e in lang_load_plugins /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/lang/lang.c:45:3
+    #2 0x729c9473dc07 in r_libstore_load /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/libstore.c:116:8
+    #3 0x729c9473d990 in r_libstore_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/libstore.c:29:3
+    #4 0x729c8a7e76c3 in r_lang_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/lang/lang.c:75:2
+    #5 0x729c8eea3ced in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2572:15
+    #6 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #7 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #8 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #9 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/lang/lang.c:186:16 
+../subprojects/sdb/src/ht.inc.c:20:26: runtime error: call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/include/sdb/sdb.h:336: note: sdb_hash defined here
+    #0 0x6174985be39e in hashfn /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:20:26
+    #1 0x6174985be39e in bucketfn /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:24:9
+    #2 0x6174985be956 in ht_pp_find_kv /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:307:31
+    #3 0x6174985fe422 in sdb_exists /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/sdb.c:386:22
+    #4 0x6174985fe2e2 in sdb_add /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/sdb.c:366:6
+    #5 0x729c8c7315d9 in r_anal_pin_set /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/pin.c:57:9
+    #6 0x729c8c7315d9 in r_anal_pin_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/pin.c:69:2
+    #7 0x729c8c63256c in r_anal_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:252:8
+    #8 0x729c8eea40d7 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2583:15
+    #9 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #10 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #11 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #12 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:20:26 
+../libr/core/core.c:2595:2: runtime error: call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_config.c:5: note: _ac_free defined here
+    #0 0x729c8eeaf759 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2595:2
+    #1 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #2 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #3 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #4 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/core/core.c:2595:2 
+../libr/util/lib.c:686:3: runtime error: call to function r_bin_plugin_add through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/bin/bin.c:551: note: r_bin_plugin_add defined here
+    #0 0x729c9473d129 in r_lib_add_static /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/lib.c:686:3
+    #1 0x729c8d1651d4 in bin_load_plugins /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/bin/bin.c:42:2
+    #2 0x729c9473dc07 in r_libstore_load /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/libstore.c:116:8
+    #3 0x729c9473d990 in r_libstore_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/libstore.c:29:3
+    #4 0x729c8d164970 in r_bin_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/bin/bin.c:1049:2
+    #5 0x729c8eea56b5 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2620:14
+    #6 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #7 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #8 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #9 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/lib.c:686:3 
+../libr/core/core.c:2646:2: runtime error: call to function r_num_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/unum.c:62: note: r_num_free defined here
+    #0 0x729c8eeaf7cc in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2646:2
+    #1 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #2 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #3 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #4 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/core/core.c:2646:2 
+../libr/core/core.c:2669:2: runtime error: call to function r_reg_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/reg.c:441: note: r_reg_free defined here
+    #0 0x729c8eeaf839 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2669:2
+    #1 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #2 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #3 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #4 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/core/core.c:2669:2 
+../libr/util/list.c:121:3: runtime error: call to function r_reg_arena_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/arena.c:219: note: r_reg_arena_free defined here
+    #0 0x729c94740676 in r_list_delete /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:121:3
+    #1 0x729c94740849 in r_list_delete_data /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:110:4
+    #2 0x729c8c114a0d in r_reg_free_internal /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/reg.c:241:9
+    #3 0x729c8c11997c in r_reg_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/reg.c:443:3
+    #4 0x729c8eea7081 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2669:2
+    #5 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #6 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #7 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #8 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #9 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #10 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:121:3 
+../subprojects/sdb/src/ht.inc.c:28:26: runtime error: call to function sdb_strdup through pointer to incorrect function type 'void *(*)(const void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/heap.c:16: note: sdb_strdup defined here
+    #0 0x6174985bd649 in dupkey /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:28:26
+    #1 0x6174985bd649 in insert_update /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:227:17
+    #2 0x729c93f1cb3f in r_config_set /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:493:5
+    #3 0x729c93f1bd8d in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:400:22
+    #4 0x729c8ea82186 in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:3990:3
+    #5 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #6 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #7 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #8 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #9 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:28:26 
+../libr/config/config.c:402:9: runtime error: call to function cb_dirpfx through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:3484: note: cb_dirpfx defined here
+    #0 0x729c93f1be76 in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:402:9
+    #1 0x729c8ea82186 in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:3990:3
+    #2 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #3 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #4 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #5 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #6 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:402:9 
+../libr/config/config.c:410:8: runtime error: call to function cb_anal_cs through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:3542: note: cb_anal_cs defined here
+    #0 0x729c93f1d643 in r_config_set_i_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:410:8
+    #1 0x729c8ea82544 in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4031:2
+    #2 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #3 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #4 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #5 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #6 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:410:8 
+../libr/config/config.c:501:8: runtime error: call to function cb_anal_limits through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:3578: note: cb_anal_limits defined here
+    #0 0x729c93f1cd86 in r_config_set /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:501:8
+    #1 0x729c93f1bd8d in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:400:22
+    #2 0x729c8ea82723 in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4043:2
+    #3 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #4 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #5 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #6 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #7 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:501:8 
+../libr/util/list.c:581:8: runtime error: call to function regcmp through pointer to incorrect function type 'int (*)(const void *, const void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/reg.c:254: note: regcmp defined here
+    #0 0x729c94747e5b in list_insertion_sort_iter /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:581:8
+    #1 0x729c94747e5b in _merge_sort /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:614:2
+    #2 0x729c94747616 in _merge_sort /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:610:10
+    #3 0x729c9474713f in r_list_merge_sort /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:638:16
+    #4 0x729c8c1170e2 in r_reg_reindex /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/reg.c:407:2
+    #5 0x729c8c10acf0 in r_reg_set_profile_string /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/profile.c:416:2
+    #6 0x729c8c637a62 in r_anal_set_reg_profile /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:392:9
+    #7 0x729c8c637a62 in r_anal_use /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:361:4
+    #8 0x729c8ea90258 in cb_analarch /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:424:7
+    #9 0x729c93f1be27 in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:402:9
+    #10 0x729c8ea82e94 in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4090:6
+    #11 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #12 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #13 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #14 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #15 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:581:8 
+../libr/util/list.c:493:14: runtime error: call to function regcmp through pointer to incorrect function type 'int (*)(const void *, const void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/reg.c:254: note: regcmp defined here
+    #0 0x729c94747aee in _merge /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:493:14
+    #1 0x729c94747aee in _merge_sort /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:612:10
+    #2 0x729c9474713f in r_list_merge_sort /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/list.c:638:16
+    #3 0x729c8c1170e2 in r_reg_reindex /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/reg.c:407:2
+    #4 0x729c8c10acf0 in r_reg_set_profile_string /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/profile.c:416:2
+    #5 0x729c8c637a62 in r_anal_set_reg_profile /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:392:9
+    #6 0x729c8c637a62 in r_anal_use /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:361:4
+    #7 0x729c8ea90258 in cb_analarch /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:424:7
+    #8 0x729c93f1be27 in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:402:9
+    #9 0x729c8ea82e94 in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4090:6
+    #10 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #11 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #12 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #13 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #14 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #15 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #16 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:493:14 
+../libr/arch/arch.c:115:2: runtime error: call to function _arch_session_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_session.c:5: note: _arch_session_free defined here
+    #0 0x729c90de9171 in r_arch_use /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch.c:115:2
+    #1 0x729c90de9e02 in r_arch_use_decoder /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch.c:140:11
+    #2 0x729c8ea91713 in cb_archdecoder /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:478:7
+    #3 0x729c93f1be27 in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:402:9
+    #4 0x729c8ea82f5e in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4097:6
+    #5 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #6 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #7 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #8 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #9 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/arch/arch.c:115:2 
+../libr/arch/arch_session.c:9:3: runtime error: call to function _arch_session_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_session.c:5: note: _arch_session_free defined here
+    #0 0x729c90df69e6 in _arch_session_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_session.c:9:3
+    #1 0x729c90de7dbc in r_arch_use /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch.c:115:2
+    #2 0x729c90de9e02 in r_arch_use_decoder /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch.c:140:11
+    #3 0x729c8ea91713 in cb_archdecoder /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:478:7
+    #4 0x729c93f1be27 in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:402:9
+    #5 0x729c8ea82f5e in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4097:6
+    #6 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #7 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #8 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #9 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #10 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/arch/arch_session.c:9:3 
+../subprojects/sdb/src/ht.inc.c:45:3: runtime error: call to function sdbkv_fini through pointer to incorrect function type 'void (*)(struct ht_pp_kv *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.c:5: note: sdbkv_fini defined here
+    #0 0x6174985bb8d6 in freefn /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:45:3
+    #1 0x6174985bb424 in ht_pp_free /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/ht.inc.c:137:5
+    #2 0x6174985ff011 in sdb_reset /home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/src/sdb.c:479:2
+    #3 0x729c8ea4243d in r_core_anal_cc_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cbin.c:806:2
+    #4 0x729c8ea98e18 in cb_asmos /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:1167:2
+    #5 0x729c93f1be27 in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:402:9
+    #6 0x729c8ea837ec in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4182:6
+    #7 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #8 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #9 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #10 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #11 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #12 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #13 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:45:3 
+../libr/arch/arch_session.c:8:3: runtime error: call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_config.c:5: note: _ac_free defined here
+    #0 0x729c90df697f in _arch_session_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_session.c:8:3
+    #1 0x729c90df621d in _arch_session_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_session.c:9:3
+    #2 0x729c90de7dbc in r_arch_use /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch.c:115:2
+    #3 0x729c8c6378c9 in r_anal_use /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:355:14
+    #4 0x729c8fb08990 in r_asm_use /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/asm/asm.c:503:7
+    #5 0x729c8ea9e171 in cb_asmarch /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:863:7
+    #6 0x729c93f1be27 in r_config_set_cb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/config/config.c:402:9
+    #7 0x729c8ea84cd0 in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4326:25
+    #8 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #9 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #10 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #11 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #12 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/arch/arch_session.c:8:3 
+../libr/cons/cons.c:1712:2: runtime error: call to function r_cons_context_free_internal through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/cons/cons.c:1537: note: r_cons_context_free_internal defined here
+    #0 0x729c938ec449 in r_cons_pop /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/cons/cons.c:1712:2
+    #1 0x729c8eb46ba8 in r_core_cmd_str /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd.c:7071:2
+    #2 0x729c8eab02fd in update_cmdpdc_options /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:744:15
+    #3 0x729c8ea86b5f in r_core_config_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cconfig.c:4587:2
+    #4 0x729c8eea79a1 in r_core_init /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2692:2
+    #5 0x729c8eea2787 in r_core_new /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:389:2
+    #6 0x729c940c60fc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:866:13
+    #7 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #8 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #9 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #10 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/cons/cons.c:1712:2 
+../libr/core/cmd_print.inc.c:7852:24: runtime error: signed integer overflow: 268435456 * 8 cannot be represented in type 'int'
+    #0 0x729c8ee2520b in cmd_pb /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd_print.inc.c:7852:24
+    #1 0x729c8ebdc763 in cmd_print /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd_print.inc.c:8151:3
+    #2 0x729c8ec65082 in r_core_cmd_subst_i /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd.c:5598:8
+    #3 0x729c8ec58d19 in r_core_cmd_subst /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd.c:4151:10
+    #4 0x729c8eb4e4c4 in run_cmd_depth /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd.c:6602:9
+    #5 0x729c8eb38bca in r_core_cmd /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd.c:6718:8
+    #6 0x729c8eb3ef69 in r_core_cmd_lines /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd.c:6760:8
+    #7 0x729c8eb3f625 in r_core_cmd_file /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd.c:6805:7
+    #8 0x729c8eb3df5a in r_core_run_script /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/cmd.c:1598:13
+    #9 0x729c940d3f2b in run_commands /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:459:13
+    #10 0x729c940ccabc in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:1916:8
+    #11 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #12 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/core/cmd_print.inc.c:7852:24 
+==1625997==WARNING: AddressSanitizer failed to allocate 0xffffffff80000001 bytes
+ERROR: Cannot allocate -2147483648 byte(s)
+../libr/arch/arch.c:270:3: runtime error: call to function r_num_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/unum.c:62: note: r_num_free defined here
+    #0 0x729c90decc01 in r_arch_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch.c:270:3
+    #1 0x729c8c636079 in r_anal_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:305:2
+    #2 0x729c8eecca49 in r_core_fini /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2795:2
+    #3 0x729c8eeceb1a in r_core_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2836:3
+    #4 0x729c940c7efe in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:2073:2
+    #5 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #6 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/arch/arch.c:270:3 
+../libr/arch/arch.c:273:3: runtime error: call to function _arch_session_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_session.c:5: note: _arch_session_free defined here
+    #0 0x729c90decc68 in r_arch_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch.c:273:3
+    #1 0x729c8c636079 in r_anal_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:305:2
+    #2 0x729c8eecca49 in r_core_fini /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2795:2
+    #3 0x729c8eeceb1a in r_core_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2836:3
+    #4 0x729c940c7efe in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:2073:2
+    #5 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #6 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/arch/arch.c:273:3 
+../libr/arch/arch.c:274:3: runtime error: call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_config.c:5: note: _ac_free defined here
+    #0 0x729c90decccf in r_arch_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch.c:274:3
+    #1 0x729c8c636079 in r_anal_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/anal/anal.c:305:2
+    #2 0x729c8eecca49 in r_core_fini /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2795:2
+    #3 0x729c8eeceb1a in r_core_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2836:3
+    #4 0x729c940c7efe in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:2073:2
+    #5 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #6 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/arch/arch.c:274:3 
+../libr/debug/debug.c:434:3: runtime error: call to function r_reg_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/reg/reg.c:441: note: r_reg_free defined here
+    #0 0x729c8df20ce9 in r_debug_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/debug/debug.c:434:3
+    #1 0x729c8eeccc2f in r_core_fini /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2803:12
+    #2 0x729c8eeceb1a in r_core_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2836:3
+    #3 0x729c940c7efe in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:2073:2
+    #4 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #5 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/debug/debug.c:434:3 
+../libr/cons/cons.c:1551:3: runtime error: call to function r_cons_context_free_internal through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/cons/cons.c:1537: note: r_cons_context_free_internal defined here
+    #0 0x729c938ec713 in r_cons_context_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/cons/cons.c:1551:3
+    #1 0x729c938eb1cc in r_cons_free2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/cons/cons.c:333:2
+    #2 0x729c938f1ee5 in r_cons_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/cons/cons.c:711:2
+    #3 0x729c8eeccdb3 in r_core_fini /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2811:2
+    #4 0x729c8eeceb1a in r_core_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2836:3
+    #5 0x729c940c7efe in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:2073:2
+    #6 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #7 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/cons/cons.c:1551:3 
+../libr/asm/asm.c:317:2: runtime error: call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_config.c:5: note: _ac_free defined here
+    #0 0x729c8fb06806 in r_asm_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/asm/asm.c:317:2
+    #1 0x729c8c2b40ee in r_egg_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/egg/egg.c:110:3
+    #2 0x729c8eeccf32 in r_core_fini /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2818:2
+    #3 0x729c8eeceb1a in r_core_free /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/core/core.c:2836:3
+    #4 0x729c940c7efe in r_main_radare2 /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/main/radare2.c:2073:2
+    #5 0x617498585e28 in main /home/kery-qi/yf/radare2-latest-1c97488/build/../binr/radare2/radare2.c:119:9
+    #6 0x729c93c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x729c93c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x6174984ac524 in _start (/home/kery-qi/yf/radare2-latest-1c97488/build/binr/radare2/radare2+0x80524) (BuildId: 846d6dc21fcabfaf75cdea20833c181214493521)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/asm/asm.c:317:2 

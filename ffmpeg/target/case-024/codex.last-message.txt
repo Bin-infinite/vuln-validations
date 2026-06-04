@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The executable PoC using sanitizer-built `build/ffmpeg` triggers LeakSanitizer in `iamf_write_mixing_presentation`, with stack evidence through `libavformat/iamf_writer.c:758`.
+
+Final gate passed with Chinese report required. Machine-readable result is at:
+
+`/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/result.json`

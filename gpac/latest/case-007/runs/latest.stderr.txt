@@ -1,0 +1,15 @@
+[33m[CENC] VP9 mandates that blockAlign="always". Forcing value.
+[0mmedia_tools/av_parsers.c:2279:11: runtime error: member access within null pointer of type 'GF_VPConfig'
+    #0 0x7b5ffca0bfed in gf_vp9_parse_sample /tmp/gpac-latest-wt/src/media_tools/av_parsers.c:2279:11
+    #1 0x7b5ffd1d649b in cenc_encrypt_packet /tmp/gpac-latest-wt/src/filters/encrypt_cenc_isma.c:1982:10
+    #2 0x7b5ffd1d1724 in cenc_process /tmp/gpac-latest-wt/src/filters/encrypt_cenc_isma.c:2756:6
+    #3 0x7b5ffd1d1724 in cenc_enc_process /tmp/gpac-latest-wt/src/filters/encrypt_cenc_isma.c:2792:8
+    #4 0x7b5ffd04f15a in gf_filter_process_task /tmp/gpac-latest-wt/src/filter_core/filter.c:3253:7
+    #5 0x7b5ffd022344 in gf_fs_thread_proc /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2418:3
+    #6 0x7b5ffd01ff34 in gf_fs_run /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2726:3
+    #7 0x6538e379c17b in gpac_main /tmp/gpac-latest-wt/applications/gpac/gpac.c:1585:7
+    #8 0x7b5ffb42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #9 0x7b5ffb42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #10 0x6538e36be3c4 in _start (/tmp/gpac-latest-wt/bin/gcc/gpac+0x523c4) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior media_tools/av_parsers.c:2279:11 

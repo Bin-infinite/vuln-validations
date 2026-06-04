@@ -1,0 +1,10 @@
+{
+  "case_id": "case-007",
+  "row": {
+    "file": "libr/core/cmd_anal.inc.c",
+    "function": "cmd_anal_opcode_bits",
+    "id": "case-007",
+    "type": "Integer Overflow"
+  },
+  "row_number": 7
+}

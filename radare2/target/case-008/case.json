@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008/artifacts",
+  "build_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008/build",
+  "id": "case-008",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008/pocs",
+  "record": {
+    "file": "libr/core/cmd_anal.inc.c",
+    "function": "core_anal_bytes",
+    "id": "case-008",
+    "type": "Integer Overflow"
+  },
+  "report_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008/reports",
+  "run_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008/runs",
+  "tmp_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008/tmp",
+  "workspace_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008/workspace"
+}

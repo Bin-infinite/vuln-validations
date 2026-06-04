@@ -1,0 +1,10 @@
+{
+  "file": "coders/ps.c",
+  "function": "ReadPSImage",
+  "id": "case-057",
+  "runs": 1,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

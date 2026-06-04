@@ -1,0 +1,11 @@
+{
+  "file": "lib/accelerated/x86/sha-x86-ssse3.c",
+  "function": "wrap_x86_hash_fast",
+  "id": "case-005",
+  "runs": 3,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan"
+  ],
+  "type": "Null Pointer Dereference"
+}

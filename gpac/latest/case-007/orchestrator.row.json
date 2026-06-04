@@ -1,0 +1,10 @@
+{
+  "case_id": "case-007",
+  "row": {
+    "file": "src/filters/encrypt_cenc_isma.c",
+    "function": "cenc_encrypt_packet",
+    "id": "case-007",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 7
+}

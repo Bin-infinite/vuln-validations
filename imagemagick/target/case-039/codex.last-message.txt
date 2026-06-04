@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+`ReadPSImage` is reachable through the sanitizer-built `magick identify` executable path. The crafted EPS input triggered UBSan at `coders/ps.c:693` and `coders/ps.c:695` for out-of-range conversion of `1e+20` to `long`.
+
+Final gate passed with `--require-zh-report`.
+
+Result JSON: `/home/kery-qi/yf/imagemagick/row-validation-output/case-039/result.json`

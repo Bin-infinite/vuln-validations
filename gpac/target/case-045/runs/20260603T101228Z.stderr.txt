@@ -1,0 +1,8 @@
+/home/kery-qi/yf/gpac/src/isomedia/isom_read.c:3473:20: runtime error: member access within null pointer of type 'struct __tag_media_box'
+    #0 0x7b1142c650cf in gf_isom_release_segment /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:3473:20
+    #1 0x5af4ef98c87b in main /home/kery-qi/yf/gpac/row-validation-output/case-045/pocs/release_segment_null.c:13:9
+    #2 0x7b114182a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7b114182a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5af4ef8b3374 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-045/build/release_segment_null+0x2b374) (BuildId: 5483215770d6530996a0f8c1681d2ae407df9e0d)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:3473:20 

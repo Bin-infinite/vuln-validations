@@ -1,0 +1,8 @@
+bifs/quantize.c:147:29: runtime error: shift exponent 32 is too large for 32-bit type 'int'
+    #0 0x61725e3dbe37 in Q_Quantize /tmp/gpac-latest-wt/src/bifs/quantize.c:147
+    #1 0x61725e3dbe37 in Q_EncCoordOnUnitSphere /tmp/gpac-latest-wt/src/bifs/quantize.c:226
+    #2 0x61725e3da704 in main /tmp/gpac-latest-recheck-20260604/cases/case-056/pocs/q_enc_unit_sphere_harness.c:31
+    #3 0x7fac4762a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x7fac4762a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x61725e3da384 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-056/build/q_enc_unit_sphere_harness+0x5384) (BuildId: 99798d3ff1276ce7c06eae492ecece2a8bad4c09)
+

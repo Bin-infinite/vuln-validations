@@ -1,0 +1,117 @@
+../subprojects/sdb/src/ht.inc.c:20:26: runtime error: call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/include/sdb/sdb.h:336: note: sdb_hash defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:20:26 
+../subprojects/sdb/src/ht.inc.c:136:6: runtime error: call to function sdbkv_fini through pointer to incorrect function type 'void (*)(struct ht_pp_kv *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/src/ht.c:5: note: sdbkv_fini defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:136:6 
+../libr/lang/lang.c:170:16: runtime error: call to function lang_c_init through pointer to incorrect function type 'bool (*)(struct r_lang_session_t *)'
+/home/kery-qi/yf/radare2/build/../libr/lang/p/c.c:94: note: lang_c_init defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/lang/lang.c:170:16 
+../subprojects/sdb/src/ht.inc.c:28:26: runtime error: call to function sdb_strdup through pointer to incorrect function type 'void *(*)(const void *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/src/heap.c:16: note: sdb_strdup defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:28:26 
+../libr/core/core.c:2659:2: runtime error: call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2/build/../libr/arch/arch_config.c:5: note: _ac_free defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/core/core.c:2659:2 
+../libr/config/config.c:402:9: runtime error: call to function cb_dirpfx through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2/build/../libr/core/cconfig.c:3103: note: cb_dirpfx defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:402:9 
+../libr/config/config.c:410:8: runtime error: call to function cb_anal_cs through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2/build/../libr/core/cconfig.c:3154: note: cb_anal_cs defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:410:8 
+../libr/config/config.c:504:8: runtime error: call to function cb_anal_limits through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2/build/../libr/core/cconfig.c:3190: note: cb_anal_limits defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:504:8 
+../libr/util/list.c:546:8: runtime error: call to function regcmp through pointer to incorrect function type 'int (*)(const void *, const void *)'
+/home/kery-qi/yf/radare2/build/../libr/reg/reg.c:254: note: regcmp defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:546:8 
+../libr/util/list.c:493:14: runtime error: call to function regcmp through pointer to incorrect function type 'int (*)(const void *, const void *)'
+/home/kery-qi/yf/radare2/build/../libr/reg/reg.c:254: note: regcmp defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:493:14 
+../libr/util/list.c:121:3: runtime error: call to function r_reg_item_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2/build/../libr/reg/reg.c:123: note: r_reg_item_free defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:121:3 
+../libr/bin/bfile.c:482:27: runtime error: call to function cfgget through pointer to incorrect function type 'const char *(*)(void *, const char *)'
+/home/kery-qi/yf/radare2/build/../libr/core/core.c:277: note: cfgget defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/bin/bfile.c:482:27 
+WARN: truncated dwarf block
+WARN: Relocs has not been applied. Please use `-e bin.relocs.apply=true` or `-e bin.cache=true` next time
+../subprojects/sdb/src/ls.c:159:3: runtime error: call to function sdbkv_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:572: note: sdbkv_free defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ls.c:159:3 
+=================================================================
+==1255600==ERROR: AddressSanitizer: heap-use-after-free on address 0x506000010a04 at pc 0x7ec6cfc72934 bp 0x7ffc136f54f0 sp 0x7ffc136f54e8
+READ of size 4 at 0x506000010a04 thread T0
+    #0 0x7ec6cfc72933 in r_core_bin_load /home/kery-qi/yf/radare2/build/../libr/core/cfile.c:782:14
+    #1 0x7ec6d4cc6450 in binload /home/kery-qi/yf/radare2/build/../libr/main/radare2.c:575:8
+    #2 0x7ec6d4cbc761 in r_main_radare2 /home/kery-qi/yf/radare2/build/../libr/main/radare2.c:1541:10
+    #3 0x5dcb4e4a2e41 in main /home/kery-qi/yf/radare2/build/../binr/radare2/radare2.c:119:9
+    #4 0x7ec6d482a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7ec6d482a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5dcb4e3c9524 in _start (/home/kery-qi/yf/radare2/build/binr/radare2/radare2+0x81524) (BuildId: 10d163ca5e9e76d8e8d9ca139c267e53f247572d)
+
+0x506000010a04 is located 4 bytes inside of 64-byte region [0x506000010a00,0x506000010a40)
+freed by thread T0 here:
+    #0 0x5dcb4e4640da in free (/home/kery-qi/yf/radare2/build/binr/radare2/radare2+0x11c0da) (BuildId: 10d163ca5e9e76d8e8d9ca139c267e53f247572d)
+    #1 0x7ec6d3fd1049 in r_io_desc_del /home/kery-qi/yf/radare2/build/../libr/io/io_desc.c:61:2
+    #2 0x7ec6d3fd23f9 in r_io_desc_close /home/kery-qi/yf/radare2/build/../libr/io/io_desc.c:178:2
+    #3 0x7ec6cf91f9bb in cmd_open /home/kery-qi/yf/radare2/build/../libr/core/cmd_open.inc.c:2574:11
+    #4 0x7ec6cf9a7bb5 in r_core_cmd_subst_i /home/kery-qi/yf/radare2/build/../libr/core/cmd.c:5386:8
+    #5 0x7ec6cf99fb7d in r_core_cmd_subst /home/kery-qi/yf/radare2/build/../libr/core/cmd.c:4096:10
+    #6 0x7ec6cf89657c in run_cmd_depth /home/kery-qi/yf/radare2/build/../libr/core/cmd.c:6366:9
+    #7 0x7ec6cf881551 in r_core_cmd /home/kery-qi/yf/radare2/build/../libr/core/cmd.c:6469:8
+    #8 0x7ec6cfc7077f in r_core_bin_load /home/kery-qi/yf/radare2/build/../libr/core/cfile.c:735:3
+    #9 0x7ec6d4cc6450 in binload /home/kery-qi/yf/radare2/build/../libr/main/radare2.c:575:8
+    #10 0x7ec6d4cbc761 in r_main_radare2 /home/kery-qi/yf/radare2/build/../libr/main/radare2.c:1541:10
+    #11 0x5dcb4e4a2e41 in main /home/kery-qi/yf/radare2/build/../binr/radare2/radare2.c:119:9
+    #12 0x7ec6d482a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7ec6d482a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x5dcb4e3c9524 in _start (/home/kery-qi/yf/radare2/build/binr/radare2/radare2+0x81524) (BuildId: 10d163ca5e9e76d8e8d9ca139c267e53f247572d)
+
+previously allocated by thread T0 here:
+    #0 0x5dcb4e46455d in calloc (/home/kery-qi/yf/radare2/build/binr/radare2/radare2+0x11c55d) (BuildId: 10d163ca5e9e76d8e8d9ca139c267e53f247572d)
+    #1 0x7ec6d3fd06dd in r_io_desc_new /home/kery-qi/yf/radare2/build/../libr/io/io_desc.c:12:18
+    #2 0x7ec6d3ffceda in mmap_open /home/kery-qi/yf/radare2/build/../libr/io/p/io_default.c:254:15
+    #3 0x7ec6d3ffceda in __open /home/kery-qi/yf/radare2/build/../libr/io/p/io_default.c:286:10
+    #4 0x7ec6d3fd17ee in r_io_desc_open /home/kery-qi/yf/radare2/build/../libr/io/io_desc.c:122:18
+    #5 0x7ec6d3f9f317 in r_io_open_nomap /home/kery-qi/yf/radare2/build/../libr/io/io.c:63:18
+    #6 0x7ec6cfc6d97d in r_core_file_open /home/kery-qi/yf/radare2/build/../libr/core/cfile.c:962:16
+    #7 0x7ec6d4cbc839 in r_main_radare2 /home/kery-qi/yf/radare2/build/../libr/main/radare2.c:1491:14
+    #8 0x5dcb4e4a2e41 in main /home/kery-qi/yf/radare2/build/../binr/radare2/radare2.c:119:9
+    #9 0x7ec6d482a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7ec6d482a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5dcb4e3c9524 in _start (/home/kery-qi/yf/radare2/build/binr/radare2/radare2+0x81524) (BuildId: 10d163ca5e9e76d8e8d9ca139c267e53f247572d)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/radare2/build/../libr/core/cfile.c:782:14 in r_core_bin_load
+Shadow bytes around the buggy address:
+  0x506000010780: fd fd fd fa fa fa fa fa fd fd fd fd fd fd fd fa
+  0x506000010800: fa fa fa fa fd fd fd fd fd fd fd fd fa fa fa fa
+  0x506000010880: fd fd fd fd fd fd fd fd fa fa fa fa fd fd fd fd
+  0x506000010900: fd fd fd fd fa fa fa fa fd fd fd fd fd fd fd fd
+  0x506000010980: fa fa fa fa fd fd fd fd fd fd fd fa fa fa fa fa
+=>0x506000010a00:[fd]fd fd fd fd fd fd fd fa fa fa fa 00 00 00 00
+  0x506000010a80: 00 00 00 00 fa fa fa fa fd fd fd fd fd fd fd fd
+  0x506000010b00: fa fa fa fa 00 00 00 00 00 00 00 00 fa fa fa fa
+  0x506000010b80: 00 00 00 00 00 00 00 03 fa fa fa fa 00 00 00 00
+  0x506000010c00: 00 00 00 03 fa fa fa fa 00 00 00 00 00 00 00 00
+  0x506000010c80: fa fa fa fa 00 00 00 00 00 00 00 fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1255600==ABORTING

@@ -1,0 +1,13 @@
+[37mSystem info: 15686 MB RAM - 16 cores - main thread ID -555632704
+[0m/home/kery-qi/yf/gpac/src/filters/in_file.c:83:15: runtime error: null pointer passed as argument 1, which is declared to never be null
+/usr/include/string.h:160:33: note: nonnull attribute specified here
+    #0 0x777be0a23129 in filein_initialize_ex /home/kery-qi/yf/gpac/src/filters/in_file.c:83:7
+    #1 0x777be083b8d1 in gf_filter_new_finalize /home/kery-qi/yf/gpac/src/filter_core/filter.c:581:8
+    #2 0x777be0839cc6 in gf_filter_new /home/kery-qi/yf/gpac/src/filter_core/filter.c:483:7
+    #3 0x777be081aa58 in gf_fs_load_filter_internal /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:1393:13
+    #4 0x5c44733b8d3d in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1426:15
+    #5 0x777bdec2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x777bdec2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5c44732db3c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/filters/in_file.c:83:15 

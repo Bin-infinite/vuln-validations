@@ -1,0 +1,10 @@
+{
+  "case_id": "case-023",
+  "row": {
+    "file": "src/isomedia/box_code_base.c",
+    "function": "extl_box_read",
+    "id": "case-023",
+    "type": "Integer Overflow"
+  },
+  "row_number": 23
+}

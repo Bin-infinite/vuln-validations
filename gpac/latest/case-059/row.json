@@ -1,0 +1,6 @@
+{
+  "file": "src/utils/xml_bin_custom.c",
+  "function": "gf_xml_parse_bit_sequence_bs",
+  "id": "case-059",
+  "type": "Null Pointer Dereference"
+}

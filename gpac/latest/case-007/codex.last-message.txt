@@ -1,0 +1,5 @@
+Verdict: `confirmed` (`executable-poc`).
+
+The sanitizer-built `gpac` executable reproduced a UBSan null pointer dereference through `cenc_encrypt_packet -> gf_vp9_parse_sample`. Final completion gate passed with the Chinese report required.
+
+`result.json`: `/tmp/gpac-latest-recheck-20260604/cases/case-007/result.json`

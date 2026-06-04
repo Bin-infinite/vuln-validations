@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/util/format.c",
+  "function": "r_print_format_hexpairs",
+  "harness": {
+    "harness_design_rationale": "The harness includes the original `format.c` translation unit, creates a sparse readable mapping through `INT_MAX`, and calls the helper with `i = INT_MAX - 1` and `size = 3`. The first two reads are valid, and the third iteration evaluates `i + j` with signed `int` overflow.",
+    "harness_evidence_role": "confirming evidence for this static library helper.",
+    "harness_necessity": "`r_print_format_hexpairs` is `static`, and the exported dispatcher copies `len + 2` bytes before dispatch. Near-`INT_MAX` lengths therefore trigger a separate UBSan finding in `r_print_format` before the `X` helper can be isolated.",
+    "harness_used": "`/home/kery-qi/yf/radare2/row-validation-output/case-010/pocs/hexpairs_direct_harness.c`",
+    "related_library": "`libr_util` (`/home/kery-qi/yf/radare2/libr/util/format.c`, sanitized build under `/home/kery-qi/yf/radare2/build/libr/util/`)",
+    "related_library_entrypoint": "direct call to the static internal helper `r_print_format_hexpairs`; auxiliary API run used exported `r_print_format`."
+  },
+  "id": "case-010",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-010",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-010/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-010/result.json",
+  "run_count": 5,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-010/summary.zh.md"
+}

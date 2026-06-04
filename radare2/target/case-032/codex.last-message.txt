@@ -1,0 +1,9 @@
+Validated `case-032` only.
+
+Verdict: `confirmed`  
+Mode: `executable-poc`  
+Evidence: ASan `heap-use-after-free` in `r_core_bin_load` at `libr/core/cfile.c:782`, reproduced via the sanitizer-built `radare2` executable with `cmd.load=o-.`.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/home/kery-qi/yf/radare2/row-validation-output/case-032/result.json`

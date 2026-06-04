@@ -1,0 +1,7 @@
+Validated exactly case-056.
+
+Verdict: `confirmed` memory leak in `coders/tiff.c:WriteGROUP4Image`. LSan reports leaked allocations from `CloneImage()` at `coders/tiff.c:2636` when the temporary-file error path returns without destroying `huffman_image`.
+
+Final gate passed with Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/imagemagick/row-validation-output/case-056/result.json`

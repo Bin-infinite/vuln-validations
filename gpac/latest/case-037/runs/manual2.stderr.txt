@@ -1,0 +1,8 @@
+media_tools/av_parsers.c:1540:13: runtime error: shift exponent 32 is too large for 32-bit type 'int'
+    #0 0x7103c8a59636 in av1_read_ns /tmp/gpac-latest-wt/src/media_tools/av_parsers.c:1540:13
+    #1 0x5872d1125a27 in main /tmp/gpac-latest-recheck-20260604/cases/case-037/pocs/av1_read_ns_harness.c:75:11
+    #2 0x7103ccc2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7103ccc2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5872d104c374 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-037/build/av1_read_ns_harness+0x2c374) (BuildId: e3ed7e812a49fddb2d1a9d2062259c35e6401bbf)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior media_tools/av_parsers.c:1540:13 

@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+The sanitizer-built `gpac` executable reproduced a UBSan diagnostic in `mpgviddmx_process` at `src/filters/reframe_mpgvid.c:1037` across two confirming runs. Final gate passed with Chinese report required.
+
+Result JSON: [result.json](/tmp/gpac-latest-recheck-20260604/cases/case-054/result.json)

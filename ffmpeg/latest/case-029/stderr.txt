@@ -1,0 +1,9 @@
+src/libavcodec/g723_1_parser.c:41:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'
+    #0 0x604f4a02a3ef in g723_1_parse /home/kery-qi/yf/ffmpeg-latest/build/src/libavcodec/g723_1_parser.c:41:39
+    #1 0x604f4a029a59 in main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12
+    #2 0x78789ba2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x78789ba2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x604f49f50344 in _start (/home/kery-qi/yf/ffmpeg-latest/latest-recheck/case-029/build/g723_parser_overflow_harness+0x2c344) (BuildId: b330561b794656f3a7f5de26bf8fdba23602747b)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavcodec/g723_1_parser.c:41:39 
+timeout: the monitored command dumped core

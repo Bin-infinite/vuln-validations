@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/include/r_endian.h",
+  "function": "r_read_at_le64",
+  "harness": {
+    "harness_design_rationale": "the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.",
+    "harness_evidence_role": "confirming evidence for this library-harness validation mode.",
+    "harness_necessity": "the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.",
+    "harness_used": "yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`",
+    "related_library": "radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.",
+    "related_library_entrypoint": "`r_read_at_le64(const void *src, size_t offset)`"
+  },
+  "id": "case-002",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-002/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-002/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-002/summary.zh.md"
+}

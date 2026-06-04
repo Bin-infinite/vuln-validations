@@ -1,0 +1,10 @@
+[case-028-log] size=0x48 caller_offset=0xf6bf78 symbol=(none)
+[case-028-log] size=0x58 caller_offset=0xf6d0b9 symbol=(none)
+[case-028-log] size=0x58 caller_offset=0xf717f8 symbol=(none)
+[case-028-log] size=0x58 caller_offset=0xf86618 symbol=(none)
+[case-028-log] size=0x68 caller_offset=0xf882a8 symbol=(none)
+[case-028-log] size=0x58 caller_offset=0xf78009 symbol=(none)
+[case-028-log] size=0x48 caller_offset=0x10f702f symbol=(none)
+gf_isom_add_sample returned 0
+[case-028-log] size=0x68 caller_offset=0x1080f76 symbol=(none)
+ISO File Writing: |====================| (100/100)                                                        gf_isom_close returned 0

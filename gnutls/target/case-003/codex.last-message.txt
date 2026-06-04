@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The null pointer dereference in `lib/nettle/mac.c::wrap_nettle_mac_fast` was validated with ASan via a library harness calling `gnutls_hmac_fast()` with `ptext == NULL` and `ptext_len == 1`. The confirming stack reaches `wrap_nettle_mac_fast` at `lib/nettle/mac.c:446`.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/home/kery-qi/yf/gnutls/row-validation-output/case-003/result.json`

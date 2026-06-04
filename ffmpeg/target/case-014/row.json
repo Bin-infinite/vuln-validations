@@ -1,0 +1,6 @@
+{
+  "file": "libavfilter/vf_convolution.c",
+  "function": "filter_slice",
+  "id": "case-014",
+  "type": "Integer Overflow"
+}

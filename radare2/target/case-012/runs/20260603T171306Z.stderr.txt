@@ -1,0 +1,20 @@
+/home/kery-qi/yf/radare2/libr/io/p/io_dsc.c:1197:36: runtime error: division by zero
+    #0 0x5c0294175987 in rebase_bytes_v2 /home/kery-qi/yf/radare2/libr/io/p/io_dsc.c:1197:36
+    #1 0x5c0294174c9e in main /home/kery-qi/yf/radare2/row-validation-output/case-012/pocs/harness_rebase_v2.c:35:2
+    #2 0x72f7ada2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x72f7ada2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5c02940a0524 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-012/build/harness_rebase_v2+0x3a524) (BuildId: 3d8b90a36fa6989e3f7498bd9810dfebcf7a1703)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/radare2/libr/io/p/io_dsc.c:1197:36 
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1213831==ERROR: AddressSanitizer: FPE on unknown address 0x5c0294174f06 (pc 0x5c0294174f06 bp 0x7ffea32b6f90 sp 0x7ffea32b6e90 T0)
+    #0 0x5c0294174f06 in rebase_bytes_v2 /home/kery-qi/yf/radare2/libr/io/p/io_dsc.c:1197:36
+    #1 0x5c0294174c9e in main /home/kery-qi/yf/radare2/row-validation-output/case-012/pocs/harness_rebase_v2.c:35:2
+    #2 0x72f7ada2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x72f7ada2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5c02940a0524 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-012/build/harness_rebase_v2+0x3a524) (BuildId: 3d8b90a36fa6989e3f7498bd9810dfebcf7a1703)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: FPE /home/kery-qi/yf/radare2/libr/io/p/io_dsc.c:1197:36 in rebase_bytes_v2
+==1213831==ABORTING

@@ -1,0 +1,10 @@
+Verdict: `confirmed`.
+
+Validated case `case-008` with an executable PoC against the sanitizer-built `magick` binary. UBSan reproduces at `coders/xcf.c:756` in `load_level`.
+
+Final gate passed with `--require-zh-report`.
+
+Artifacts:
+- English report: `/home/kery-qi/yf/imagemagick/row-validation-output/case-008/reports/case.md`
+- Chinese summary: `/home/kery-qi/yf/imagemagick/row-validation-output/case-008/summary.zh.md`
+- Result JSON: `/home/kery-qi/yf/imagemagick/row-validation-output/case-008/result.json`

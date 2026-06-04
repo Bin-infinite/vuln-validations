@@ -1,0 +1,5 @@
+Invalid option -OutFor
+[WARNING] An invalid option has been ignored.
+[ERROR] Required parameters are missing
+Example: /home/kery-qi/yf/openjpeg/build/bin/opj_decompress -i image.j2k -o image.pgm
+   Help: /home/kery-qi/yf/openjpeg/build/bin/opj_decompress -h

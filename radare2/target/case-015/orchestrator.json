@@ -1,0 +1,50 @@
+{
+  "case_id": "case-015",
+  "codex_returncode": 0,
+  "duration_seconds": 450.859689,
+  "finished_utc": "2026-06-03T17:14:44.151662+00:00",
+  "last_message": "/home/kery-qi/yf/radare2/row-validation-output/case-015/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015",
+  "prompt": "/home/kery-qi/yf/radare2/row-validation-output/case-015/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/radare2/build",
+    "complete": true,
+    "file": "shlr/java/class.c",
+    "function": "r_bin_java_line_number_table_attr_new",
+    "harness": {
+      "harness_design_rationale": "The harness avoids unrelated CLI parser copying and allocation behavior. It supplies a valid attribute header but no bytes for `line_number_table_length`, matching the shortest buffer accepted by the target's `if (sz < 6)` guard.",
+      "harness_evidence_role": "confirming evidence.",
+      "harness_necessity": "The function depends on Java parser global state for constant-pool name resolution. The harness initializes that state with a minimal in-memory class containing the `LineNumberTable` UTF-8 constant, then calls the target parser with an exact 6-byte heap allocation to expose the API boundary read.",
+      "harness_used": "yes",
+      "related_library": "`/home/kery-qi/yf/radare2/build/shlr/libr2java.a`",
+      "related_library_entrypoint": "`r_bin_java_line_number_table_attr_new(RBinJavaObj *bin, ut8 *buf, ut64 sz, ut64 buf_offset)`"
+    },
+    "id": "case-015",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/home/kery-qi/yf/radare2/row-validation-output/case-015",
+    "repo": "/home/kery-qi/yf/radare2",
+    "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+    "report": "/home/kery-qi/yf/radare2/row-validation-output/case-015/reports/case.md",
+    "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-015/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Out-of-bounds Read",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-015/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-015/result.json",
+  "row": {
+    "file": "shlr/java/class.c",
+    "function": "r_bin_java_line_number_table_attr_new",
+    "id": "case-015",
+    "type": "Out-of-bounds Read"
+  },
+  "row_number": 15,
+  "started_utc": "2026-06-03T17:07:13.291973+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-015/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-015/codex.stdout.txt"
+}

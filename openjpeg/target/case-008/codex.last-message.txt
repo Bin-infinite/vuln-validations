@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+The sanitizer-built `opj_decompress` executable reached `opj_j2k_get_tile` and UBSan reported signed integer overflow at `src/lib/openjp2/j2k.c:12497`. Final completion gate passed with Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/openjpeg/row-validation-output/case-008/result.json`

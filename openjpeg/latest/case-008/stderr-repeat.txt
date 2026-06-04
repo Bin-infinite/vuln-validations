@@ -1,0 +1,9 @@
+/tmp/openjpeg-latest-master/src/lib/openjp2/j2k.c:12499:69: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'int'
+    #0 0x78b692229fb6 in opj_j2k_get_tile /tmp/openjpeg-latest-master/src/lib/openjp2/j2k.c:12499
+    #1 0x78b69224f0f6 in opj_get_decoded_tile /tmp/openjpeg-latest-master/src/lib/openjp2/openjpeg.c:628
+    #2 0x5d9d24f2c358 in main /tmp/openjpeg-latest-master/src/bin/jp2/opj_decompress.c:1601
+    #3 0x78b69122a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x78b69122a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x5d9d24f1c1c4 in _start (/tmp/openjpeg-latest-master/build-asan/bin/opj_decompress+0xa61c4) (BuildId: 5ef1531685a05ad82f3c48e3b4eaa4cf5262b65a)
+
+ERROR -> opj_decompress: failed to decode tile!

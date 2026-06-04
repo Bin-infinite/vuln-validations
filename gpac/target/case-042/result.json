@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+  "complete": true,
+  "file": "src/filters/mux_gsf.c",
+  "function": "gsfmx_send_packets",
+  "harness": {
+    "harness_design_rationale": "Not applicable.",
+    "harness_evidence_role": "Not applicable.",
+    "harness_necessity": "Not applicable; the executable exposes the vulnerable GSF muxer through `gsfmx`.",
+    "harness_used": "No",
+    "related_library": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0",
+    "related_library_entrypoint": "Not applicable; the executable filter graph reaches `gsfmx_send_packets`."
+  },
+  "id": "case-042",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gpac/row-validation-output/case-042",
+  "repo": "/home/kery-qi/yf/gpac",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/home/kery-qi/yf/gpac/row-validation-output/case-042/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-042/result.json",
+  "run_count": 5,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-042/summary.zh.md"
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "case-005",
+  "row": {
+    "file": "src/bin/jp2/opj_decompress.c",
+    "function": "parse_cmdline_decoder",
+    "id": "case-005",
+    "type": "Buffer Overflow"
+  },
+  "row_number": 5
+}

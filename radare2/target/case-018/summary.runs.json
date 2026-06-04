@@ -1,0 +1,11 @@
+{
+  "file": "libr/core/disasm.c",
+  "function": "r_core_disasm_pde",
+  "id": "case-018",
+  "runs": 3,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan"
+  ],
+  "type": "Use After Free"
+}

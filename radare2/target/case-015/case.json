@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015/artifacts",
+  "build_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015/build",
+  "id": "case-015",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015/pocs",
+  "record": {
+    "file": "shlr/java/class.c",
+    "function": "r_bin_java_line_number_table_attr_new",
+    "id": "case-015",
+    "type": "Out-of-bounds Read"
+  },
+  "report_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015/reports",
+  "run_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015/runs",
+  "tmp_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015/tmp",
+  "workspace_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-015/workspace"
+}

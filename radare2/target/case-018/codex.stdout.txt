@@ -1,0 +1,9 @@
+Confirmed `case-018` as a Use After Free in `libr/core/disasm.c:r_core_disasm_pde`.
+
+Final gate passed with `--require-zh-report`. Artifacts written:
+
+- English report: `/home/kery-qi/yf/radare2/row-validation-output/case-018/reports/case.md`
+- Chinese summary: `/home/kery-qi/yf/radare2/row-validation-output/case-018/summary.zh.md`
+- Orchestrator result: `/home/kery-qi/yf/radare2/row-validation-output/case-018/result.json`
+
+`result.json` status is `confirmed`, mode is `executable-poc`, and `complete` is `true`.

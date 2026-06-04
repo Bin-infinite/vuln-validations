@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case was validated in `library-harness` mode. ASan reports an oversized allocation from `r_str_word_get0set` at `libr/util/str.c:452`, reproduced in the captured runs.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/home/kery-qi/yf/radare2/row-validation-output/case-029/result.json`

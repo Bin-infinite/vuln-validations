@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/artifacts",
+  "build_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/build",
+  "id": "case-023",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/pocs",
+  "record": {
+    "file": "libavformat/iamf_writer.c",
+    "function": "write_parameter_block",
+    "id": "case-023",
+    "type": "Memory Leak"
+  },
+  "report_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/reports",
+  "run_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/runs",
+  "tmp_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/tmp",
+  "workspace_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/workspace"
+}

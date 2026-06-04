@@ -1,0 +1,6 @@
+{
+  "file": "src/media_tools/isom_tools.c",
+  "function": "gf_media_split_svc",
+  "id": "case-024",
+  "type": "Null Pointer Dereference"
+}

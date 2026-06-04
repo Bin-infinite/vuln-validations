@@ -1,0 +1,43 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-054/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "inf is outside the range of representable values of type 'unsigned long'",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac",
+    "-i",
+    "/home/kery-qi/yf/gpac/row-validation-output/case-054/inputs/frame.m2v:ext=m2v",
+    "rfmpgvid",
+    "-o",
+    "null:start=1e308"
+  ],
+  "cwd": "/home/kery-qi/yf/gpac/row-validation-output/case-054",
+  "duration_seconds": 4.020614,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T10:27:22.079264+00:00",
+  "id": "case-054",
+  "input_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-054/inputs",
+  "output_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-054",
+  "poc_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-054/pocs",
+  "started_utc": "2026-06-03T10:27:18.058650+00:00",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-054/runs/20260603T102718Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-054/runs/20260603T102718Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 10.0
+}

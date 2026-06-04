@@ -1,0 +1,1 @@
+/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-057/inputs/huge-bbox.ps PS 9223372036854775808x9223372036854775808 9223372036854775808x9223372036854775808+0+0 16-bit sRGB 186B 0.000u 0:00.002

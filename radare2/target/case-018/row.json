@@ -1,0 +1,6 @@
+{
+  "file": "libr/core/disasm.c",
+  "function": "r_core_disasm_pde",
+  "id": "case-018",
+  "type": "Use After Free"
+}

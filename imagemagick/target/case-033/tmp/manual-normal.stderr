@@ -1,0 +1,6 @@
+../MagickCore/splay-tree.c:372:43: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:372:43 
+../MagickCore/splay-tree.c:373:7: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:373:7 

@@ -1,0 +1,6 @@
+{
+  "file": "coders/viff.c",
+  "function": "WriteVIFFImage",
+  "id": "case-019",
+  "type": "Memory Leak"
+}

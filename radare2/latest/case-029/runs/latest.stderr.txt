@@ -1,0 +1,2 @@
+==1586893==Your application is linked against incompatible ASan runtimes.
+timeout: the monitored command dumped core

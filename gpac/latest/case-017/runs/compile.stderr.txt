@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/getesd_null_out_harness-48c023.o: in function `main':
+/tmp/gpac-latest-recheck-20260604/cases/case-017/pocs/getesd_null_out_harness.c:16:(.text+0x10a): undefined reference to `GetESD'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

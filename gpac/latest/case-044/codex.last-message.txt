@@ -1,0 +1,9 @@
+Case `case-044` is complete.
+
+Verdict: `confirmed`  
+Validation mode: `library-harness`  
+Evidence: UBSan reports null member access in `gf_isom_setup_hint_track` at `src/isomedia/hint_track.c:120` across 2 captured runs.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/tmp/gpac-latest-recheck-20260604/cases/case-044/result.json`

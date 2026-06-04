@@ -1,0 +1,28 @@
+../../../../lib/accelerated/x86/hmac-x86-ssse3.c:297:2: runtime error: call to function x86_hmac_sha1_set_key through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/hmac-x86-ssse3.c:63: note: x86_hmac_sha1_set_key defined here
+    #0 0x72cd5537c4e5 in wrap_x86_hmac_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/hmac-x86-ssse3.c:297:2
+    #1 0x72cd54fab0dc in _gnutls_mac_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:167:7
+    #2 0x72cd55052da8 in gnutls_hmac_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:801:8
+    #3 0x5b719c866996 in main /home/kery-qi/yf/gnutls/row-validation-output/case-004/pocs/hmac_null_poc.c
+    #4 0x72cd5482a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x72cd5482a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5b719c78d374 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-004/build/hmac_null_poc+0x2c374) (BuildId: bd6d896bec06fa77438dc74f25a68f75aafe63f0)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/hmac-x86-ssse3.c:297:2 
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1023549==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x72cd54a5b9eb bp 0x7fff5fd10150 sp 0x7fff5fd10098 T0)
+==1023549==The signal is caused by a READ memory access.
+==1023549==Hint: address points to the zero page.
+    #0 0x72cd54a5b9eb in _nettle_memxor_sse2 /usr/src/nettle-3.9.1-2.2build1.1/memxor-2.s:171
+    #1 0x72cd5537c391 in wrap_x86_hmac_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/hmac-x86-ssse3.c:297:2
+    #2 0x72cd54fab0dc in _gnutls_mac_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:167:7
+    #3 0x72cd55052da8 in gnutls_hmac_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:801:8
+    #4 0x5b719c866996 in main /home/kery-qi/yf/gnutls/row-validation-output/case-004/pocs/hmac_null_poc.c
+    #5 0x72cd5482a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x72cd5482a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5b719c78d374 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-004/build/hmac_null_poc+0x2c374) (BuildId: bd6d896bec06fa77438dc74f25a68f75aafe63f0)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /usr/src/nettle-3.9.1-2.2build1.1/memxor-2.s:171 in _nettle_memxor_sse2
+==1023549==ABORTING

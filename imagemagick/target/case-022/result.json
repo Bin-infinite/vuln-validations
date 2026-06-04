@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+  "complete": true,
+  "file": "coders/miff.c",
+  "function": "WriteMIFFImage",
+  "harness": {
+    "harness_design_rationale": "Not applicable",
+    "harness_evidence_role": "Not applicable",
+    "harness_necessity": "Not applicable; the real CLI can drive the MIFF encoder directly.",
+    "harness_used": "No",
+    "related_library": "Not applicable",
+    "related_library_entrypoint": "Not applicable"
+  },
+  "id": "case-022",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-022",
+  "repo": "/home/kery-qi/yf/imagemagick",
+  "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+  "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-022/reports/case.md",
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-022/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Memory Leak",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-022/summary.zh.md"
+}

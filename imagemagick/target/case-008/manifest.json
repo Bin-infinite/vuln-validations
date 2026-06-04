@@ -1,0 +1,10 @@
+{
+  "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+  "binary_sha256": null,
+  "created_utc": "2026-06-03T12:05:10.267819+00:00",
+  "record_source": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/row.json",
+  "record_source_type": "record_file",
+  "repo": "/home/kery-qi/yf/imagemagick",
+  "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+  "repo_dirty": true
+}

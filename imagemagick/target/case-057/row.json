@@ -1,0 +1,6 @@
+{
+  "file": "coders/ps.c",
+  "function": "ReadPSImage",
+  "id": "case-057",
+  "type": "Integer Overflow"
+}

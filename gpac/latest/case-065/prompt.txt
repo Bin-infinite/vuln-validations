@@ -1,0 +1,30 @@
+Use $sanitizer-vuln-validator for exactly one CSV-row vulnerability case.
+
+Repository: /tmp/gpac-latest-wt
+Sanitizer binary: /tmp/gpac-latest-wt/bin/gcc
+Output directory: /tmp/gpac-latest-recheck-20260604/cases/case-065
+CSV source: /tmp/gpac-latest-wt/gpac.csv
+CSV row number: 65
+CSV row JSON: {"file": "src/media_tools/isom_tools.c", "function": "gf_media_get_color_info", "id": "case-065", "type": "Null Pointer Dereference"}
+Skill helper scripts: /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts
+
+Suggested initialization command:
+
+```bash
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init \
+  --repo /tmp/gpac-latest-wt \
+  --binary /tmp/gpac-latest-wt/bin/gcc \
+  --record /tmp/gpac-latest-recheck-20260604/cases/case-065/row.json \
+  --out /tmp/gpac-latest-recheck-20260604/cases/case-065
+```
+
+Requirements:
+- Use $sanitizer-vuln-validator for exactly one case.
+- Do not process any other CSV rows.
+- Initialize the case workspace from the CSV row JSON.
+- Respect the validation mode constraint: library code may use a harness, but executable-contained code must be confirmed by running the sanitizer-built executable.
+- Write reports/case.md and summary.zh.md.
+- Run: check_completion.py --out OUTPUT --require-zh-report
+- Leave OUTPUT/result.json for the orchestrator.
+- In your final response, state the verdict and the result.json path.
+

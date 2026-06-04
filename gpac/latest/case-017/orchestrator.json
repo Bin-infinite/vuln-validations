@@ -1,0 +1,42 @@
+{
+  "case_id": "case-017",
+  "codex_returncode": null,
+  "duration_seconds": 0.000503,
+  "finished_utc": "2026-06-03T11:44:48.817413+00:00",
+  "last_message": "/tmp/gpac-latest-recheck-20260604/cases/case-017/codex.last-message.txt",
+  "out_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-017",
+  "prompt": "/tmp/gpac-latest-recheck-20260604/cases/case-017/prompt.txt",
+  "result": {
+    "binary": "/tmp/gpac-latest-wt/bin/gcc",
+    "complete": true,
+    "file": "src/isomedia/track.c",
+    "function": "GetESD",
+    "id": "case-017",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/tmp/gpac-latest-recheck-20260604/cases/case-017",
+    "repo": "/tmp/gpac-latest-wt",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/tmp/gpac-latest-recheck-20260604/cases/case-017/reports/case.md",
+    "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-017/result.json",
+    "run_count": 2,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Null Pointer Dereference",
+    "warnings": [],
+    "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-017/summary.zh.md"
+  },
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-017/result.json",
+  "row": {
+    "file": "src/isomedia/track.c",
+    "function": "GetESD",
+    "id": "case-017",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 17,
+  "started_utc": "2026-06-03T11:44:48.816910+00:00",
+  "status": "skipped-existing",
+  "stderr": "/tmp/gpac-latest-recheck-20260604/cases/case-017/codex.stderr.txt",
+  "stdout": "/tmp/gpac-latest-recheck-20260604/cases/case-017/codex.stdout.txt"
+}

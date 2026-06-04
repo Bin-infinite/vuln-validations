@@ -1,0 +1,54 @@
+=================================================================
+==1259861==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7e14c9200140 at pc 0x5cbf3699d808 bp 0x7fff2c5c6350 sp 0x7fff2c5c6340
+WRITE of size 8 at 0x7e14c9200140 thread T0
+    #0 0x5cbf3699d807 in main /home/kery-qi/yf/openjpeg/tests/pdf2jp2.c:88
+    #1 0x7e14cac2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x7e14cac2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5cbf3699d424 in _start (/home/kery-qi/yf/openjpeg/row-validation-output/case-004/build/pdf2jp2_asan+0x2424) (BuildId: db78bfd0d2b39c24ee9411f1eaf39f1865b1993f)
+
+Address 0x7e14c9200140 is located in stack of thread T0 at offset 320 in frame
+    #0 0x5cbf3699d4f8 in main /home/kery-qi/yf/openjpeg/tests/pdf2jp2.c:52
+
+  This frame has 7 object(s):
+    [48, 52) 'len' (line 98)
+    [64, 320) 'offsets' (line 55) <== Memory access at offset 320 overflows this variable
+    [384, 392) 'needle2' (line 112)
+    [416, 426) 'needle' (line 62)
+    [448, 960) 'buffer' (line 56)
+    [1024, 1536) 'jp2fn' (line 120)
+    [1600, 5696) 'haystack' (line 61)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/kery-qi/yf/openjpeg/tests/pdf2jp2.c:88 in main
+Shadow bytes around the buggy address:
+  0x7e14c91ffe80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e14c91fff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e14c91fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e14c9200000: f1 f1 f1 f1 f1 f1 04 f2 00 00 00 00 00 00 00 00
+  0x7e14c9200080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7e14c9200100: 00 00 00 00 00 00 00 00[f2]f2 f2 f2 f2 f2 f2 f2
+  0x7e14c9200180: 00 f2 f2 f2 00 02 f2 f2 00 00 00 00 00 00 00 00
+  0x7e14c9200200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e14c9200280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e14c9200300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7e14c9200380: 00 00 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1259861==ABORTING

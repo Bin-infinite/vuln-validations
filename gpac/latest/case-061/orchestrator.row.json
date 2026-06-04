@@ -1,0 +1,10 @@
+{
+  "case_id": "case-061",
+  "row": {
+    "file": "src/scenegraph/svg_attributes.c",
+    "function": "svg_parse_strokedasharray",
+    "id": "case-061",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 61
+}

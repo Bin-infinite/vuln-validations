@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case validates as a `library-harness` memory leak in `libavformat/iamf_writer.c::write_parameter_block`. LeakSanitizer reproduced the leak on the recon-gain error path after `avio_open_dyn_buf()`.
+
+Final gate passed, and the orchestrator result is at:
+
+`/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/result.json`

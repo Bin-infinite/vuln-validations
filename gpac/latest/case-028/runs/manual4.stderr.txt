@@ -1,0 +1,286 @@
+[case-028] forced gf_malloc failure in Media_ParseODFrame
+gf_isom_add_sample returned -2
+gf_isom_close returned 0
+
+=================================================================
+==1722519==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b6db8237 in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:590
+    #3 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #4 0x7d99b6dbf4a8 in gf_odf_desc_read /tmp/gpac-latest-wt/src/odf/odf_codec.c:301
+    #5 0x7d99b6dbf4a8 in gf_odf_desc_copy /tmp/gpac-latest-wt/src/odf/odf_codec.c:389
+    #6 0x7d99b6cf7008 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:309
+    #7 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #8 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #9 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b6dbe039 in gf_odf_codec_new /tmp/gpac-latest-wt/src/odf/odf_codec.c:41
+    #3 0x7d99b6cf6d3e in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:277
+    #4 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #5 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #6 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #7 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b6dc1f57 in gf_odf_new_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:193
+    #3 0x7d99b6dc177e in gf_odf_parse_command /tmp/gpac-latest-wt/src/odf/odf_command.c:54
+    #4 0x7d99b6dbe88c in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:167
+    #5 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #6 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #7 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #8 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #9 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #10 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b6dbe039 in gf_odf_codec_new /tmp/gpac-latest-wt/src/odf/odf_codec.c:41
+    #3 0x7d99b6cf6d26 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:275
+    #4 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #5 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #6 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #7 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #8 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Direct leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b6dc1f57 in gf_odf_new_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:193
+    #3 0x7d99b6dbeb94 in gf_odf_com_new /tmp/gpac-latest-wt/src/odf/odf_codec.c:219
+    #4 0x7d99b6cf6f59 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:295
+    #5 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #6 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #7 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 80 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fc778 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7d99b66f2c60 in realloc_chain /tmp/gpac-latest-wt/src/utils/list.c:643
+    #2 0x7d99b66f2c60 in gf_list_add /tmp/gpac-latest-wt/src/utils/list.c:652
+    #3 0x7d99b6dbe8b5 in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:169
+    #4 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #5 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #6 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #7 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 80 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fc778 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7d99b66f2c60 in realloc_chain /tmp/gpac-latest-wt/src/utils/list.c:643
+    #2 0x7d99b66f2c60 in gf_list_add /tmp/gpac-latest-wt/src/utils/list.c:652
+    #3 0x7d99b6dc22f5 in AddToODUpdate /tmp/gpac-latest-wt/src/odf/odf_command.c:233
+    #4 0x7d99b6dc22f5 in gf_odf_read_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:251
+    #5 0x7d99b6dc17c1 in gf_odf_parse_command /tmp/gpac-latest-wt/src/odf/odf_command.c:62
+    #6 0x7d99b6dbe88c in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:167
+    #7 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #8 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #9 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #10 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b6db8237 in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:590
+    #3 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #4 0x7d99b6dc228e in gf_odf_read_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:249
+    #5 0x7d99b6dc17c1 in gf_odf_parse_command /tmp/gpac-latest-wt/src/odf/odf_command.c:62
+    #6 0x7d99b6dbe88c in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:167
+    #7 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #8 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #9 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #10 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6db8282 in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:594
+    #4 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #5 0x7d99b6dc228e in gf_odf_read_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:249
+    #6 0x7d99b6dc17c1 in gf_odf_parse_command /tmp/gpac-latest-wt/src/odf/odf_command.c:62
+    #7 0x7d99b6dbe88c in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:167
+    #8 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #9 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #10 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #11 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #12 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6dc1f66 in gf_odf_new_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:196
+    #4 0x7d99b6dbeb94 in gf_odf_com_new /tmp/gpac-latest-wt/src/odf/odf_codec.c:219
+    #5 0x7d99b6cf6f59 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:295
+    #6 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #7 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #8 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #9 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #10 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6dc1f66 in gf_odf_new_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:196
+    #4 0x7d99b6dc177e in gf_odf_parse_command /tmp/gpac-latest-wt/src/odf/odf_command.c:54
+    #5 0x7d99b6dbe88c in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:167
+    #6 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #7 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #8 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #9 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #11 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6db8282 in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:594
+    #4 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #5 0x7d99b6dbf4a8 in gf_odf_desc_read /tmp/gpac-latest-wt/src/odf/odf_codec.c:301
+    #6 0x7d99b6dbf4a8 in gf_odf_desc_copy /tmp/gpac-latest-wt/src/odf/odf_codec.c:389
+    #7 0x7d99b6cf7008 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:309
+    #8 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #9 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #10 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6db82a5 in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:595
+    #4 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #5 0x7d99b6dbf4a8 in gf_odf_desc_read /tmp/gpac-latest-wt/src/odf/odf_codec.c:301
+    #6 0x7d99b6dbf4a8 in gf_odf_desc_copy /tmp/gpac-latest-wt/src/odf/odf_codec.c:389
+    #7 0x7d99b6cf7008 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:309
+    #8 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #9 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #10 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6db82c8 in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:596
+    #4 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #5 0x7d99b6dbf4a8 in gf_odf_desc_read /tmp/gpac-latest-wt/src/odf/odf_codec.c:301
+    #6 0x7d99b6dbf4a8 in gf_odf_desc_copy /tmp/gpac-latest-wt/src/odf/odf_codec.c:389
+    #7 0x7d99b6cf7008 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:309
+    #8 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #9 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #10 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6dbe027 in gf_odf_codec_new /tmp/gpac-latest-wt/src/odf/odf_codec.c:38
+    #4 0x7d99b6cf6d3e in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:277
+    #5 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #6 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #7 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6db82eb in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:597
+    #4 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #5 0x7d99b6dc228e in gf_odf_read_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:249
+    #6 0x7d99b6dc17c1 in gf_odf_parse_command /tmp/gpac-latest-wt/src/odf/odf_command.c:62
+    #7 0x7d99b6dbe88c in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:167
+    #8 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #9 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #10 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #11 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #12 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6db82eb in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:597
+    #4 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #5 0x7d99b6dbf4a8 in gf_odf_desc_read /tmp/gpac-latest-wt/src/odf/odf_codec.c:301
+    #6 0x7d99b6dbf4a8 in gf_odf_desc_copy /tmp/gpac-latest-wt/src/odf/odf_codec.c:389
+    #7 0x7d99b6cf7008 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:309
+    #8 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #9 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #10 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6db82c8 in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:596
+    #4 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #5 0x7d99b6dc228e in gf_odf_read_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:249
+    #6 0x7d99b6dc17c1 in gf_odf_parse_command /tmp/gpac-latest-wt/src/odf/odf_command.c:62
+    #7 0x7d99b6dbe88c in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:167
+    #8 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #9 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #10 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #11 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #12 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6db82a5 in gf_odf_new_od /tmp/gpac-latest-wt/src/odf/odf_code.c:595
+    #4 0x7d99b6da01a7 in gf_odf_parse_descriptor /tmp/gpac-latest-wt/src/odf/descriptors.c:85
+    #5 0x7d99b6dc228e in gf_odf_read_od_update /tmp/gpac-latest-wt/src/odf/odf_command.c:249
+    #6 0x7d99b6dc17c1 in gf_odf_parse_command /tmp/gpac-latest-wt/src/odf/odf_command.c:62
+    #7 0x7d99b6dbe88c in gf_odf_codec_decode /tmp/gpac-latest-wt/src/odf/odf_codec.c:167
+    #8 0x7d99b6cf6d8f in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:282
+    #9 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #10 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #11 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #12 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #13 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x7d99b88fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7d99b8fc83db in gf_malloc /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/fail_gf_malloc.c:45
+    #2 0x7d99b66f2935 in gf_list_new /tmp/gpac-latest-wt/src/utils/list.c:612
+    #3 0x7d99b6dbe027 in gf_odf_codec_new /tmp/gpac-latest-wt/src/odf/odf_codec.c:38
+    #4 0x7d99b6cf6d26 in Media_ParseODFrame /tmp/gpac-latest-wt/src/isomedia/media_odf.c:275
+    #5 0x7d99b6c9f4db in gf_isom_add_sample /tmp/gpac-latest-wt/src/isomedia/isom_write.c:1173
+    #6 0x5b9fffa009c5 in main /tmp/gpac-latest-recheck-20260604/cases/case-028/pocs/media_odf_harness.c:130
+    #7 0x7d99b4a2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7d99b4a2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x5b9fff9ff604 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-028/build/media_odf_harness+0x4604) (BuildId: 0e31e2e5cf3de25812b9f8e7505e1bf833dfae2d)
+
+SUMMARY: AddressSanitizer: 544 byte(s) leaked in 20 allocation(s).

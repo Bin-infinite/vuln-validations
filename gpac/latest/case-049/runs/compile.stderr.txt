@@ -1,0 +1,5 @@
+/usr/bin/ld: /tmp/case049_direct_sfstring_harness-d24338.o: in function `main':
+/tmp/gpac-latest-recheck-20260604/cases/case-049/pocs/case049_direct_sfstring_harness.c:27:(.text+0xd7): undefined reference to `gf_js_create_context'
+/usr/bin/ld: /tmp/gpac-latest-recheck-20260604/cases/case-049/pocs/case049_direct_sfstring_harness.c:44:(.text+0x23d): undefined reference to `gf_sg_script_to_node_field'
+/usr/bin/ld: /tmp/gpac-latest-recheck-20260604/cases/case-049/pocs/case049_direct_sfstring_harness.c:48:(.text+0x29b): undefined reference to `gf_js_delete_context'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

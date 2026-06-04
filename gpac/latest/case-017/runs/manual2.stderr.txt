@@ -1,0 +1,8 @@
+isomedia/track.c:81:2: runtime error: store to null pointer of type 'GF_ESD *'
+    #0 0x57f939e174ba in GetESD /tmp/gpac-latest-wt/src/isomedia/track.c:81:10
+    #1 0x57f939e132ed in main /tmp/gpac-latest-recheck-20260604/cases/case-017/pocs/getesd_null_out_harness.c:16:9
+    #2 0x7b8b3f22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7b8b3f22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x57f939d39df4 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-017/build/getesd_null_out_harness+0xaa9df4) (BuildId: d0687b9bcf5d487f261f9e9dc294a6f59e8772cd)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior isomedia/track.c:81:2 

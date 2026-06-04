@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/artifacts",
+  "build_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/build",
+  "id": "case-006",
+  "input_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/inputs",
+  "output_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006",
+  "poc_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/pocs",
+  "record": {
+    "file": "src/bin/jp2/opj_compress.c",
+    "function": "parse_cmdline_encoder",
+    "id": "case-006",
+    "type": "Buffer Overflow"
+  },
+  "report_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/reports",
+  "run_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/runs",
+  "tmp_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/tmp",
+  "workspace_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/workspace"
+}

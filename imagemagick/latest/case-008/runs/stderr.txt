@@ -1,0 +1,20 @@
+../coders/xcf.c:756:15: runtime error: 9.22337e+18 is outside the range of representable values of type 'long long'
+    #0 0x7aea79b1e27f in load_level /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/xcf.c:756:15
+    #1 0x7aea79b1e27f in load_hierarchy /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/xcf.c:869:7
+    #2 0x7aea79b1a936 in ReadOneLayer /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/xcf.c:1072:7
+    #3 0x7aea79b1847c in ReadXCFImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/xcf.c:1484:20
+    #4 0x7aea78fcc2e0 in ReadImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:744:15
+    #5 0x7aea795569ea in ReadStream /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/stream.c:1051:9
+    #6 0x7aea78fcb2fd in PingImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:316:9
+    #7 0x7aea78fcb919 in PingImages /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:417:10
+    #8 0x7aea77f29175 in IdentifyImageCommand /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/identify.c:309:18
+    #9 0x7aea77fb5e45 in MagickCommandGenesis /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:177:14
+    #10 0x5b8ff45ff003 in MagickMain /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:162:10
+    #11 0x5b8ff45ff003 in main /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:193:10
+    #12 0x7aea7662a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7aea7662a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x5b8ff4523424 in _start (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0x2d424) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/xcf.c:756:15 
+identify: InsufficientImageDataInFile `/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-008/inputs/xcf-load-level-offset-overflow.xcf' @ error/xcf.c/load_level/760.
+identify: NotEnoughPixelData `/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-008/inputs/xcf-load-level-offset-overflow.xcf' @ error/xcf.c/ReadXCFImage/1495.

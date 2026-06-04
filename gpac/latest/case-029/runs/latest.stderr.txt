@@ -1,0 +1,12 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1716298==ERROR: AddressSanitizer: SEGV on unknown address 0x742dc0470b28 (pc 0x742dc0470b28 bp 0x7ffe1759f9e0 sp 0x7ffe1759f988 T0)
+==1716298==The signal is caused by a WRITE memory access.
+    #0 0x742dc0470b28 in naludmx_enqueue_or_dispatch /tmp/gpac-latest-wt/src/filters/reframe_nalu.c:833
+    #1 0x742dbd42a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x742dbd42a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5bb47bb963c4 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-029/build/oinf_oom_harness+0x33c4) (BuildId: cd88058ab51ea5a4ad1a37217b7c468e91139c43)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /tmp/gpac-latest-wt/src/filters/reframe_nalu.c:833 in naludmx_enqueue_or_dispatch
+==1716298==ABORTING

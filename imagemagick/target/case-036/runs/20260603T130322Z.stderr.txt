@@ -1,0 +1,38 @@
+../MagickCore/splay-tree.c:372:43: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x7e7bdbf1a8c1 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:372:43
+    #1 0x7e7bdbd3d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x7e7bdbc87494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x7e7bdb9c2b85 in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:650:13
+    #4 0x7e7bdb9c67de in ReadImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:1078:9
+    #5 0x7e7bdabfcc15 in CLINoImageOperator /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:4959:22
+    #6 0x7e7bdabecd32 in CLIOption /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:5473:7
+    #7 0x7e7bda9b6822 in ProcessCommandOptions /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:653:13
+    #8 0x7e7bda9b882f in MagickImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:1392:5
+    #9 0x7e7bda9b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #10 0x61f403be0003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #11 0x61f403be0003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #12 0x7e7bd902a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7e7bd902a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x61f403b04424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:372:43 
+../MagickCore/splay-tree.c:373:7: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x7e7bdbf1a8fc in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:373:7
+    #1 0x7e7bdbd3d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x7e7bdbc87494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x7e7bdb9c2b85 in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:650:13
+    #4 0x7e7bdb9c67de in ReadImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:1078:9
+    #5 0x7e7bdabfcc15 in CLINoImageOperator /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:4959:22
+    #6 0x7e7bdabecd32 in CLIOption /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:5473:7
+    #7 0x7e7bda9b6822 in ProcessCommandOptions /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:653:13
+    #8 0x7e7bda9b882f in MagickImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:1392:5
+    #9 0x7e7bda9b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #10 0x61f403be0003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #11 0x61f403be0003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #12 0x7e7bd902a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7e7bd902a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x61f403b04424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:373:7 

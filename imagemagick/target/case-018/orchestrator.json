@@ -1,0 +1,50 @@
+{
+  "case_id": "case-018",
+  "codex_returncode": 0,
+  "duration_seconds": 506.692071,
+  "finished_utc": "2026-06-03T17:32:25.330130+00:00",
+  "last_message": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018",
+  "prompt": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+    "complete": true,
+    "file": "coders/icon.c",
+    "function": "WriteICONImage",
+    "harness": {
+      "harness_design_rationale": "not applicable",
+      "harness_evidence_role": "not applicable",
+      "harness_necessity": "not applicable",
+      "harness_used": "no",
+      "related_library": "not applicable",
+      "related_library_entrypoint": "not applicable"
+    },
+    "id": "case-018",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018",
+    "repo": "/home/kery-qi/yf/imagemagick",
+    "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+    "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/reports/case.md",
+    "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/result.json",
+    "run_count": 2,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Memory Leak",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/result.json",
+  "row": {
+    "file": "coders/icon.c",
+    "function": "WriteICONImage",
+    "id": "case-018",
+    "type": "Memory Leak"
+  },
+  "row_number": 18,
+  "started_utc": "2026-06-03T17:23:58.638059+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/codex.stdout.txt"
+}

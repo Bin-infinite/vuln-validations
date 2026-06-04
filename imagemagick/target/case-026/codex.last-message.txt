@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+The executable PoC reproduced an LSan/ASan memory leak through `TIFFWritePhotoshopLayers` at `coders/tiff.c:3179`, reached by running the sanitizer-built `magick` executable with `-define tiff:write-layers=true`. The final completion gate passed with Chinese report required.
+
+`result.json`: [result.json](/home/kery-qi/yf/imagemagick/row-validation-output/case-026/result.json)

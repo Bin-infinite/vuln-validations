@@ -1,0 +1,9 @@
+harness: forcing gf_malloc(16) to fail
+/home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:6183:6: runtime error: member access within null pointer of type 'GF_FilterPid' (aka 'struct __gf_filter_pid')
+    #0 0x73b4723dc1df in gf_filter_pid_set_property_full /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:6183
+    #1 0x73b472872688 in naludmx_set_hevc_oinf /home/kery-qi/yf/gpac/src/filters/reframe_nalu.c:1055
+    #2 0x6169bc5739dc in main /home/kery-qi/yf/gpac/row-validation-output/case-029/pocs/oinf_oom_harness.c:227
+    #3 0x73b47002a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x73b47002a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x6169bc5733c4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-029/build/oinf_oom_harness+0x33c4) (BuildId: 5c422a4c3484025ec43b29064ce13c341ee61ea7)
+

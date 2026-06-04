@@ -1,0 +1,29 @@
+{
+  "binary": "/tmp/gpac-latest-wt/bin/gcc",
+  "complete": true,
+  "file": "src/scenegraph/svg_attributes.c",
+  "function": "svg_parse_strokedasharray",
+  "harness": {
+    "harness_design_rationale": "The harness supplies a minimal stroke dash array value, then a preload shim fails the fourth GPAC allocation after the parser call starts, which corresponds to `vals->vals = gf_malloc(sizeof(Fixed) * vals->count)` in `svg_parse_strokedasharray`.",
+    "harness_evidence_role": "confirming evidence.",
+    "harness_necessity": "The public executables were explored first, but `MP4Box` SVG import aborts earlier on an unrelated non-recoverable UBSan function-pointer mismatch in `src/filter_core/filter_props.c`; the vulnerable parser is library code, so direct validation through the exported library parser API is appropriate.",
+    "harness_used": "yes",
+    "related_library": "`/tmp/gpac-latest-wt/bin/gcc/libgpac.so.16.16.0`",
+    "related_library_entrypoint": "`gf_svg_parse_attribute(NULL, &info, \"1\", 0)` with `info.fieldType = SVG_StrokeDashArray_datatype` and `info.far_ptr` pointing to an `SVG_StrokeDashArray`."
+  },
+  "id": "case-061",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/tmp/gpac-latest-recheck-20260604/cases/case-061",
+  "repo": "/tmp/gpac-latest-wt",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/tmp/gpac-latest-recheck-20260604/cases/case-061/reports/case.md",
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-061/result.json",
+  "run_count": 9,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-061/summary.zh.md"
+}

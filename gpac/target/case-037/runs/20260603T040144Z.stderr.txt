@@ -1,0 +1,8 @@
+/home/kery-qi/yf/gpac/src/media_tools/av_parsers.c:1540:13: runtime error: shift exponent 32 is too large for 32-bit type 'int'
+    #0 0x7b2264259506 in av1_read_ns /home/kery-qi/yf/gpac/src/media_tools/av_parsers.c:1540:13
+    #1 0x5de5cf270a27 in main /home/kery-qi/yf/gpac/row-validation-output/case-037/pocs/av1_read_ns_harness.c:75:11
+    #2 0x7b226862a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7b226862a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5de5cf197374 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-037/build/av1_read_ns_harness+0x2c374) (BuildId: 4fdff2335e1c339c732b3627ceb7525cb2430312)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/media_tools/av_parsers.c:1540:13 

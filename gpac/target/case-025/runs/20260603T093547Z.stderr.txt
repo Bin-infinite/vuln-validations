@@ -1,0 +1,25 @@
+
+=================================================================
+==606989==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 512 byte(s) in 1 object(s) allocated from:
+    #0 0x59960a7b1213 in malloc (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0xed213) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+    #1 0x72eba98f4820 in gf_bs_new /home/kery-qi/yf/gpac/src/utils/bitstream.c:164:29
+    #2 0x72eba9f66056 in MergeTrack /home/kery-qi/yf/gpac/src/isomedia/track.c:644:10
+    #3 0x72eba9e3c239 in MergeFragment /home/kery-qi/yf/gpac/src/isomedia/isom_intern.c:91:7
+    #4 0x72eba9e415c6 in gf_isom_parse_movie_boxes_internal /home/kery-qi/yf/gpac/src/isomedia/isom_intern.c:788:9
+    #5 0x72eba9e3def9 in gf_isom_parse_movie_boxes /home/kery-qi/yf/gpac/src/isomedia/isom_intern.c:951:6
+    #6 0x72eba9e4b445 in gf_isom_open_progressive_ex /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:479:7
+    #7 0x72eba9e4cb4c in gf_isom_open_progressive /home/kery-qi/yf/gpac/src/isomedia/isom_read.c:505:9
+    #8 0x72ebaa8a6426 in isoffin_setup /home/kery-qi/yf/gpac/src/filters/isoffin_read.c:138:6
+    #9 0x72ebaa8a405a in isoffin_configure_pid /home/kery-qi/yf/gpac/src/filters/isoffin_read.c:522:9
+    #10 0x72ebaa5ab5e9 in gf_filter_pid_configure /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:977:6
+    #11 0x72ebaa5cf5cb in gf_filter_pid_connect_task /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:1417:3
+    #12 0x72ebaa622024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #13 0x72ebaa61fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #14 0x59960a7f417b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #15 0x72eba8a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x72eba8a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x59960a7163c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: AddressSanitizer: 512 byte(s) leaked in 1 allocation(s).

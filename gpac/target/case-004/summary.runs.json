@@ -1,0 +1,10 @@
+{
+  "file": "src/filters/write_nhml.c",
+  "function": "nhmldump_send_frame",
+  "id": "case-004",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Null Pointer Dereference"
+}

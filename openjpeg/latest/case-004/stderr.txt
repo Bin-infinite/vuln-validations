@@ -1,0 +1,6 @@
+/tmp/openjpeg-latest-master/tests/pdf2jp2.c:88:14: runtime error: index 32 out of bounds for type 'long int [32]'
+    #0 0x599310733911 in main /tmp/openjpeg-latest-master/tests/pdf2jp2.c:88
+    #1 0x71c457c2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #2 0x71c457c2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #3 0x5993107334e4 in _start (/tmp/openjpeg-latest-results/case-004/pdf2jp2_asan+0x34e4) (BuildId: cd56cc71ebbc2528955a5ba12df51aaa6a6a445d)
+

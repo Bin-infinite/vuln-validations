@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/openjpeg/build/bin/opj_decompress",
+  "complete": true,
+  "file": "src/bin/jp2/opj_decompress.c",
+  "function": "parse_cmdline_decoder",
+  "harness": {
+    "harness_design_rationale": "Not applicable",
+    "harness_evidence_role": "Not applicable",
+    "harness_necessity": "Not applicable; the vulnerable parser is executable-contained CLI code.",
+    "harness_used": "No",
+    "related_library": "Not applicable",
+    "related_library_entrypoint": "Not applicable"
+  },
+  "id": "case-005",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/openjpeg/row-validation-output/case-005",
+  "repo": "/home/kery-qi/yf/openjpeg",
+  "repo_commit": "6c4a29b00211eb0430fa0e5e890f1ce5c80f409f",
+  "report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-005/reports/case.md",
+  "result_json": "/home/kery-qi/yf/openjpeg/row-validation-output/case-005/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Buffer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-005/summary.zh.md"
+}

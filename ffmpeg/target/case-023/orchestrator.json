@@ -1,0 +1,50 @@
+{
+  "case_id": "case-023",
+  "codex_returncode": 0,
+  "duration_seconds": 516.990311,
+  "finished_utc": "2026-06-03T11:41:24.911942+00:00",
+  "last_message": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023",
+  "prompt": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/ffmpeg/build",
+    "complete": true,
+    "file": "libavformat/iamf_writer.c",
+    "function": "write_parameter_block",
+    "harness": {
+      "harness_design_rationale": "The harness allocates one recon-gain `AVIAMFParamDefinition` for the IAMF context and one for packet side data, gives them the same `parameter_id`, sets `element->celement = NULL`, opens an output dynamic AVIO buffer, and calls `ff_iamf_write_parameter_blocks()`. All harness-owned allocations and the output AVIO buffer are freed in cleanup so LSan reports the leaked inner dynamic buffer from the target function only.",
+      "harness_evidence_role": "confirming evidence.",
+      "harness_necessity": "The suspected leak depends on a recon-gain packet side-data object and an IAMF parameter definition whose `audio_element->celement` is null after `avio_open_dyn_buf()` succeeds. That internal state is not constructible from the `ffmpeg` CLI stream-group options.",
+      "harness_used": "`/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/pocs/iamf_recon_gain_leak_harness.c`",
+      "related_library": "`/home/kery-qi/yf/ffmpeg/build/libavformat/libavformat.a`",
+      "related_library_entrypoint": "`ff_iamf_write_parameter_blocks(const IAMFContext *, AVIOContext *, const AVPacket *, void *)`, which immediately calls the suspected static function `write_parameter_block()`."
+    },
+    "id": "case-023",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023",
+    "repo": "/home/kery-qi/yf/ffmpeg",
+    "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+    "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/reports/case.md",
+    "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Memory Leak",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/result.json",
+  "row": {
+    "file": "libavformat/iamf_writer.c",
+    "function": "write_parameter_block",
+    "id": "case-023",
+    "type": "Memory Leak"
+  },
+  "row_number": 23,
+  "started_utc": "2026-06-03T11:32:47.921631+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/codex.stdout.txt"
+}

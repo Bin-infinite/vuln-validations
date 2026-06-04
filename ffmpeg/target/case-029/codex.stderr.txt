@@ -1,0 +1,4285 @@
+OpenAI Codex v0.136.0
+--------
+workdir: /home/kery-qi/yf/ffmpeg
+model: gpt-5.5
+provider: popcornapi
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 019e8d4d-692a-74f0-a576-560ec2a427d0
+--------
+user
+Use $sanitizer-vuln-validator for exactly one CSV-row vulnerability case.
+
+Repository: /home/kery-qi/yf/ffmpeg
+Sanitizer binary: /home/kery-qi/yf/ffmpeg/build
+Output directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
+CSV source: /home/kery-qi/yf/ffmpeg/FFmpeg.csv
+CSV row number: 29
+CSV row JSON: {"file": "libavcodec/g723_1_parser.c", "function": "g723_1_parse", "id": "case-029", "type": "Integer Overflow"}
+Skill helper scripts: /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts
+
+Suggested initialization command:
+
+```bash
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init \
+  --repo /home/kery-qi/yf/ffmpeg \
+  --binary /home/kery-qi/yf/ffmpeg/build \
+  --record /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/row.json \
+  --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
+```
+
+Requirements:
+- Use $sanitizer-vuln-validator for exactly one case.
+- Do not process any other CSV rows.
+- Initialize the case workspace from the CSV row JSON.
+- Respect the validation mode constraint: library code may use a harness, but executable-contained code must be confirmed by running the sanitizer-built executable.
+- Write reports/case.md and summary.zh.md.
+- Run: check_completion.py --out OUTPUT --require-zh-report
+- Leave OUTPUT/result.json for the orchestrator.
+- In your final response, state the verdict and the result.json path.
+
+
+codex
+I’m using the sanitizer-vuln-validator skill for this single CSV row. I’ll initialize the isolated case workspace, inspect the parser path, then either drive it through FFmpeg’s real parser API or mark why sanitizer evidence can’t be obtained.
+exec
+/bin/bash -lc 'mkdir -p /home/kery-qi/yf/ffmpeg/row-validation-output/case-029' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+apply patch
+patch: completed
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/row.json
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init --repo /home/kery-qi/yf/ffmpeg --binary /home/kery-qi/yf/ffmpeg/build --record /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/row.json --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+initialized /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
+case: case-029
+
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The workspace is initialized at `row-validation-output/case-029`. Next I’m reading the parser implementation and build layout so the validation mode is based on how this code is actually linked and reachable.
+exec
+/bin/bash -lc "sed -n '1,240p' libavcodec/g723_1_parser.c" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/*
+ * This file is part of FFmpeg.
+ *
+ * FFmpeg is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * FFmpeg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with FFmpeg; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ */
+
+/**
+ * @file
+ * G723_1 audio parser
+ */
+
+#include "parser.h"
+#include "g723_1.h"
+
+typedef struct G723_1ParseContext {
+    ParseContext pc;
+} G723_1ParseContext;
+
+static int g723_1_parse(AVCodecParserContext *s1, AVCodecContext *avctx,
+                        const uint8_t **poutbuf, int *poutbuf_size,
+                        const uint8_t *buf, int buf_size)
+{
+    G723_1ParseContext *s = s1->priv_data;
+    ParseContext *pc = &s->pc;
+    int next = END_NOT_FOUND;
+
+    if (buf_size > 0)
+        next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels);
+
+    if (ff_combine_frame(pc, next, &buf, &buf_size) < 0 || !buf_size) {
+        *poutbuf      = NULL;
+        *poutbuf_size = 0;
+        return buf_size;
+    }
+
+    s1->duration = 240;
+
+    *poutbuf      = buf;
+    *poutbuf_size = buf_size;
+    return next;
+}
+
+const AVCodecParser ff_g723_1_parser = {
+    .codec_ids      = { AV_CODEC_ID_G723_1 },
+    .priv_data_size = sizeof(G723_1ParseContext),
+    .parser_parse   = g723_1_parse,
+    .parser_close   = ff_parse_close,
+};
+
+exec
+/bin/bash -lc "find build -maxdepth 2 -type f \\( -perm -111 -o -name '*.a' -o -name '*.so*' \\) | sed -n '1,120p'" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+build/libswscale/libswscale.a
+build/doc/print_options
+build/libavutil/libavutil.a
+build/ffprobe
+build/libavcodec/libavcodec.a
+build/libswresample/libswresample.a
+build/libavdevice/libavdevice.a
+build/ffprobe_g
+build/ffmpeg_g
+build/libavformat/libavformat.a
+build/ffmpeg
+build/libavfilter/libavfilter.a
+
+exec
+/bin/bash -lc 'rg -n "g723_1_parse|g723_1_parser|ff_g723_1_parser" -S .' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+./validation-output/summary.runs.md:39:| record-029 | Integer Overflow | libavcodec/g723_1_parser.c | g723_1_parse | 0 | none |
+./validation-output/summary.runs.json:227:    "file": "libavcodec/g723_1_parser.c",
+./validation-output/summary.runs.json:228:    "function": "g723_1_parse",
+./FFmpeg.csv:30:case-029,libavcodec/g723_1_parser.c,g723_1_parse,Integer Overflow
+./validation-output/cases/record-029/reports/record-029.md:7:- Reason: 自写 library harness 触发了 UBSan，报错直接落在 libavcodec/g723_1_parser.c::g723_1_parse 的 frame_size * channels 乘法上。
+./validation-output/cases/record-029/reports/record-029.md:39:- File: libavcodec/g723_1_parser.c
+./validation-output/cases/record-029/reports/record-029.md:40:- Function: g723_1_parse
+./validation-output/cases/record-029/reports/record-029.md:57:- Relevant excerpt: src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'; #0 0x592488b200ef in g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39; #1 0x592488b1f9be in main /home/kery-qi/yf/ffmpeg/validation-output/cases/record-029/pocs/g723_parser_harness.c:38:5; #2 0x7bdf1042a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+./validation-output/cases/record-029/reports/record-029.md:58:- Relevant stack/source frames: libavcodec/g723_1_parser.c::g723_1_parse
+./validation-output/cases/record-029/reports/record-029.md:62:自写 library harness 触发了 UBSan，报错直接落在 libavcodec/g723_1_parser.c::g723_1_parse 的 frame_size * channels 乘法上。
+./validation-output/cases/record-029/pocs/g723_parser_harness.c:12:extern const AVCodecParser ff_g723_1_parser;
+./validation-output/cases/record-029/pocs/g723_parser_harness.c:38:    ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size, buf, sizeof(buf));
+./validation-output/cases/record-029/runs/20260602T191042Z.stderr.txt:1:src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'
+./validation-output/cases/record-029/runs/20260602T191042Z.stderr.txt:2:    #0 0x592488b200ef in g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39
+./validation-output/cases/record-029/runs/20260602T191042Z.stderr.txt:8:SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavcodec/g723_1_parser.c:40:39 
+./build/ffbuild/config.mak:1899:CONFIG_G723_1_PARSER=yes
+./build/ffbuild/config.log:976:g723_1_parser
+./build/ffbuild/config.log:3448:g723_1_parser
+./build/ffbuild/config.log:9372:g723_1_parser
+./build/ffbuild/config.log:12678:g723_1_parser='yes'
+./build/ffbuild/config.log:14332:g723_1_parser
+./build/config_components.h:976:#define CONFIG_G723_1_PARSER 1
+./build/libavcodec/parser_list.c:26:    &ff_g723_1_parser,
+./libavcodec/parsers.c:47:extern const AVCodecParser ff_g723_1_parser;
+./validation-output/records.normalized.json:199:    "file": "libavcodec/g723_1_parser.c",
+./validation-output/records.normalized.json:200:    "function": "g723_1_parse",
+./validation-output/summary.zh.md:30:| record-029 | 成功验证 | libavcodec/g723_1_parser.c | g723_1_parse | Integer Overflow | UBSan: signed integer overflow: 24 * 89478549 cannot be represented in type 'int' | 1 | 自写 library harness 触发了 UBSan，报错直接落在 libavcodec/g723_1_parser.c::g723_1_parse 的 frame_size * channels 乘法上。 | [报告](cases/record-029/reports/record-029.md) |
+./row-validation-output/case-021/codex.stderr.txt:1634:build/libavcodec/g723_1_parser.o
+./row-validation-output/case-029/orchestrator.row.json:4:    "file": "libavcodec/g723_1_parser.c",
+./row-validation-output/case-029/orchestrator.row.json:5:    "function": "g723_1_parse",
+./row-validation-output/case-029/prompt.txt:8:CSV row JSON: {"file": "libavcodec/g723_1_parser.c", "function": "g723_1_parse", "id": "case-029", "type": "Integer Overflow"}
+./row-validation-output/case-029/case.json:9:    "file": "libavcodec/g723_1_parser.c",
+./row-validation-output/case-029/case.json:10:    "function": "g723_1_parse",
+./row-validation-output/case-029/reports/case.md:48:- File: libavcodec/g723_1_parser.c
+./row-validation-output/case-029/reports/case.md:49:- Function: g723_1_parse
+./row-validation-output/case-029/row.json:1:{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+./libavcodec/Makefile:1193:OBJS-$(CONFIG_G723_1_PARSER)           += g723_1_parser.o
+./libavcodec/g723_1_parser.c:31:static int g723_1_parse(AVCodecParserContext *s1, AVCodecContext *avctx,
+./libavcodec/g723_1_parser.c:55:const AVCodecParser ff_g723_1_parser = {
+./libavcodec/g723_1_parser.c:58:    .parser_parse   = g723_1_parse,
+
+exec
+/bin/bash -lc 'git rev-parse HEAD && git status --short' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+?? FFmpeg.csv
+?? build/
+?? row-validation-output/
+?? validation-output/
+
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The suspected expression is small and direct: `frame_size[...] * nb_channels` in `g723_1_parse`. Because this parser lives in `libavcodec.a` and is exposed as an FFmpeg library parser, I’m going to validate it as `library-harness`, with the harness kept inside this case’s own `pocs/` directory.
+exec
+/bin/bash -lc 'find /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 -maxdepth 3 -type f | sort' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/case.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/manifest.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/orchestrator.row.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/prompt.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports/case.md
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/row.json
+
+exec
+/bin/bash -lc "sed -n '1,220p' build/ffbuild/config.mak" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+# Automatically generated by configure - do not modify!
+ifndef FFMPEG_CONFIG_MAK
+FFMPEG_CONFIG_MAK=1
+FFMPEG_CONFIGURATION=--cc=clang --enable-debug --disable-stripping --disable-optimizations --disable-asm --disable-inline-asm --disable-x86asm --extra-cflags='-g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined' --extra-ldflags='-fsanitize=address,undefined'
+prefix=/usr/local
+LIBDIR=$(DESTDIR)${prefix}/lib
+SHLIBDIR=$(DESTDIR)${prefix}/lib
+INCDIR=$(DESTDIR)${prefix}/include
+BINDIR=$(DESTDIR)${prefix}/bin
+DATADIR=$(DESTDIR)${prefix}/share/ffmpeg
+DOCDIR=$(DESTDIR)${prefix}/share/doc/ffmpeg
+MANDIR=$(DESTDIR)${prefix}/share/man
+PKGCONFIGDIR=$(DESTDIR)${prefix}/lib/pkgconfig
+INSTALL_NAME_DIR=
+SRC_PATH=/home/kery-qi/yf/ffmpeg
+SRC_LINK=src
+ifndef MAIN_MAKEFILE
+SRC_PATH:=$(SRC_PATH:.%=..%)
+endif
+CC_IDENT=Ubuntu clang version 18.1.3 (1ubuntu1)
+ARCH=c
+INTRINSICS=none
+EXTERN_PREFIX=__odr_asan_gen_
+CC=clang
+CXX=g++
+AS=clang
+OBJCC=clang
+LD=clang
+DEPCC=clang
+DEPCCFLAGS= $(CPPFLAGS)
+DEPAS=clang
+DEPASFLAGS= $(CPPFLAGS)
+X86ASM=nasm
+DEPX86ASM=nasm
+DEPX86ASMFLAGS=$(X86ASMFLAGS)
+AR=ar
+ARFLAGS=rcD
+AR_O=$@
+AR_CMD=ar
+NM_CMD=nm -g
+METALCC=xcrun -sdk macosx metal
+METALLIB=xcrun -sdk macosx metallib
+RANLIB=ranlib -D
+STRIP=echo skipping strip
+STRIPTYPE=
+NVCC=clang
+CP=cp -p
+LN_S=ln -s -f
+CPPFLAGS= -D_ISOC11_SOURCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_POSIX_C_SOURCE=200112 -D_XOPEN_SOURCE=600 -DPIC -DZLIB_CONST
+CFLAGS=  -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -std=c17 -fPIC   -pthread  -I/usr/include/libdrm      -I/usr/include/libdrm -g -Wdeclaration-after-statement -Wall -Wdisabled-optimization -Wpointer-arith -Wredundant-decls -Wwrite-strings -Wtype-limits -Wundef -Wmissing-prototypes -Wstrict-prototypes -Wempty-body -Wno-parentheses -Wno-switch -Wno-format-zero-length -Wno-pointer-sign -Wno-unused-const-variable -Wno-bool-operation -Wno-char-subscripts  -fno-math-errno -fno-signed-zeros -mstack-alignment=16 -Qunused-arguments -Werror=implicit-function-declaration -Werror=missing-prototypes -Werror=return-type
+CXXFLAGS=  -D__STDC_CONSTANT_MACROS -std=c++11
+OBJCCFLAGS=  
+ASFLAGS=  -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined -fPIC -g -Qunused-arguments
+NVCCFLAGS=--cuda-gpu-arch=sm_30 -O2 -std=c++11 -m64 -S -nocudalib -nocudainc --cuda-device-only -Wno-c++11-narrowing -include src/compat/cuda/cuda_runtime.h
+AS_C=-c
+AS_O=-o $@
+OBJCC_C=-c
+OBJCC_E=-E -o $@
+OBJCC_O=-o $@
+CC_C=-c
+CC_E=-E -o $@
+CC_O=-o $@
+CXX_C=-c
+CXX_O=-o $@
+NVCC_C=
+NVCC_O=-o $@
+LD_O=-o $@
+X86ASM_O=-o $@
+LD_LIB=-l%
+LD_PATH=-L
+DLLTOOL=
+WINDRES=windres
+DOXYGEN=doxygen
+LDFLAGS= -fsanitize=address,undefined  -Wl,--as-needed -Wl,-z,noexecstack -Wl,-rpath-link=:libpostproc:libswresample:libswscale:libavfilter:libavdevice:libavformat:libavcodec:libavutil -Qunused-arguments
+LDEXEFLAGS=
+LDSOFLAGS=
+SHFLAGS=-shared -Wl,-soname,$$(@F) -Wl,-Bsymbolic -Wl,--version-script,$(SUBDIR)lib$(NAME).ver
+ASMSTRIPFLAGS= -x
+X86ASMFLAGS=
+MSAFLAGS=
+MMIFLAGS=
+LSXFLAGS=
+LASXFLAGS=
+BUILDSUF=
+PROGSSUF=
+FULLNAME=$(NAME)$(BUILDSUF)
+LIBPREF=lib
+LIBSUF=.a
+LIBNAME=$(LIBPREF)$(FULLNAME)$(LIBSUF)
+SLIBPREF=lib
+SLIBSUF=.so
+EXESUF=
+EXTRA_VERSION=
+CCDEP=
+CXXDEP=
+CCDEP_FLAGS=
+ASDEP=
+ASDEP_FLAGS=
+X86ASMDEP=
+X86ASMDEP_FLAGS=
+CC_DEPFLAGS=-MMD -MF $(@:.o=.d) -MT $@
+CXX_DEPFLAGS=-MMD -MF $(@:.o=.d) -MT $@
+OBJCC_DEPFLAGS=-MMD -MF $(@:.o=.d) -MT $@
+AS_DEPFLAGS=-MMD -MF $(@:.o=.d) -MT $@
+X86ASM_DEPFLAGS=
+HOSTCC=clang
+HOSTLD=clang
+HOSTCFLAGS=  -std=c17 -Wall -O3
+HOSTCPPFLAGS= -D_ISOC11_SOURCE -D_POSIX_C_SOURCE=200112 -D_XOPEN_SOURCE=600 -D_POSIX_C_SOURCE=200112 -D_XOPEN_SOURCE=600
+HOSTEXESUF=
+HOSTLDFLAGS= 
+HOSTEXTRALIBS=-lm
+DEPHOSTCC=clang
+DEPHOSTCCFLAGS= $(HOSTCCFLAGS)
+HOSTCCDEP=
+HOSTCCDEP_FLAGS=
+HOSTCC_DEPFLAGS=-MMD -MF $(@:.o=.d) -MT $@
+HOSTCC_C=-c
+HOSTCC_O=-o $@
+HOSTLD_O=-o $@
+TARGET_EXEC= 
+TARGET_PATH=$(CURDIR)
+TARGET_SAMPLES=$(SAMPLES)
+CFLAGS-ffplay=
+CFLAGS_HEADERS= -Wno-deprecated-declarations -Wno-unused-variable
+LIB_INSTALL_EXTRA_CMD=$$(RANLIB) "$(LIBDIR)/$(LIBNAME)"
+EXTRALIBS=
+COMPAT_OBJS=
+INSTALL=install
+LIBTARGET=
+SLIBNAME=$(SLIBPREF)$(FULLNAME)$(SLIBSUF)
+SLIBNAME_WITH_VERSION=$(SLIBNAME).$(LIBVERSION)
+SLIBNAME_WITH_MAJOR=$(SLIBNAME).$(LIBMAJOR)
+SLIB_CREATE_DEF_CMD=
+SLIB_EXTRA_CMD=
+SLIB_INSTALL_NAME=$(SLIBNAME_WITH_VERSION)
+SLIB_INSTALL_LINKS=$(SLIBNAME_WITH_MAJOR) $(SLIBNAME)
+SLIB_INSTALL_EXTRA_LIB=
+SLIB_INSTALL_EXTRA_SHLIB=
+VERSION_SCRIPT_POSTPROCESS_CMD=cat
+SAMPLES:=$(FATE_SAMPLES)
+NOREDZONE_FLAGS=-mno-red-zone
+LIBFUZZER_PATH=
+IGNORE_TESTS=
+VERSION_TRACKING=yes
+avdevice_FFLIBS=avfilter swscale avformat avcodec swresample avutil
+avfilter_FFLIBS=swscale avformat avcodec swresample avutil
+swscale_FFLIBS=avutil
+postproc_FFLIBS=avutil
+avformat_FFLIBS=avcodec swresample avutil
+avcodec_FFLIBS=swresample avutil
+swresample_FFLIBS=avutil
+avutil_FFLIBS=
+EXTRALIBS-avdevice=-lm -latomic -ldrm -lxcb -lxcb-shm -lxcb-shape -lxcb-xfixes -lasound
+EXTRALIBS-avfilter=-pthread -lm -latomic
+EXTRALIBS-swscale=-lm -latomic
+EXTRALIBS-postproc=-lm -latomic
+EXTRALIBS-avformat=-lm -latomic -lbz2 -lz
+EXTRALIBS-avcodec=-pthread -lm -latomic -llzma -lz
+EXTRALIBS-swresample=-lm -latomic
+EXTRALIBS-avutil=-pthread -lm -ldrm -latomic -lX11
+EXTRALIBS-ffplay=
+EXTRALIBS-ffprobe=
+EXTRALIBS-ffmpeg=
+EXTRALIBS-cpu_init=-pthread
+EXTRALIBS-cws2fws=-lz
+!ARCH_AARCH64=yes
+!ARCH_ALPHA=yes
+!ARCH_ARM=yes
+!ARCH_AVR32=yes
+!ARCH_AVR32_AP=yes
+!ARCH_AVR32_UC=yes
+!ARCH_BFIN=yes
+!ARCH_IA64=yes
+!ARCH_LOONGARCH=yes
+!ARCH_LOONGARCH32=yes
+!ARCH_LOONGARCH64=yes
+!ARCH_M68K=yes
+!ARCH_MIPS=yes
+!ARCH_MIPS64=yes
+!ARCH_PARISC=yes
+!ARCH_PPC=yes
+!ARCH_PPC64=yes
+!ARCH_RISCV=yes
+!ARCH_S390=yes
+!ARCH_SH4=yes
+!ARCH_SPARC=yes
+!ARCH_SPARC64=yes
+!ARCH_TILEGX=yes
+!ARCH_TILEPRO=yes
+!ARCH_X86=yes
+!ARCH_X86_32=yes
+!ARCH_X86_64=yes
+!HAVE_ARMV5TE=yes
+!HAVE_ARMV6=yes
+!HAVE_ARMV6T2=yes
+!HAVE_ARMV8=yes
+!HAVE_DOTPROD=yes
+!HAVE_I8MM=yes
+!HAVE_NEON=yes
+!HAVE_VFP=yes
+!HAVE_VFPV3=yes
+!HAVE_SETEND=yes
+!HAVE_ALTIVEC=yes
+!HAVE_DCBZL=yes
+!HAVE_LDBRX=yes
+!HAVE_POWER8=yes
+!HAVE_PPC4XX=yes
+!HAVE_VEC_XL=yes
+!HAVE_VSX=yes
+!HAVE_RV=yes
+!HAVE_RVV=yes
+!HAVE_AESNI=yes
+!HAVE_AMD3DNOW=yes
+!HAVE_AMD3DNOWEXT=yes
+!HAVE_AVX=yes
+!HAVE_AVX2=yes
+!HAVE_AVX512=yes
+!HAVE_AVX512ICL=yes
+!HAVE_FMA3=yes
+
+exec
+/bin/bash -lc "sed -n '1,180p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports/case.md" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+# case-029 - sanitizer validation report
+
+## Verdict
+
+- Status: pending
+- Sanitizer evidence: pending
+- Reason: pending
+
+## Target
+
+- Repository: /home/kery-qi/yf/ffmpeg
+- Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+- Worktree dirty at init: True
+- Binary: /home/kery-qi/yf/ffmpeg/build
+- Binary SHA-256: None
+- Sanitizer family: 
+
+## Validation Mode
+
+- Mode: pending
+- Mode reason: pending
+- Confirming target: pending
+- Auxiliary harness used: pending
+
+## Harness Details
+
+- Harness used: pending
+- Harness necessity: pending
+- Related library: pending
+- Related library API/entrypoint: pending
+- Harness design rationale: pending
+- Harness evidence role: pending
+
+## Workspace
+
+- Output directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
+- Workspace directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/workspace
+- Build directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build
+- PoC directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs
+- Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs
+- Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs
+- Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts
+- Shared read-only artifacts: pending
+
+## Case
+
+- ID: case-029
+- File: libavcodec/g723_1_parser.c
+- Function: g723_1_parse
+- Type: Integer Overflow
+- Notes: 
+
+## PoC
+
+- Files: pending
+- Command: pending
+- Working directory: pending
+- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+- Timeout: pending
+
+## Evidence
+
+- Run log: pending
+- Exit code: pending
+- Sanitizer kind: pending
+- Relevant excerpt: pending
+- Relevant stack/source frames: pending
+
+## Reasoning
+
+pending
+
+## Limitations
+
+pending
+
+## Remediation Hint
+
+pending
+
+exec
+/bin/bash -lc "build/ffmpeg -version | sed -n '1,20p'; sha256sum build/libavcodec/libavcodec.a build/ffmpeg build/ffprobe" in /home/kery-qi/yf/ffmpeg
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+ succeeded in 516ms:
+c860c4064a7a67b5502d5bdaa2259f34672d3854c8567e35a914b46b6563b941  build/libavcodec/libavcodec.a
+ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6  build/ffmpeg
+e0d6861f026252d854518b737fddc62612d30076cd7ed1920fd45be6b5d35278  build/ffprobe
+
+codex
+The build is already instrumented with AddressSanitizer and UndefinedBehaviorSanitizer (`-fsanitize=address,undefined`). I’m now adding a minimal harness that calls `ff_g723_1_parser.parser_parse` with a deliberately oversized channel count to exercise the integer multiplication.
+exec
+/bin/bash -lc "sed -n '1,220p' libavcodec/parser.h" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/*
+ * AVCodecParser prototypes and definitions
+ * Copyright (c) 2003 Fabrice Bellard
+ * Copyright (c) 2003 Michael Niedermayer
+ *
+ * This file is part of FFmpeg.
+ *
+ * FFmpeg is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * FFmpeg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with FFmpeg; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ */
+
+#ifndef AVCODEC_PARSER_H
+#define AVCODEC_PARSER_H
+
+#include "avcodec.h"
+
+typedef struct ParseContext{
+    uint8_t *buffer;
+    int index;
+    int last_index;
+    unsigned int buffer_size;
+    uint32_t state;             ///< contains the last few bytes in MSB order
+    int frame_start_found;
+    int overread;               ///< the number of bytes which where irreversibly read from the next frame
+    int overread_index;         ///< the index into ParseContext.buffer of the overread bytes
+    uint64_t state64;           ///< contains the last 8 bytes in MSB order
+} ParseContext;
+
+#define END_NOT_FOUND (-100)
+
+/**
+ * Combine the (truncated) bitstream to a complete frame.
+ * @return -1 if no complete frame could be created,
+ *         AVERROR(ENOMEM) if there was a memory allocation error
+ */
+int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size);
+void ff_parse_close(AVCodecParserContext *s);
+
+/**
+ * Fetch timestamps for a specific byte within the current access unit.
+ * @param off byte position within the access unit
+ * @param remove Found timestamps will be removed if set to 1, kept if set to 0.
+ * @param fuzzy Only use found value if it is more informative than what we already have
+ */
+void ff_fetch_timestamp(AVCodecParserContext *s, int off, int remove, int fuzzy);
+
+#endif /* AVCODEC_PARSER_H */
+
+exec
+/bin/bash -lc "rg -n \"typedef struct AVCodecParserContext|AVCodecParserContext|typedef struct AVCodecContext|AVChannelLayout\" libavcodec libavutil -g'*.h'" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+libavutil/channel_layout.h:274: * An AVChannelLayout holds information about the channel layout of audio data.
+libavutil/channel_layout.h:278: * AVChannelLayout carries only the channel count).
+libavutil/channel_layout.h:283: * Unlike most structures in FFmpeg, sizeof(AVChannelLayout) is a part of the
+libavutil/channel_layout.h:287: * AVChannelLayout can be initialized as follows:
+libavutil/channel_layout.h:296: * Copying an AVChannelLayout via assigning is forbidden,
+libavutil/channel_layout.h:303:typedef struct AVChannelLayout {
+libavutil/channel_layout.h:361:} AVChannelLayout;
+libavutil/channel_layout.h:489:int av_channel_layout_custom_init(AVChannelLayout *channel_layout, int nb_channels);
+libavutil/channel_layout.h:501:int av_channel_layout_from_mask(AVChannelLayout *channel_layout, uint64_t mask);
+libavutil/channel_layout.h:524:int av_channel_layout_from_string(AVChannelLayout *channel_layout,
+libavutil/channel_layout.h:533:void av_channel_layout_default(AVChannelLayout *ch_layout, int nb_channels);
+libavutil/channel_layout.h:544:const AVChannelLayout *av_channel_layout_standard(void **opaque);
+libavutil/channel_layout.h:552:void av_channel_layout_uninit(AVChannelLayout *channel_layout);
+libavutil/channel_layout.h:564:int av_channel_layout_copy(AVChannelLayout *dst, const AVChannelLayout *src);
+libavutil/channel_layout.h:579:int av_channel_layout_describe(const AVChannelLayout *channel_layout,
+libavutil/channel_layout.h:588:int av_channel_layout_describe_bprint(const AVChannelLayout *channel_layout,
+libavutil/channel_layout.h:601:av_channel_layout_channel_from_index(const AVChannelLayout *channel_layout, unsigned int idx);
+libavutil/channel_layout.h:612:int av_channel_layout_index_from_channel(const AVChannelLayout *channel_layout,
+libavutil/channel_layout.h:627:int av_channel_layout_index_from_string(const AVChannelLayout *channel_layout,
+libavutil/channel_layout.h:643:av_channel_layout_channel_from_string(const AVChannelLayout *channel_layout,
+libavutil/channel_layout.h:655:uint64_t av_channel_layout_subset(const AVChannelLayout *channel_layout,
+libavutil/channel_layout.h:665:int av_channel_layout_check(const AVChannelLayout *channel_layout);
+libavutil/channel_layout.h:680:int av_channel_layout_compare(const AVChannelLayout *chl, const AVChannelLayout *chl1);
+libavutil/channel_layout.h:727:int av_channel_layout_retype(AVChannelLayout *channel_layout, enum AVChannelOrder order, int flags);
+libavutil/iamf.h:297:    AVChannelLayout ch_layout;
+libavutil/iamf.h:521:    AVChannelLayout sound_system;
+libavutil/frame.h:745:    AVChannelLayout ch_layout;
+libavutil/opt.h:789:int av_opt_set_chlayout(void *obj, const char *name, const AVChannelLayout *layout, int search_flags);
+libavutil/opt.h:850:int av_opt_get_chlayout(void *obj, const char *name, int search_flags, AVChannelLayout *layout);
+libavcodec/aacenc.h:187:    AVChannelLayout layout;
+libavcodec/internal.h:141:    AVChannelLayout initial_ch_layout;
+libavcodec/aacenctab.h:49:static const AVChannelLayout aac_normal_chan_layouts[7] = {
+libavcodec/codec.h:230:    const AVChannelLayout *ch_layouts;
+libavcodec/aac_ac3_parser.h:54:int ff_aac_ac3_parse(AVCodecParserContext *s1,
+libavcodec/avcodec.h:445:typedef struct AVCodecContext {
+libavcodec/avcodec.h:1065:    AVChannelLayout ch_layout;
+libavcodec/avcodec.h:2711:typedef struct AVCodecParserContext {
+libavcodec/avcodec.h:2868:} AVCodecParserContext;
+libavcodec/avcodec.h:2873:    int (*parser_init)(AVCodecParserContext *s);
+libavcodec/avcodec.h:2876:    int (*parser_parse)(AVCodecParserContext *s,
+libavcodec/avcodec.h:2880:    void (*parser_close)(AVCodecParserContext *s);
+libavcodec/avcodec.h:2895:AVCodecParserContext *av_parser_init(int codec_id);
+libavcodec/avcodec.h:2928:int av_parser_parse2(AVCodecParserContext *s,
+libavcodec/avcodec.h:2935:void av_parser_close(AVCodecParserContext *s);
+libavcodec/aacdectab.h:52:extern const AVChannelLayout ff_aac_ch_layout[];
+libavcodec/atrac9tab.h:36:    AVChannelLayout channel_layout;
+libavcodec/ac3dec.h:255:    AVChannelLayout downmix_layout;
+libavcodec/ac3enc.h:271:extern const AVChannelLayout ff_ac3_ch_layouts[19];
+libavcodec/dcadec.h:74:    AVChannelLayout downmix_layout;
+libavcodec/vorbis_data.h:31:extern const AVChannelLayout ff_vorbis_ch_layouts[9];
+libavcodec/aacdec.h:163:    AVChannelLayout ch_layout;
+libavcodec/alac_data.h:44:extern const AVChannelLayout ff_alac_ch_layouts[ALAC_MAX_CHANNELS + 1];
+libavcodec/codec_par.h:180:    AVChannelLayout ch_layout;
+libavcodec/parser.h:48:void ff_parse_close(AVCodecParserContext *s);
+libavcodec/parser.h:56:void ff_fetch_timestamp(AVCodecParserContext *s, int off, int remove, int fuzzy);
+libavcodec/mlp.h:149:extern const AVChannelLayout ff_mlp_ch_layouts[12];
+
+exec
+/bin/bash -lc "sed -n '1,180p' validation-output/cases/record-029/pocs/g723_parser_harness.c" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+#include <limits.h>
+#include <stdint.h>
+
+#include "libavcodec/avcodec.h"
+#include "libavcodec/codec_par.h"
+#include "libavcodec/parser.h"
+
+typedef struct G723_1ParseContext {
+    ParseContext pc;
+} G723_1ParseContext;
+
+extern const AVCodecParser ff_g723_1_parser;
+
+int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size) {
+    (void)pc;
+    (void)next;
+    (void)buf;
+    (void)buf_size;
+    return 0;
+}
+
+void ff_parse_close(AVCodecParserContext *s) {
+    (void)s;
+}
+
+int main(void) {
+    static const uint8_t buf[1] = { 0x00 };
+    G723_1ParseContext priv = { 0 };
+    AVCodecParserContext parser = { 0 };
+    AVCodecContext ctx = { 0 };
+    const uint8_t *out = NULL;
+    int out_size = 0;
+
+    parser.priv_data = &priv;
+    ctx.codec_id = AV_CODEC_ID_G723_1;
+    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
+
+    ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size, buf, sizeof(buf));
+    return 0;
+}
+
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The harness will use the already-built sanitized `build/libavcodec/g723_1_parser.o` object rather than copying parser logic. I’ll stub only `ff_combine_frame`/`ff_parse_close`, because the overflow happens before frame combining and the parser object needs those symbols to link.
+exec
+/bin/bash -lc "sed -n '1,100p' libavcodec/g723_1.h; rg -n \"frame_size\" libavcodec/g723_1*" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/*
+ * G.723.1 common header and data tables
+ * Copyright (c) 2006 Benjamin Larsson
+ * Copyright (c) 2010 Mohamed Naufal Basheer
+ *
+ * This file is part of FFmpeg.
+ *
+ * FFmpeg is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * FFmpeg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with FFmpeg; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ */
+
+/**
+ * @file
+ * G.723.1 types, functions and data tables
+ */
+
+#ifndef AVCODEC_G723_1_H
+#define AVCODEC_G723_1_H
+
+#include <stdint.h>
+
+#include "libavutil/log.h"
+
+#define SUBFRAMES       4
+#define SUBFRAME_LEN    60
+#define FRAME_LEN       (SUBFRAME_LEN << 2)
+#define HALF_FRAME_LEN  (FRAME_LEN / 2)
+#define LPC_FRAME       (HALF_FRAME_LEN + SUBFRAME_LEN)
+#define LPC_ORDER       10
+#define LSP_BANDS       3
+#define LSP_CB_SIZE     256
+#define PITCH_MIN       18
+#define PITCH_MAX       (PITCH_MIN + 127)
+#define PITCH_ORDER     5
+#define GRID_SIZE       2
+#define PULSE_MAX       6
+#define GAIN_LEVELS     24
+#define COS_TBL_SIZE    512
+
+/**
+ * Bitexact implementation of 2ab scaled by 1/2^16.
+ *
+ * @param a 32 bit multiplicand
+ * @param b 16 bit multiplier
+ */
+#define MULL2(a, b) \
+        ((((a) >> 16) * (b) * 2) + (((a) & 0xffff) * (b) >> 15))
+
+/**
+ * G723.1 frame types
+ */
+enum FrameType {
+    ACTIVE_FRAME,        ///< Active speech
+    SID_FRAME,           ///< Silence Insertion Descriptor frame
+    UNTRANSMITTED_FRAME
+};
+
+/**
+ * G723.1 rate values
+ */
+enum Rate {
+    RATE_6300,
+    RATE_5300
+};
+
+/**
+ * G723.1 unpacked data subframe
+ */
+typedef struct G723_1_Subframe {
+    int ad_cb_lag;     ///< adaptive codebook lag
+    int ad_cb_gain;
+    int dirac_train;
+    int pulse_sign;
+    int grid_index;
+    int amp_index;
+    int pulse_pos;
+} G723_1_Subframe;
+
+/**
+ * Pitch postfilter parameters
+ */
+typedef struct PPFParam {
+    int     index;    ///< postfilter backward/forward lag
+    int16_t opt_gain; ///< optimal gain
+    int16_t sc_gain;  ///< scaling gain
+} PPFParam;
+
+/**
+ * Harmonic filter parameters
+libavcodec/g723_1enc.c:112:    avctx->frame_size = 240;
+libavcodec/g723_1enc.c:1225:    ret = ff_get_encode_buffer(avctx, avpkt, frame_size[info_bits], 0);
+libavcodec/g723_1_parser.c:40:        next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels);
+libavcodec/g723_1dec.c:943:    if (buf_size < frame_size[dec_mode] * channels) {
+libavcodec/g723_1dec.c:947:                   frame_size[dec_mode], buf_size);
+libavcodec/g723_1dec.c:1093:    return frame_size[dec_mode] * channels;
+libavcodec/g723_1.h:222:static const uint8_t frame_size[4] = { 24, 20, 4, 1 };
+
+exec
+/bin/bash -lc "nm -u build/libavcodec/g723_1_parser.o; nm -g build/libavcodec/g723_1_parser.o | sed -n '1,80p'" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+                 U __asan_init
+                 U __asan_option_detect_stack_use_after_return
+                 U __asan_register_elf_globals
+                 U __asan_report_load1
+                 U __asan_report_load4
+                 U __asan_report_load8
+                 U __asan_report_store4
+                 U __asan_report_store8
+                 U __asan_stack_malloc_1
+                 U __asan_unregister_elf_globals
+                 U __asan_version_mismatch_check_v8
+                 w __start_asan_globals
+                 w __stop_asan_globals
+                 U __ubsan_handle_mul_overflow
+                 U __ubsan_handle_pointer_overflow
+                 U __ubsan_handle_type_mismatch_v1
+                 U ff_combine_frame
+                 U ff_parse_close
+0000000000000008 C ___asan_globals_registered
+                 U __asan_init
+                 U __asan_option_detect_stack_use_after_return
+                 U __asan_register_elf_globals
+                 U __asan_report_load1
+                 U __asan_report_load4
+                 U __asan_report_load8
+                 U __asan_report_store4
+                 U __asan_report_store8
+                 U __asan_stack_malloc_1
+                 U __asan_unregister_elf_globals
+                 U __asan_version_mismatch_check_v8
+0000000000000000 B __odr_asan_gen_ff_g723_1_parser
+                 w __start_asan_globals
+                 w __stop_asan_globals
+                 U __ubsan_handle_mul_overflow
+                 U __ubsan_handle_pointer_overflow
+                 U __ubsan_handle_type_mismatch_v1
+                 U ff_combine_frame
+0000000000000000 D ff_g723_1_parser
+                 U ff_parse_close
+
+exec
+/bin/bash -lc "find build/libavcodec -maxdepth 1 -name '*g723*' -type f -print -exec nm -g {} \\; | sed -n '1,200p'" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+nm: build/libavcodec/g723_1_parser.d: file format not recognized
+nm: build/libavcodec/g723_1dec.d: file format not recognized
+nm: build/libavcodec/g723_1.d: file format not recognized
+build/libavcodec/g723_1_parser.o
+0000000000000008 C ___asan_globals_registered
+                 U __asan_init
+                 U __asan_option_detect_stack_use_after_return
+                 U __asan_register_elf_globals
+                 U __asan_report_load1
+                 U __asan_report_load4
+                 U __asan_report_load8
+                 U __asan_report_store4
+                 U __asan_report_store8
+                 U __asan_stack_malloc_1
+                 U __asan_unregister_elf_globals
+                 U __asan_version_mismatch_check_v8
+0000000000000000 B __odr_asan_gen_ff_g723_1_parser
+                 w __start_asan_globals
+                 w __stop_asan_globals
+                 U __ubsan_handle_mul_overflow
+                 U __ubsan_handle_pointer_overflow
+                 U __ubsan_handle_type_mismatch_v1
+                 U ff_combine_frame
+0000000000000000 D ff_g723_1_parser
+                 U ff_parse_close
+build/libavcodec/g723_1dec.o
+0000000000000008 C ___asan_globals_registered
+                 U __asan_init
+                 U __asan_memcpy
+                 U __asan_memset
+                 U __asan_option_detect_stack_use_after_return
+                 U __asan_register_elf_globals
+                 U __asan_report_load1
+                 U __asan_report_load2
+                 U __asan_report_load4
+                 U __asan_report_load8
+                 U __asan_report_load_n
+                 U __asan_report_store1
+                 U __asan_report_store2
+                 U __asan_report_store4
+                 U __asan_set_shadow_00
+                 U __asan_set_shadow_f8
+                 U __asan_stack_free_6
+                 U __asan_stack_malloc_6
+                 U __asan_unregister_elf_globals
+                 U __asan_version_mismatch_check_v8
+0000000000000000 B __odr_asan_gen_ff_g723_1_decoder
+                 w __start_asan_globals
+                 w __stop_asan_globals
+                 U __ubsan_handle_add_overflow
+                 U __ubsan_handle_divrem_overflow
+                 U __ubsan_handle_mul_overflow
+                 U __ubsan_handle_negate_overflow
+                 U __ubsan_handle_nonnull_arg
+                 U __ubsan_handle_out_of_bounds
+                 U __ubsan_handle_pointer_overflow
+                 U __ubsan_handle_shift_out_of_bounds
+                 U __ubsan_handle_sub_overflow
+                 U __ubsan_handle_type_mismatch_v1
+                 U av_default_item_name
+                 U av_log
+                 U av_memcpy_backptr
+                 U ff_acelp_weighted_vector_sum
+                 U ff_celp_lp_synthesis_filter
+                 U ff_g723_1_combinatorial_table
+0000000000000000 D ff_g723_1_decoder
+                 U ff_g723_1_dot_product
+                 U ff_g723_1_fixed_cb_gain
+                 U ff_g723_1_gen_acb_excitation
+                 U ff_g723_1_gen_dirac_train
+                 U ff_g723_1_inverse_quant
+                 U ff_g723_1_lsp_interpolate
+                 U ff_g723_1_normalize_bits
+                 U ff_g723_1_scale_vector
+                 U ff_get_buffer
+                 U ff_inverse
+                 U ff_log2_tab
+                 U ff_sqrt_tab
+build/libavcodec/g723_1_parser.d
+build/libavcodec/g723_1dec.d
+build/libavcodec/g723_1.d
+build/libavcodec/g723_1enc.o
+0000000000000008 C ___asan_globals_registered
+                 U __asan_handle_no_return
+                 U __asan_init
+                 U __asan_memcpy
+                 U __asan_memmove
+                 U __asan_memset
+                 U __asan_option_detect_stack_use_after_return
+                 U __asan_register_elf_globals
+                 U __asan_report_load1
+                 U __asan_report_load2
+                 U __asan_report_load4
+                 U __asan_report_load8
+                 U __asan_report_store1
+                 U __asan_report_store2
+                 U __asan_report_store4
+                 U __asan_report_store8
+                 U __asan_report_store_n
+                 U __asan_set_shadow_00
+                 U __asan_set_shadow_f5
+                 U __asan_snm: build/libavcodec/g723_1enc.d: file format not recognized
+et_shadow_f8
+                 U __asan_stack_free_7
+                 U __asan_stack_malloc_2
+                 U __asan_stack_malloc_4
+                 U __asan_stack_malloc_7
+                 U __asan_unregister_elf_globals
+                 U __asan_version_mismatch_check_v8
+0000000000000000 B __odr_asan_gen_ff_g723_1_encoder
+                 w __start_asan_globals
+                 w __stop_asan_globals
+                 U __ubsan_handle_add_overflow
+                 U __ubsan_handle_builtin_unreachable
+                 U __ubsan_handle_divrem_overflow
+                 U __ubsan_handle_mul_overflow
+                 U __ubsan_handle_negate_overflow
+                 U __ubsan_handle_nonnull_arg
+                 U __ubsan_handle_out_of_bounds
+                 U __ubsan_handle_pointer_overflow
+                 U __ubsan_handle_shift_out_of_bounds
+                 U __ubsan_handle_sub_overflow
+                 U __ubsan_handle_type_mismatch_v1
+                 U abort
+                 U av_free
+                 U av_log
+                 U av_memdup
+                 U avpriv_report_missing_feature
+                 U ff_dot_product
+                 U ff_g723_1_adaptive_cb_gain170
+                 U ff_g723_1_adaptive_cb_gain85
+                 U ff_g723_1_combinatorial_table
+                 U ff_g723_1_cos_tab
+                 U ff_g723_1_dot_product
+0000000000000000 D ff_g723_1_encoder
+                 U ff_g723_1_fixed_cb_gain
+                 U ff_g723_1_gen_acb_excitation
+                 U ff_g723_1_gen_dirac_train
+                 U ff_g723_1_get_residual
+                 U ff_g723_1_inverse_quant
+                 U ff_g723_1_lsp_band0
+                 U ff_g723_1_lsp_band1
+                 U ff_g723_1_lsp_band2
+                 U ff_g723_1_lsp_interpolate
+                 U ff_g723_1_normalize_bits
+                 U ff_g723_1_scale_vector
+                 U ff_get_encode_buffer
+build/libavcodec/g723_1enc.d
+build/libavcodec/g723_1.o
+0000000000000008 C ___asan_globals_registered
+                 U __asan_init
+                 U __asan_memcpy
+                 U __asan_option_detect_stack_use_after_return
+                 U __asan_register_elf_globals
+                 U __asan_report_load1
+                 U __asan_report_load2
+                 U __asan_report_load4
+                 U __asan_report_store1
+                 U __asan_report_store2
+                 U __asan_stack_malloc_2
+                 U __asan_unregister_elf_globals
+                 U __asan_version_mismatch_check_v8
+0000000000000007 B __odr_asan_gen_ff_g723_1_adaptive_cb_gain170
+0000000000000006 B __odr_asan_gen_ff_g723_1_adaptive_cb_gain85
+0000000000000004 B __odr_asan_gen_ff_g723_1_combinatorial_table
+0000000000000000 B __odr_asan_gen_ff_g723_1_cos_tab
+0000000000000005 B __odr_asan_gen_ff_g723_1_fixed_cb_gain
+0000000000000001 B __odr_asan_gen_ff_g723_1_lsp_band0
+0000000000000002 B __odr_asan_gen_ff_g723_1_lsp_band1
+0000000000000003 B __odr_asan_gen_ff_g723_1_lsp_band2
+                 w __start_asan_globals
+                 w __stop_asan_globals
+                 U __ubsan_handle_add_overflow
+                 U __ubsan_handle_divrem_overflow
+                 U __ubsan_handle_mul_overflow
+                 U __ubsan_handle_nonnull_arg
+                 U __ubsan_handle_out_of_bounds
+                 U __ubsan_handle_pointer_overflow
+                 U __ubsan_handle_sub_overflow
+                 U __ubsan_handle_type_mismatch_v1
+                 U ff_acelp_weighted_vector_sum
+                 U ff_dot_product
+0000000000000000 R ff_g723_1_adaptive_cb_gain170
+0000000000000000 R ff_g723_1_adaptive_cb_gain85
+0000000000000000 R ff_g723_1_combinatorial_table
+0000000000000000 R ff_g723_1_cos_tab
+0000000000000748 T ff_g723_1_dot_product
+0000000000000000 R ff_g723_1_fixed_cb_gain
+0000000000001308 T ff_g723_1_gen_acb_excitation
+0000000000000e28 T ff_g723_1_gen_dirac_train
+0000000000000788 T ff_g723_1_get_residual
+00000000000038c8 T ff_g723_1_inverse_quant
+0000000000000000 R ff_g723_1_lsp_band0
+0000000000000000 R ff_g723_1_lsp_band1
+0000000000000000 R ff_g723_1_lsp_band2
+0000000000001798 T ff_g723_1_lsp_interpolate
+0000000000000648 T ff_g723_1_normalize_bits
+0000000000000008 T ff_g723_1_scale_vector
+                 U ff_log2_tab
+
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+I’m making the PoC self-contained in this case output: a one-byte input, a small harness source, and a run script with the exact compile/run steps. The confirming evidence will come from the sanitized FFmpeg parser object invoked through its exported parser descriptor.
+exec
+/bin/bash -lc 'mkdir -p /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+apply patch
+patch: completed
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+exec
+/bin/bash -lc "chmod +x /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh && printf '\\000' > /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin && sha256sum /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c /home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin
+a2dda4ad6b9dd2bec0f8504f80d1ce674b9bde2b7acdb9fd4abd5db518efeb09  /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19  /home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The PoC input is the smallest frame selector byte (`0x00`), which selects a 24-byte G.723.1 frame size. With `nb_channels = INT_MAX / 24 + 64`, the parser’s signed `int` multiplication crosses the UBSan boundary deterministically.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh' in /home/kery-qi/yf/ffmpeg
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+ succeeded in 2500ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "signed integer overflow: 24 * 89478549 cannot be represented in type 'int'",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "bash",
+    "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh"
+  ],
+  "cwd": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029",
+  "duration_seconds": 2.504468,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 134,
+  "finished_utc": "2026-06-03T11:47:55.056014+00:00",
+  "id": "case-029",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs",
+  "started_utc": "2026-06-03T11:47:52.551546+00:00",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 20.0
+}
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The first run produced a UBSan diagnostic at the suspected multiplication and aborted under `UBSAN_OPTIONS=halt_on_error=1`. I’m rerunning the same case once more to confirm it is reproducible before writing the verdict.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh' in /home/kery-qi/yf/ffmpeg
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+ succeeded in 2497ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "signed integer overflow: 24 * 89478549 cannot be represented in type 'int'",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "bash",
+    "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh"
+  ],
+  "cwd": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029",
+  "duration_seconds": 2.507044,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 134,
+  "finished_utc": "2026-06-03T11:48:25.531548+00:00",
+  "id": "case-029",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs",
+  "started_utc": "2026-06-03T11:48:23.024504+00:00",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 20.0
+}
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+exec
+/bin/bash -lc "sed -n '1,80p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'
+    #0 0x5ee38afee3ef in g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39
+    #1 0x5ee38afeda59 in main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12
+    #2 0x7f2295a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7f2295a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5ee38af14344 in _start (/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness+0x2c344) (BuildId: 27e848140928a88d6f254ea770ea7d61ce9fcc6d)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavcodec/g723_1_parser.c:40:39 
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh: line 14: 1056508 Aborted                 (core dumped) "$HARNESS" "$OUT/inputs/g723_mode0.bin"
+
+exec
+/bin/bash -lc "sed -n '1,80p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'
+    #0 0x5aefe2a773ef in g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39
+    #1 0x5aefe2a76a59 in main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12
+    #2 0x739c9642a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x739c9642a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5aefe299d344 in _start (/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness+0x2c344) (BuildId: 27e848140928a88d6f254ea770ea7d61ce9fcc6d)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavcodec/g723_1_parser.c:40:39 
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh: line 14: 1055939 Aborted                 (core dumped) "$HARNESS" "$OUT/inputs/g723_mode0.bin"
+
+exec
+/bin/bash -lc 'sha256sum /home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19  /home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o
+f2b9288e4edc016dc4336891f6985bc95b2e58f71f6317c1e5e3b3a1f0c3d68c  /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness
+6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d  /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin
+
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py summarize --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.runs.md
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+Both runs reproduced the same UBSan signed integer overflow at `g723_1_parse`. I’m filling the report now with the validation mode, command, hashes, run paths, and the exact evidence tying the diagnostic to the suspected source line.
+exec
+/bin/bash -lc "sed -n '1,180p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.runs.md" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+# Sanitizer Validation Run Summary
+
+- Repository: /home/kery-qi/yf/ffmpeg
+- Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+- Binary: /home/kery-qi/yf/ffmpeg/build
+- Binary SHA-256: None
+- Case: case-029
+- File: libavcodec/g723_1_parser.c
+- Function: g723_1_parse
+- Type: Integer Overflow
+- Runs: 2
+- Sanitizer detected: UBSan
+
+exec
+/bin/bash -lc "sed -n '1,220p' /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+#!/usr/bin/env python3
+"""Check that a single sanitizer validation case has a final verdict."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+
+CASE_SUBDIRS = ["workspace", "build", "pocs", "inputs", "runs", "reports", "artifacts", "tmp"]
+FINAL_STATUSES = {"confirmed", "unconfirmed", "ambiguous", "skipped", "blocked"}
+RUN_REQUIRED_STATUSES = {"confirmed", "unconfirmed", "ambiguous"}
+VALIDATION_MODES = {"library-harness", "executable-poc"}
+STATUS_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\*\*)?(?:status|verdict)(?:\*\*)?\s*:\s*`?([A-Za-z0-9_.-]+)`?",
+    re.IGNORECASE | re.MULTILINE,
+)
+MODE_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\*\*)?mode(?:\*\*)?\s*:\s*`?([A-Za-z0-9_.-]+)`?",
+    re.IGNORECASE | re.MULTILINE,
+)
+FIELD_RE_TEMPLATE = r"^\s*(?:[-*]\s*)?(?:\*\*)?{label}(?:\*\*)?\s*:\s*(.+?)\s*$"
+
+
+def die(message: str) -> None:
+    print(f"error: {message}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+def read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        die(f"{path}: invalid JSON: {exc}")
+
+
+def normalize_token(value: str) -> str:
+    return value.strip().strip("`*_:.").lower()
+
+
+def extract(pattern: re.Pattern[str], text: str) -> str | None:
+    match = pattern.search(text)
+    return normalize_token(match.group(1)) if match else None
+
+
+def extract_field(report_text: str, label: str) -> str:
+    pattern = re.compile(FIELD_RE_TEMPLATE.format(label=re.escape(label)), re.IGNORECASE | re.MULTILINE)
+    match = pattern.search(report_text)
+    return match.group(1).strip() if match else ""
+
+
+def is_empty_field(value: str) -> bool:
+    normalized = value.strip().strip("`*_:.").lower()
+    return normalized in {"", "pending", "none", "n/a", "na", "not applicable", "无", "不适用"}
+
+
+def is_yes_field(value: str) -> bool:
+    normalized = value.strip().strip("`*_:.").lower()
+    return normalized in {"yes", "true", "y", "1", "used", "使用", "是", "有"}
+
+
+def pending_hits(report_text: str) -> list[dict[str, Any]]:
+    hits: list[dict[str, Any]] = []
+    for line_no, line in enumerate(report_text.splitlines(), 1):
+        if "pending" in line.lower():
+            hits.append({"line": line_no, "text": line[:240]})
+    return hits
+
+
+def run_jsons_for(out: Path) -> list[Path]:
+    return sorted((out / "runs").glob("*.run.json"))
+
+
+def load_run_jsons(paths: list[Path]) -> tuple[list[dict[str, Any]], list[str]]:
+    runs: list[dict[str, Any]] = []
+    errors: list[str] = []
+    for path in paths:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"{path}: cannot read run JSON: {exc}")
+            continue
+        if not isinstance(data, dict):
+            errors.append(f"{path}: run JSON is not an object")
+            continue
+        runs.append(data)
+    return runs, errors
+
+
+def has_sanitizer_detection(runs: list[dict[str, Any]]) -> bool:
+    for run in runs:
+        classification = run.get("classification", {})
+        if isinstance(classification, dict) and classification.get("sanitizer_detected"):
+            return True
+    return False
+
+
+def check_case(out: Path, args: argparse.Namespace) -> dict[str, Any]:
+    issues: list[str] = []
+    warnings: list[str] = []
+
+    if not out.is_dir():
+        return {"id": "", "status": None, "mode": None, "complete": False, "issues": [f"missing output directory: {out}"], "warnings": []}
+
+    for subdir in CASE_SUBDIRS:
+        path = out / subdir
+        if not path.is_dir():
+            issues.append(f"missing workspace subdirectory: {path}")
+
+    manifest_path = out / "manifest.json"
+    case_path = out / "case.json"
+    if not manifest_path.is_file():
+        issues.append(f"missing manifest: {manifest_path}")
+        manifest = {}
+    else:
+        manifest = read_json(manifest_path)
+
+    if not case_path.is_file():
+        issues.append(f"missing case metadata: {case_path}")
+        case_data = {}
+    else:
+        case_data = read_json(case_path)
+    record = case_data.get("record", {}) if isinstance(case_data, dict) else {}
+
+    report = out / "reports" / "case.md"
+    status: str | None = None
+    mode: str | None = None
+    harness_fields: dict[str, str] = {}
+    if not report.is_file():
+        issues.append(f"missing report: {report}")
+        report_text = ""
+    else:
+        report_text = report.read_text(encoding="utf-8", errors="replace")
+        status = extract(STATUS_RE, report_text)
+        mode = extract(MODE_RE, report_text)
+        harness_fields = {
+            "harness_used": extract_field(report_text, "Harness used"),
+            "harness_necessity": extract_field(report_text, "Harness necessity"),
+            "related_library": extract_field(report_text, "Related library"),
+            "related_library_entrypoint": extract_field(report_text, "Related library API/entrypoint"),
+            "harness_design_rationale": extract_field(report_text, "Harness design rationale"),
+            "harness_evidence_role": extract_field(report_text, "Harness evidence role"),
+        }
+
+        if not status:
+            issues.append(f"missing final Status/Verdict line in report: {report}")
+        elif status == "pending":
+            issues.append(f"report status is still pending: {report}")
+        elif status not in FINAL_STATUSES:
+            issues.append(f"report status {status!r} is not one of: {', '.join(sorted(FINAL_STATUSES))}")
+
+        if not mode:
+            issues.append(f"missing validation Mode line in report: {report}")
+        elif mode == "pending":
+            issues.append(f"validation mode is still pending: {report}")
+        elif mode not in VALIDATION_MODES:
+            issues.append(f"validation mode {mode!r} is not one of: {', '.join(sorted(VALIDATION_MODES))}")
+
+        harness_required = mode == "library-harness" or is_yes_field(harness_fields.get("harness_used", ""))
+        if harness_required:
+            required_harness_fields = [
+                "harness_necessity",
+                "related_library",
+                "related_library_entrypoint",
+                "harness_design_rationale",
+                "harness_evidence_role",
+            ]
+            for field in required_harness_fields:
+                if is_empty_field(harness_fields.get(field, "")):
+                    issues.append(f"harness report is missing required detail: {field}")
+
+        if not args.allow_pending_text:
+            hits = pending_hits(report_text)
+            if hits:
+                shown = "; ".join(f"line {hit['line']}: {hit['text']}" for hit in hits[:5])
+                suffix = "" if len(hits) <= 5 else f"; plus {len(hits) - 5} more"
+                issues.append(f"report still contains pending placeholder text: {shown}{suffix}")
+
+    run_paths = run_jsons_for(out)
+    runs, run_errors = load_run_jsons(run_paths)
+    issues.extend(run_errors)
+
+    if status in RUN_REQUIRED_STATUSES and not run_paths and not args.allow_external_evidence:
+        issues.append(f"status {status!r} requires at least one captured run JSON under {out / 'runs'}")
+
+    if status == "confirmed" and not args.allow_external_evidence and not has_sanitizer_detection(runs):
+        issues.append("confirmed report has no captured sanitizer-detected run JSON")
+
+    if args.require_runs_for_all and not run_paths:
+        issues.append(f"no captured run JSON under {out / 'runs'}")
+
+    if status in {"skipped", "blocked"} and not run_paths:
+        warnings.append(f"status {status!r} has no captured run; acceptable if the report explains why")
+
+    return {
+        "id": case_data.get("id", ""),
+        "file": record.get("file", ""),
+        "function": record.get("function", ""),
+        "type": record.get("type", ""),
+        "status": status,
+        "mode": mode,
+        "harness": harness_fields,
+        "complete": not issues,
+        "ok": not issues,
+        "issues": issues,
+        "warnings": warnings,
+        "out": str(out),
+        "report": str(report),
+        "zh_report": str(out / "summary.zh.md"),
+        "result_json": str(out / "result.json"),
+        "run_count": len(run_paths),
+        "sanitizer_detected": has_sanitizer_detection(runs),
+        "binary": manifest.get("binary", ""),
+        "repo": manifest.get("repo", ""),
+        "repo_commit": manifest.get("repo_commit", ""),
+    }
+
+exec
+/bin/bash -lc "sed -n '1,140p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/case.json; sed -n '1,160p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/manifest.json" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts",
+  "build_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build",
+  "id": "case-029",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs",
+  "record": {
+    "file": "libavcodec/g723_1_parser.c",
+    "function": "g723_1_parse",
+    "id": "case-029",
+    "type": "Integer Overflow"
+  },
+  "report_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports",
+  "run_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs",
+  "tmp_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/tmp",
+  "workspace_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/workspace"
+}
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "binary_sha256": null,
+  "created_utc": "2026-06-03T11:45:47.278433+00:00",
+  "record_source": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/row.json",
+  "record_source_type": "record_file",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "repo_dirty": true
+}
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The completion checker expects every pending placeholder in `reports/case.md` to be replaced and requires detailed harness fields for a `library-harness` verdict. I have the needed run metadata and am replacing the template rather than adding a second report format.
+codex
+The report will mark this as confirmed because the sanitizer report is not just a crash: it is a UBSan `signed integer overflow` diagnostic whose top frame is `g723_1_parse` at the suspected multiplication.
+apply patch
+patch: completed
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports/case.md
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/reports/case.md b/row-validation-output/case-029/reports/case.md
+index 4d0b64499e7c9054bfe3f63249bd902f7e4050da..4152059ca40a72eb8e21cf5e34e0b3af6b2a495f
+--- a/row-validation-output/case-029/reports/case.md
++++ b/row-validation-output/case-029/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `g723_1_parse`
++- Reason: Two captured runs triggered the same UBSan diagnostic at `src/libavcodec/g723_1_parser.c:40:39`, the multiplication of `frame_size[buf[0] & 3]` by `avctx->ch_layout.nb_channels`.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: None; the provided sanitizer binary path is a build directory. Related hashes: `build/ffmpeg` ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6, `build/libavcodec/libavcodec.a` c860c4064a7a67b5502d5bdaa2259f34672d3854c8567e35a914b46b6563b941, `build/libavcodec/g723_1_parser.o` 7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer build; UBSan produced the confirming diagnostic.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `libavcodec/g723_1_parser.c` is a libavcodec parser component exposed through the `AVCodecParser` descriptor `ff_g723_1_parser`; the provided target is an instrumented FFmpeg build directory containing static libraries and executables, not a single executable-only validation target.
++- Confirming target: `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` linked into the case harness and invoked through `ff_g723_1_parser.parser_parse`.
++- Auxiliary harness used: no; the self-written harness is the confirming library harness.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes
++- Harness necessity: `g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.
++- Related library: FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build
++- Related library API/entrypoint: `ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`
++- Harness design rationale: The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.
++- Harness evidence role: confirming evidence
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: `/home/kery-qi/yf/ffmpeg` source tree and `/home/kery-qi/yf/ffmpeg/build` sanitized build; case-specific files are under `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,32 @@
+ - File: libavcodec/g723_1_parser.c
+ - Function: g723_1_parse
+ - Type: Integer Overflow
+-- Notes: 
++- Notes: CSV row JSON only supplied file, function, id, and type.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c` (SHA-256 a2dda4ad6b9dd2bec0f8504f80d1ce674b9bde2b7acdb9fd4abd5db518efeb09), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`, `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin` (SHA-256 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness` (SHA-256 f2b9288e4edc016dc4336891f6985bc95b2e58f71f6317c1e5e3b3a1f0c3d68c)
++- Command: `python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++- Environment: Captured by run JSON; relevant options include `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` and `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`.
++- Timeout: 20 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt` and `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt`
++- Exit code: 134 for both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'`
++- Relevant stack/source frames: `#0 g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39`; `#1 main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12`
+ 
+ ## Reasoning
+ 
+-pending
++The suspected source computes `next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels)`. The one-byte input `0x00` selects `frame_size[0] == 24`. The harness sets `avctx->ch_layout.nb_channels` to 89,478,549, making the signed `int` product exceed `INT_MAX`. UBSan reports exactly this signed integer overflow at `g723_1_parse`, before any stubbed frame-combining behavior can influence the result. The same diagnostic was captured twice, so this validates the CSV row's integer overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The confirmation uses a library harness rather than an end-to-end media file through `ffmpeg` or `ffprobe`, because the row targets a libavcodec parser callback and did not provide a container-level executable input path. The harness deliberately uses an extreme channel count that may not be reachable from all normal demuxer paths, so this confirms the sanitizer-detectable arithmetic flaw in the parser API path rather than proving practical exploitability from every frontend.
+ 
+ ## Remediation Hint
+ 
+-pending
++Validate or cap `avctx->ch_layout.nb_channels` before multiplying by `frame_size[...]`, and compute the product with checked arithmetic or a wider type before converting back to `int`.
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/reports/case.md b/row-validation-output/case-029/reports/case.md
+index 4d0b64499e7c9054bfe3f63249bd902f7e4050da..4152059ca40a72eb8e21cf5e34e0b3af6b2a495f
+--- a/row-validation-output/case-029/reports/case.md
++++ b/row-validation-output/case-029/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `g723_1_parse`
++- Reason: Two captured runs triggered the same UBSan diagnostic at `src/libavcodec/g723_1_parser.c:40:39`, the multiplication of `frame_size[buf[0] & 3]` by `avctx->ch_layout.nb_channels`.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: None; the provided sanitizer binary path is a build directory. Related hashes: `build/ffmpeg` ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6, `build/libavcodec/libavcodec.a` c860c4064a7a67b5502d5bdaa2259f34672d3854c8567e35a914b46b6563b941, `build/libavcodec/g723_1_parser.o` 7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer build; UBSan produced the confirming diagnostic.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `libavcodec/g723_1_parser.c` is a libavcodec parser component exposed through the `AVCodecParser` descriptor `ff_g723_1_parser`; the provided target is an instrumented FFmpeg build directory containing static libraries and executables, not a single executable-only validation target.
++- Confirming target: `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` linked into the case harness and invoked through `ff_g723_1_parser.parser_parse`.
++- Auxiliary harness used: no; the self-written harness is the confirming library harness.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes
++- Harness necessity: `g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.
++- Related library: FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build
++- Related library API/entrypoint: `ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`
++- Harness design rationale: The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.
++- Harness evidence role: confirming evidence
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: `/home/kery-qi/yf/ffmpeg` source tree and `/home/kery-qi/yf/ffmpeg/build` sanitized build; case-specific files are under `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,32 @@
+ - File: libavcodec/g723_1_parser.c
+ - Function: g723_1_parse
+ - Type: Integer Overflow
+-- Notes: 
++- Notes: CSV row JSON only supplied file, function, id, and type.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c` (SHA-256 a2dda4ad6b9dd2bec0f8504f80d1ce674b9bde2b7acdb9fd4abd5db518efeb09), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`, `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin` (SHA-256 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness` (SHA-256 f2b9288e4edc016dc4336891f6985bc95b2e58f71f6317c1e5e3b3a1f0c3d68c)
++- Command: `python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++- Environment: Captured by run JSON; relevant options include `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` and `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`.
++- Timeout: 20 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt` and `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt`
++- Exit code: 134 for both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'`
++- Relevant stack/source frames: `#0 g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39`; `#1 main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12`
+ 
+ ## Reasoning
+ 
+-pending
++The suspected source computes `next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels)`. The one-byte input `0x00` selects `frame_size[0] == 24`. The harness sets `avctx->ch_layout.nb_channels` to 89,478,549, making the signed `int` product exceed `INT_MAX`. UBSan reports exactly this signed integer overflow at `g723_1_parse`, before any stubbed frame-combining behavior can influence the result. The same diagnostic was captured twice, so this validates the CSV row's integer overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The confirmation uses a library harness rather than an end-to-end media file through `ffmpeg` or `ffprobe`, because the row targets a libavcodec parser callback and did not provide a container-level executable input path. The harness deliberately uses an extreme channel count that may not be reachable from all normal demuxer paths, so this confirms the sanitizer-detectable arithmetic flaw in the parser API path rather than proving practical exploitability from every frontend.
+ 
+ ## Remediation Hint
+ 
+-pending
++Validate or cap `avctx->ch_layout.nb_channels` before multiplying by `frame_size[...]`, and compute the product with checked arithmetic or a wider type before converting back to `int`.
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The English report is filled in. I’m running the skill’s completion gate now; if it flags formatting or artifact gaps, I’ll fix those before generating the Chinese summary.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+Completion check: PASS
+Case: case-029
+Status: confirmed
+Validation mode: library-harness
+Runs: 2
+
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/reports/case.md b/row-validation-output/case-029/reports/case.md
+index 4d0b64499e7c9054bfe3f63249bd902f7e4050da..4152059ca40a72eb8e21cf5e34e0b3af6b2a495f
+--- a/row-validation-output/case-029/reports/case.md
++++ b/row-validation-output/case-029/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `g723_1_parse`
++- Reason: Two captured runs triggered the same UBSan diagnostic at `src/libavcodec/g723_1_parser.c:40:39`, the multiplication of `frame_size[buf[0] & 3]` by `avctx->ch_layout.nb_channels`.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: None; the provided sanitizer binary path is a build directory. Related hashes: `build/ffmpeg` ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6, `build/libavcodec/libavcodec.a` c860c4064a7a67b5502d5bdaa2259f34672d3854c8567e35a914b46b6563b941, `build/libavcodec/g723_1_parser.o` 7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer build; UBSan produced the confirming diagnostic.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `libavcodec/g723_1_parser.c` is a libavcodec parser component exposed through the `AVCodecParser` descriptor `ff_g723_1_parser`; the provided target is an instrumented FFmpeg build directory containing static libraries and executables, not a single executable-only validation target.
++- Confirming target: `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` linked into the case harness and invoked through `ff_g723_1_parser.parser_parse`.
++- Auxiliary harness used: no; the self-written harness is the confirming library harness.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes
++- Harness necessity: `g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.
++- Related library: FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build
++- Related library API/entrypoint: `ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`
++- Harness design rationale: The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.
++- Harness evidence role: confirming evidence
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: `/home/kery-qi/yf/ffmpeg` source tree and `/home/kery-qi/yf/ffmpeg/build` sanitized build; case-specific files are under `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,32 @@
+ - File: libavcodec/g723_1_parser.c
+ - Function: g723_1_parse
+ - Type: Integer Overflow
+-- Notes: 
++- Notes: CSV row JSON only supplied file, function, id, and type.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c` (SHA-256 a2dda4ad6b9dd2bec0f8504f80d1ce674b9bde2b7acdb9fd4abd5db518efeb09), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`, `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin` (SHA-256 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness` (SHA-256 f2b9288e4edc016dc4336891f6985bc95b2e58f71f6317c1e5e3b3a1f0c3d68c)
++- Command: `python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++- Environment: Captured by run JSON; relevant options include `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` and `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`.
++- Timeout: 20 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt` and `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt`
++- Exit code: 134 for both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'`
++- Relevant stack/source frames: `#0 g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39`; `#1 main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12`
+ 
+ ## Reasoning
+ 
+-pending
++The suspected source computes `next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels)`. The one-byte input `0x00` selects `frame_size[0] == 24`. The harness sets `avctx->ch_layout.nb_channels` to 89,478,549, making the signed `int` product exceed `INT_MAX`. UBSan reports exactly this signed integer overflow at `g723_1_parse`, before any stubbed frame-combining behavior can influence the result. The same diagnostic was captured twice, so this validates the CSV row's integer overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The confirmation uses a library harness rather than an end-to-end media file through `ffmpeg` or `ffprobe`, because the row targets a libavcodec parser callback and did not provide a container-level executable input path. The harness deliberately uses an extreme channel count that may not be reachable from all normal demuxer paths, so this confirms the sanitizer-detectable arithmetic flaw in the parser API path rather than proving practical exploitability from every frontend.
+ 
+ ## Remediation Hint
+ 
+-pending
++Validate or cap `avctx->ch_layout.nb_channels` before multiplying by `frame_size[...]`, and compute the product with checked arithmetic or a wider type before converting back to `int`.
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The English report passed the completion gate. I’m generating `summary.zh.md` with the helper and then I’ll run the final gate that also writes `result.json`.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/generate_zh_report.py --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.zh.md
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/reports/case.md b/row-validation-output/case-029/reports/case.md
+index 4d0b64499e7c9054bfe3f63249bd902f7e4050da..4152059ca40a72eb8e21cf5e34e0b3af6b2a495f
+--- a/row-validation-output/case-029/reports/case.md
++++ b/row-validation-output/case-029/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `g723_1_parse`
++- Reason: Two captured runs triggered the same UBSan diagnostic at `src/libavcodec/g723_1_parser.c:40:39`, the multiplication of `frame_size[buf[0] & 3]` by `avctx->ch_layout.nb_channels`.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: None; the provided sanitizer binary path is a build directory. Related hashes: `build/ffmpeg` ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6, `build/libavcodec/libavcodec.a` c860c4064a7a67b5502d5bdaa2259f34672d3854c8567e35a914b46b6563b941, `build/libavcodec/g723_1_parser.o` 7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer build; UBSan produced the confirming diagnostic.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `libavcodec/g723_1_parser.c` is a libavcodec parser component exposed through the `AVCodecParser` descriptor `ff_g723_1_parser`; the provided target is an instrumented FFmpeg build directory containing static libraries and executables, not a single executable-only validation target.
++- Confirming target: `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` linked into the case harness and invoked through `ff_g723_1_parser.parser_parse`.
++- Auxiliary harness used: no; the self-written harness is the confirming library harness.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes
++- Harness necessity: `g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.
++- Related library: FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build
++- Related library API/entrypoint: `ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`
++- Harness design rationale: The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.
++- Harness evidence role: confirming evidence
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: `/home/kery-qi/yf/ffmpeg` source tree and `/home/kery-qi/yf/ffmpeg/build` sanitized build; case-specific files are under `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,32 @@
+ - File: libavcodec/g723_1_parser.c
+ - Function: g723_1_parse
+ - Type: Integer Overflow
+-- Notes: 
++- Notes: CSV row JSON only supplied file, function, id, and type.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c` (SHA-256 a2dda4ad6b9dd2bec0f8504f80d1ce674b9bde2b7acdb9fd4abd5db518efeb09), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`, `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin` (SHA-256 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness` (SHA-256 f2b9288e4edc016dc4336891f6985bc95b2e58f71f6317c1e5e3b3a1f0c3d68c)
++- Command: `python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++- Environment: Captured by run JSON; relevant options include `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` and `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`.
++- Timeout: 20 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt` and `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt`
++- Exit code: 134 for both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'`
++- Relevant stack/source frames: `#0 g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39`; `#1 main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12`
+ 
+ ## Reasoning
+ 
+-pending
++The suspected source computes `next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels)`. The one-byte input `0x00` selects `frame_size[0] == 24`. The harness sets `avctx->ch_layout.nb_channels` to 89,478,549, making the signed `int` product exceed `INT_MAX`. UBSan reports exactly this signed integer overflow at `g723_1_parse`, before any stubbed frame-combining behavior can influence the result. The same diagnostic was captured twice, so this validates the CSV row's integer overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The confirmation uses a library harness rather than an end-to-end media file through `ffmpeg` or `ffprobe`, because the row targets a libavcodec parser callback and did not provide a container-level executable input path. The harness deliberately uses an extreme channel count that may not be reachable from all normal demuxer paths, so this confirms the sanitizer-detectable arithmetic flaw in the parser API path rather than proving practical exploitability from every frontend.
+ 
+ ## Remediation Hint
+ 
+-pending
++Validate or cap `avctx->ch_layout.nb_channels` before multiplying by `frame_size[...]`, and compute the product with checked arithmetic or a wider type before converting back to `int`.
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The Chinese report was generated. I’m checking it against the harness-reporting requirement before the final gate, since library-harness cases need an explicit Harness explanation in Chinese as well.
+exec
+/bin/bash -lc "sed -n '1,220p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.zh.md" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+# Sanitizer 漏洞验证报告
+
+- 生成时间: 2026-06-03 11:50:24 UTC
+- 输出目录: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029`
+
+## 验证结论
+
+- 结论: **成功验证**
+- 状态: `成功验证`
+- 验证模式: `library-harness`
+- Sanitizer 证据: UBSan: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'
+- 运行次数: 2
+- 原因: Two captured runs triggered the same UBSan diagnostic at `src/libavcodec/g723_1_parser.c:40:39`, the multiplication of `frame_size[buf[0] & 3]` by `avctx->ch_layout.nb_channels`.
+
+## 目标信息
+
+- 仓库: `/home/kery-qi/yf/ffmpeg`
+- Commit: `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75`
+- 初始化时工作区有未提交变更: `True`
+- Sanitizer 二进制: `/home/kery-qi/yf/ffmpeg/build`
+- 二进制 SHA-256: `None`
+- 记录来源: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/row.json`
+- 记录来源类型: `record_file`
+
+## Case 信息
+
+- ID: `case-029`
+- 文件: `libavcodec/g723_1_parser.c`
+- 函数: `g723_1_parse`
+- 类型: `Integer Overflow`
+- 说明: 无
+
+## Harness 说明
+
+- 是否使用自编 harness: yes
+- 为什么必须使用 harness: `g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.
+- 关联 lib/library: FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build
+- 关联 API/入口点: `ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`
+- 为什么这样写 harness: The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.
+- Harness 证据角色: confirming evidence
+
+## 运行与证据
+
+| 序号 | Exit code | Sanitizer | stdout | stderr | run JSON |
+| ---: | ---: | --- | --- | --- | --- |
+| 1 | 134 | UBSan | [stdout](runs/20260603T114752Z.stdout.txt) | [stderr](runs/20260603T114752Z.stderr.txt) | [json](runs/20260603T114752Z.run.json) |
+| 2 | 134 | UBSan | [stdout](runs/20260603T114823Z.stdout.txt) | [stderr](runs/20260603T114823Z.stderr.txt) | [json](runs/20260603T114823Z.run.json) |
+
+## 报告链接
+
+- 英文详细报告: [reports/case.md](reports/case.md)
+- 机器可读结果: [result.json](result.json)
+
+## 状态说明
+
+- `成功验证` 表示 PoC 触发了 sanitizer 诊断，并且证据能关联到目标文件、目标函数或直接调用链。
+- `未成功验证` 表示没有得到可确认该 case 的 sanitizer 证据。
+- `证据不明确` 表示 sanitizer 触发点与该 case 的关系不足以确认。
+- `已跳过` 表示该 case 不适合当前 sanitizer 验证或缺少必要 instrumentation。
+- `阻塞` 表示环境、构建、输入格式或依赖问题阻止了验证。
+
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --require-zh-report' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+Completion check: PASS
+Case: case-029
+Status: confirmed
+Validation mode: library-harness
+Runs: 2
+
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/reports/case.md b/row-validation-output/case-029/reports/case.md
+index 4d0b64499e7c9054bfe3f63249bd902f7e4050da..4152059ca40a72eb8e21cf5e34e0b3af6b2a495f
+--- a/row-validation-output/case-029/reports/case.md
++++ b/row-validation-output/case-029/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `g723_1_parse`
++- Reason: Two captured runs triggered the same UBSan diagnostic at `src/libavcodec/g723_1_parser.c:40:39`, the multiplication of `frame_size[buf[0] & 3]` by `avctx->ch_layout.nb_channels`.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: None; the provided sanitizer binary path is a build directory. Related hashes: `build/ffmpeg` ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6, `build/libavcodec/libavcodec.a` c860c4064a7a67b5502d5bdaa2259f34672d3854c8567e35a914b46b6563b941, `build/libavcodec/g723_1_parser.o` 7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer build; UBSan produced the confirming diagnostic.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `libavcodec/g723_1_parser.c` is a libavcodec parser component exposed through the `AVCodecParser` descriptor `ff_g723_1_parser`; the provided target is an instrumented FFmpeg build directory containing static libraries and executables, not a single executable-only validation target.
++- Confirming target: `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` linked into the case harness and invoked through `ff_g723_1_parser.parser_parse`.
++- Auxiliary harness used: no; the self-written harness is the confirming library harness.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes
++- Harness necessity: `g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.
++- Related library: FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build
++- Related library API/entrypoint: `ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`
++- Harness design rationale: The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.
++- Harness evidence role: confirming evidence
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: `/home/kery-qi/yf/ffmpeg` source tree and `/home/kery-qi/yf/ffmpeg/build` sanitized build; case-specific files are under `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,32 @@
+ - File: libavcodec/g723_1_parser.c
+ - Function: g723_1_parse
+ - Type: Integer Overflow
+-- Notes: 
++- Notes: CSV row JSON only supplied file, function, id, and type.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c` (SHA-256 a2dda4ad6b9dd2bec0f8504f80d1ce674b9bde2b7acdb9fd4abd5db518efeb09), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`, `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin` (SHA-256 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness` (SHA-256 f2b9288e4edc016dc4336891f6985bc95b2e58f71f6317c1e5e3b3a1f0c3d68c)
++- Command: `python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++- Environment: Captured by run JSON; relevant options include `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` and `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`.
++- Timeout: 20 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt` and `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt`
++- Exit code: 134 for both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'`
++- Relevant stack/source frames: `#0 g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39`; `#1 main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12`
+ 
+ ## Reasoning
+ 
+-pending
++The suspected source computes `next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels)`. The one-byte input `0x00` selects `frame_size[0] == 24`. The harness sets `avctx->ch_layout.nb_channels` to 89,478,549, making the signed `int` product exceed `INT_MAX`. UBSan reports exactly this signed integer overflow at `g723_1_parse`, before any stubbed frame-combining behavior can influence the result. The same diagnostic was captured twice, so this validates the CSV row's integer overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The confirmation uses a library harness rather than an end-to-end media file through `ffmpeg` or `ffprobe`, because the row targets a libavcodec parser callback and did not provide a container-level executable input path. The harness deliberately uses an extreme channel count that may not be reachable from all normal demuxer paths, so this confirms the sanitizer-detectable arithmetic flaw in the parser API path rather than proving practical exploitability from every frontend.
+ 
+ ## Remediation Hint
+ 
+-pending
++Validate or cap `avctx->ch_layout.nb_channels` before multiplying by `frame_size[...]`, and compute the product with checked arithmetic or a wider type before converting back to `int`.
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+The final gate passed with the required Chinese report. I’m reading `result.json` once to confirm the machine-readable status before I close out.
+exec
+/bin/bash -lc "sed -n '1,220p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/result.json" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavcodec/g723_1_parser.c",
+  "function": "g723_1_parse",
+  "harness": {
+    "harness_design_rationale": "The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.",
+    "harness_evidence_role": "confirming evidence",
+    "harness_necessity": "`g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.",
+    "harness_used": "yes",
+    "related_library": "FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build",
+    "related_library_entrypoint": "`ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`"
+  },
+  "id": "case-029",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.zh.md"
+}
+
+exec
+/bin/bash -lc 'find /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 -maxdepth 3 -type f | sort' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/case.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/manifest.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/orchestrator.row.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/prompt.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports/case.md
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/result.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/row.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.run.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stdout.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.run.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stdout.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.runs.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.runs.md
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.zh.md
+
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/reports/case.md b/row-validation-output/case-029/reports/case.md
+index 4d0b64499e7c9054bfe3f63249bd902f7e4050da..4152059ca40a72eb8e21cf5e34e0b3af6b2a495f
+--- a/row-validation-output/case-029/reports/case.md
++++ b/row-validation-output/case-029/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `g723_1_parse`
++- Reason: Two captured runs triggered the same UBSan diagnostic at `src/libavcodec/g723_1_parser.c:40:39`, the multiplication of `frame_size[buf[0] & 3]` by `avctx->ch_layout.nb_channels`.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: None; the provided sanitizer binary path is a build directory. Related hashes: `build/ffmpeg` ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6, `build/libavcodec/libavcodec.a` c860c4064a7a67b5502d5bdaa2259f34672d3854c8567e35a914b46b6563b941, `build/libavcodec/g723_1_parser.o` 7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer build; UBSan produced the confirming diagnostic.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `libavcodec/g723_1_parser.c` is a libavcodec parser component exposed through the `AVCodecParser` descriptor `ff_g723_1_parser`; the provided target is an instrumented FFmpeg build directory containing static libraries and executables, not a single executable-only validation target.
++- Confirming target: `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` linked into the case harness and invoked through `ff_g723_1_parser.parser_parse`.
++- Auxiliary harness used: no; the self-written harness is the confirming library harness.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes
++- Harness necessity: `g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.
++- Related library: FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build
++- Related library API/entrypoint: `ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`
++- Harness design rationale: The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.
++- Harness evidence role: confirming evidence
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: `/home/kery-qi/yf/ffmpeg` source tree and `/home/kery-qi/yf/ffmpeg/build` sanitized build; case-specific files are under `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,32 @@
+ - File: libavcodec/g723_1_parser.c
+ - Function: g723_1_parse
+ - Type: Integer Overflow
+-- Notes: 
++- Notes: CSV row JSON only supplied file, function, id, and type.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c` (SHA-256 a2dda4ad6b9dd2bec0f8504f80d1ce674b9bde2b7acdb9fd4abd5db518efeb09), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`, `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin` (SHA-256 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness` (SHA-256 f2b9288e4edc016dc4336891f6985bc95b2e58f71f6317c1e5e3b3a1f0c3d68c)
++- Command: `python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++- Environment: Captured by run JSON; relevant options include `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` and `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`.
++- Timeout: 20 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt` and `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt`
++- Exit code: 134 for both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'`
++- Relevant stack/source frames: `#0 g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39`; `#1 main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12`
+ 
+ ## Reasoning
+ 
+-pending
++The suspected source computes `next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels)`. The one-byte input `0x00` selects `frame_size[0] == 24`. The harness sets `avctx->ch_layout.nb_channels` to 89,478,549, making the signed `int` product exceed `INT_MAX`. UBSan reports exactly this signed integer overflow at `g723_1_parse`, before any stubbed frame-combining behavior can influence the result. The same diagnostic was captured twice, so this validates the CSV row's integer overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The confirmation uses a library harness rather than an end-to-end media file through `ffmpeg` or `ffprobe`, because the row targets a libavcodec parser callback and did not provide a container-level executable input path. The harness deliberately uses an extreme channel count that may not be reachable from all normal demuxer paths, so this confirms the sanitizer-detectable arithmetic flaw in the parser API path rather than proving practical exploitability from every frontend.
+ 
+ ## Remediation Hint
+ 
+-pending
++Validate or cap `avctx->ch_layout.nb_channels` before multiplying by `frame_size[...]`, and compute the product with checked arithmetic or a wider type before converting back to `int`.
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+codex
+Verdict: `confirmed`.
+
+UBSan reproduced the integer overflow twice in `libavcodec/g723_1_parser.c:g723_1_parse` via a `library-harness` validation. Final completion gate passed with Chinese report required.
+
+Artifacts:
+- Result JSON: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/result.json`
+- English report: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports/case.md`
+- Chinese summary: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.zh.md`
+diff --git a/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..eaa0949d70fd8f3e646214c2f0226813fb0f3cc1
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c
+@@ -0,0 +1,72 @@
++#include <errno.h>
++#include <limits.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++
++#include "libavcodec/avcodec.h"
++#include "libavcodec/parser.h"
++
++typedef struct G723_1ParseContext {
++    ParseContext pc;
++} G723_1ParseContext;
++
++extern const AVCodecParser ff_g723_1_parser;
++
++int ff_combine_frame(ParseContext *pc, int next, const uint8_t **buf, int *buf_size)
++{
++    (void)pc;
++    (void)next;
++    (void)buf;
++    (void)buf_size;
++    return 0;
++}
++
++void ff_parse_close(AVCodecParserContext *s)
++{
++    (void)s;
++}
++
++static int read_first_byte(const char *path, uint8_t *byte)
++{
++    FILE *f = fopen(path, "rb");
++    if (!f) {
++        fprintf(stderr, "fopen(%s): %s\n", path, strerror(errno));
++        return 1;
++    }
++
++    if (fread(byte, 1, 1, f) != 1) {
++        fprintf(stderr, "input must contain at least one byte\n");
++        fclose(f);
++        return 1;
++    }
++
++    fclose(f);
++    return 0;
++}
++
++int main(int argc, char **argv)
++{
++    G723_1ParseContext priv = { 0 };
++    AVCodecParserContext parser = { 0 };
++    AVCodecContext ctx = { 0 };
++    const uint8_t *out = NULL;
++    int out_size = 0;
++    uint8_t buf[1];
++
++    if (argc != 2) {
++        fprintf(stderr, "usage: %s one-byte-g723-input\n", argv[0]);
++        return 2;
++    }
++
++    if (read_first_byte(argv[1], buf))
++        return 1;
++
++    parser.priv_data = &priv;
++    ctx.codec_id = AV_CODEC_ID_G723_1;
++    ctx.ch_layout.nb_channels = INT_MAX / 24 + 64;
++
++    return ff_g723_1_parser.parser_parse(&parser, &ctx, &out, &out_size,
++                                         buf, sizeof(buf)) == 0;
++}
+diff --git a/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..16e20a09ac9d598c119aed73695f2ada3377cca5
+--- /dev/null
++++ b/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh
+@@ -0,0 +1,14 @@
++#!/usr/bin/env bash
++set -euo pipefail
++
++REPO=/home/kery-qi/yf/ffmpeg
++OUT=/home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++HARNESS="$OUT/build/g723_parser_overflow_harness"
++
++clang -std=c17 -g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined \
++  -I"$REPO" -I"$REPO/build" \
++  "$OUT/pocs/g723_parser_overflow_harness.c" \
++  "$REPO/build/libavcodec/g723_1_parser.o" \
++  -o "$HARNESS"
++
++"$HARNESS" "$OUT/inputs/g723_mode0.bin"
+diff --git a/row-validation-output/case-029/reports/case.md b/row-validation-output/case-029/reports/case.md
+index 4d0b64499e7c9054bfe3f63249bd902f7e4050da..4152059ca40a72eb8e21cf5e34e0b3af6b2a495f
+--- a/row-validation-output/case-029/reports/case.md
++++ b/row-validation-output/case-029/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `g723_1_parse`
++- Reason: Two captured runs triggered the same UBSan diagnostic at `src/libavcodec/g723_1_parser.c:40:39`, the multiplication of `frame_size[buf[0] & 3]` by `avctx->ch_layout.nb_channels`.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: None; the provided sanitizer binary path is a build directory. Related hashes: `build/ffmpeg` ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6, `build/libavcodec/libavcodec.a` c860c4064a7a67b5502d5bdaa2259f34672d3854c8567e35a914b46b6563b941, `build/libavcodec/g723_1_parser.o` 7ac09b74c4ae76b5dc656368681b10063f111e92a3fdca7bb1cc0f5689512f19
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer build; UBSan produced the confirming diagnostic.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `libavcodec/g723_1_parser.c` is a libavcodec parser component exposed through the `AVCodecParser` descriptor `ff_g723_1_parser`; the provided target is an instrumented FFmpeg build directory containing static libraries and executables, not a single executable-only validation target.
++- Confirming target: `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` linked into the case harness and invoked through `ff_g723_1_parser.parser_parse`.
++- Auxiliary harness used: no; the self-written harness is the confirming library harness.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes
++- Harness necessity: `g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.
++- Related library: FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build
++- Related library API/entrypoint: `ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`
++- Harness design rationale: The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.
++- Harness evidence role: confirming evidence
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: `/home/kery-qi/yf/ffmpeg` source tree and `/home/kery-qi/yf/ffmpeg/build` sanitized build; case-specific files are under `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,32 @@
+ - File: libavcodec/g723_1_parser.c
+ - Function: g723_1_parse
+ - Type: Integer Overflow
+-- Notes: 
++- Notes: CSV row JSON only supplied file, function, id, and type.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c` (SHA-256 a2dda4ad6b9dd2bec0f8504f80d1ce674b9bde2b7acdb9fd4abd5db518efeb09), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`, `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/inputs/g723_mode0.bin` (SHA-256 6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d), `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/build/g723_parser_overflow_harness` (SHA-256 f2b9288e4edc016dc4336891f6985bc95b2e58f71f6317c1e5e3b3a1f0c3d68c)
++- Command: `python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-029 --timeout 20 -- bash /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/run_g723_parser_overflow.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-029
++- Environment: Captured by run JSON; relevant options include `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` and `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`.
++- Timeout: 20 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114752Z.stderr.txt` and `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/runs/20260603T114823Z.stderr.txt`
++- Exit code: 134 for both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavcodec/g723_1_parser.c:40:39: runtime error: signed integer overflow: 24 * 89478549 cannot be represented in type 'int'`
++- Relevant stack/source frames: `#0 g723_1_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/g723_1_parser.c:40:39`; `#1 main /home/kery-qi/yf/ffmpeg/row-validation-output/case-029/pocs/g723_parser_overflow_harness.c:70:12`
+ 
+ ## Reasoning
+ 
+-pending
++The suspected source computes `next = frame_size[buf[0] & 3] * FFMAX(1, avctx->ch_layout.nb_channels)`. The one-byte input `0x00` selects `frame_size[0] == 24`. The harness sets `avctx->ch_layout.nb_channels` to 89,478,549, making the signed `int` product exceed `INT_MAX`. UBSan reports exactly this signed integer overflow at `g723_1_parse`, before any stubbed frame-combining behavior can influence the result. The same diagnostic was captured twice, so this validates the CSV row's integer overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The confirmation uses a library harness rather than an end-to-end media file through `ffmpeg` or `ffprobe`, because the row targets a libavcodec parser callback and did not provide a container-level executable input path. The harness deliberately uses an extreme channel count that may not be reachable from all normal demuxer paths, so this confirms the sanitizer-detectable arithmetic flaw in the parser API path rather than proving practical exploitability from every frontend.
+ 
+ ## Remediation Hint
+ 
+-pending
++Validate or cap `avctx->ch_layout.nb_channels` before multiplying by `frame_size[...]`, and compute the product with checked arithmetic or a wider type before converting back to `int`.
+diff --git a/row-validation-output/case-029/row.json b/row-validation-output/case-029/row.json
+index 1c60dd0757554fee937d8cdb35803c6a2dfe2d19..d2095be3143e8639c23972213e16d748b610b4dc
+--- a/row-validation-output/case-029/row.json
++++ b/row-validation-output/case-029/row.json
+@@ -1,6 +1 @@
+-{
+-  "file": "libavcodec/g723_1_parser.c",
+-  "function": "g723_1_parse",
+-  "id": "case-029",
+-  "type": "Integer Overflow"
+-}
++{"file":"libavcodec/g723_1_parser.c","function":"g723_1_parse","id":"case-029","type":"Integer Overflow"}
+
+tokens used
+76,338

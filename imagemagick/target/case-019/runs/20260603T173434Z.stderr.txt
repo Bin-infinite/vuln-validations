@@ -1,0 +1,32 @@
+faulting_acquire: returning NULL for 714 bytes
+WriteImage status=0 fail_size=714 fail_count=1
+viff_leak_harness: MemoryAllocationFailed `/home/kery-qi/yf/imagemagick/row-validation-output/case-019/inputs/paletted-256.png' @ error/viff.c/WriteVIFFImage/1149.
+
+=================================================================
+==1258266==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 4128 byte(s) in 1 object(s) allocated from:
+    #0 0x5c8856d86d4b in posix_memalign (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0xc7d4b) (BuildId: d6eb5735b3b60801c15172b79de2fbfd22be41fe)
+    #1 0x774d2a6e9364 in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:300:7
+    #2 0x774d2a6e9364 in AcquireAlignedMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:378:10
+    #3 0x774d2a6e9364 in AcquireVirtualMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:738:30
+    #4 0x774d2aee57ef in WriteVIFFImage /home/kery-qi/yf/imagemagick/build/../coders/viff.c:1101:16
+    #5 0x774d2a3c7b6d in WriteImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:1342:16
+    #6 0x5c8856dc4b89 in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:87:10
+    #7 0x774d2962a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x774d2962a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5c8856ceb414 in _start (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: d6eb5735b3b60801c15172b79de2fbfd22be41fe)
+
+Indirect leak of 256 byte(s) in 1 object(s) allocated from:
+    #0 0x5c8856d86d4b in posix_memalign (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0xc7d4b) (BuildId: d6eb5735b3b60801c15172b79de2fbfd22be41fe)
+    #1 0x774d2a6e8c9b in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:300:7
+    #2 0x774d2a6e8c9b in AcquireAlignedMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:378:10
+    #3 0x774d2a6e93b0 in AcquireVirtualMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:747:25
+    #4 0x774d2aee57ef in WriteVIFFImage /home/kery-qi/yf/imagemagick/build/../coders/viff.c:1101:16
+    #5 0x774d2a3c7b6d in WriteImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:1342:16
+    #6 0x5c8856dc4b89 in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:87:10
+    #7 0x774d2962a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x774d2962a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5c8856ceb414 in _start (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: d6eb5735b3b60801c15172b79de2fbfd22be41fe)
+
+SUMMARY: AddressSanitizer: 4384 byte(s) leaked in 2 allocation(s).

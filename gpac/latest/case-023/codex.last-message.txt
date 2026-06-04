@@ -1,0 +1,13 @@
+Validated exactly `case-023`.
+
+Verdict: `confirmed`  
+Mode: `executable-poc`  
+Evidence: ASan `heap-buffer-overflow` reproduced twice by running the sanitizer-built `MP4Box` against the crafted sparse MP4, with the stack reaching `extl_box_read`.
+
+Reports written:
+- `/tmp/gpac-latest-recheck-20260604/cases/case-023/reports/case.md`
+- `/tmp/gpac-latest-recheck-20260604/cases/case-023/summary.zh.md`
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/tmp/gpac-latest-recheck-20260604/cases/case-023/result.json`

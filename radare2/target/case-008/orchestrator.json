@@ -1,0 +1,50 @@
+{
+  "case_id": "case-008",
+  "codex_returncode": 0,
+  "duration_seconds": 459.221095,
+  "finished_utc": "2026-06-03T17:04:51.241718+00:00",
+  "last_message": "/home/kery-qi/yf/radare2/row-validation-output/case-008/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-008",
+  "prompt": "/home/kery-qi/yf/radare2/row-validation-output/case-008/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/radare2/build",
+    "complete": true,
+    "file": "libr/core/cmd_anal.inc.c",
+    "function": "core_anal_bytes",
+    "harness": {
+      "harness_design_rationale": "Not used.",
+      "harness_evidence_role": "Not used.",
+      "harness_necessity": "Not used; the executable exposes the relevant command path directly.",
+      "harness_used": "No",
+      "related_library": "Not used; confirmation came from the sanitizer-built executable.",
+      "related_library_entrypoint": "Not used; executable command `aos 268435456` drove the path."
+    },
+    "id": "case-008",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/radare2/row-validation-output/case-008",
+    "repo": "/home/kery-qi/yf/radare2",
+    "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+    "report": "/home/kery-qi/yf/radare2/row-validation-output/case-008/reports/case.md",
+    "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-008/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-008/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-008/result.json",
+  "row": {
+    "file": "libr/core/cmd_anal.inc.c",
+    "function": "core_anal_bytes",
+    "id": "case-008",
+    "type": "Integer Overflow"
+  },
+  "row_number": 8,
+  "started_utc": "2026-06-03T16:57:12.020623+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-008/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-008/codex.stdout.txt"
+}

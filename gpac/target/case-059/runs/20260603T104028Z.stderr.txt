@@ -1,0 +1,8 @@
+/home/kery-qi/yf/gpac/src/utils/xml_bin_custom.c:556:53: runtime error: member access within null pointer of type 'GF_XMLNode' (aka 'struct _xml_node')
+    #0 0x7f65bb538e29 in gf_xml_parse_bit_sequence_bs /home/kery-qi/yf/gpac/src/utils/xml_bin_custom.c:556:53
+    #1 0x5e37f70f7792 in main /home/kery-qi/yf/gpac/row-validation-output/case-059/pocs/null_bsroot_harness.c:18:13
+    #2 0x7f65ba62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7f65ba62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e37f701e374 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-059/build/null_bsroot_harness+0x2b374) (BuildId: 3059cdabbd3187e40c87944ae9a9ef72090da89a)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/utils/xml_bin_custom.c:556:53 

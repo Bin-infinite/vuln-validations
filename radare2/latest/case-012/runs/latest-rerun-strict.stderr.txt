@@ -1,0 +1,9 @@
+/home/kery-qi/yf/radare2-latest-1c97488/libr/io/p/io_dsc.c:1251:36: runtime error: division by zero
+    #0 0x57114c8f75cc in rebase_bytes_v2 /home/kery-qi/yf/radare2-latest-1c97488/libr/io/p/io_dsc.c:1251:36
+    #1 0x57114c8f68de in main /home/kery-qi/yf/radare2/latest-validation-output/case-012/build/harness_rebase_v2_latest.c:35:2
+    #2 0x76436f42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x76436f42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x57114c816554 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-012/build/harness_rebase_v2.latest-rerun+0x3b554) (BuildId: ecfd57143a5eb8c09cf0658a531bc344f9c66fbe)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/radare2-latest-1c97488/libr/io/p/io_dsc.c:1251:36 
+timeout: the monitored command dumped core

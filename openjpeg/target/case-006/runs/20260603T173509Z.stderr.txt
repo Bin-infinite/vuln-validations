@@ -1,0 +1,72 @@
+=================================================================
+==1259607==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x71e21a400352 at pc 0x5826f38915d0 bp 0x7ffeab3bc780 sp 0x7ffeab3bbf20
+WRITE of size 66 at 0x71e21a400352 thread T0
+    #0 0x5826f38915cf in vsprintf (/home/kery-qi/yf/openjpeg/build/bin/opj_compress+0x9c5cf) (BuildId: eb5953054a5c3ac78c3b8f29ab583ad16ac8977c)
+    #1 0x5826f38926ce in sprintf (/home/kery-qi/yf/openjpeg/build/bin/opj_compress+0x9d6ce) (BuildId: eb5953054a5c3ac78c3b8f29ab583ad16ac8977c)
+    #2 0x5826f3949ade in parse_cmdline_encoder /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_compress.c:712:13
+    #3 0x5826f3945058 in main /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_compress.c:1970:9
+    #4 0x71e21c62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x71e21c62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5826f386b794 in _start (/home/kery-qi/yf/openjpeg/build/bin/opj_compress+0x76794) (BuildId: eb5953054a5c3ac78c3b8f29ab583ad16ac8977c)
+
+Address 0x71e21a400352 is located in stack of thread T0 at offset 850 in frame
+    #0 0x5826f3947e87 in parse_cmdline_encoder /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_compress.c:621
+
+  This frame has 22 object(s):
+    [32, 576) 'long_option' (line 624)
+    [704, 756) 'optlist' (line 645)
+    [800, 850) 'outformat' (line 710)
+    [896, 897) 'signo' (line 757) <== Memory access at offset 850 partially underflows this variable
+    [912, 916) 'width' (line 758) <== Memory access at offset 850 partially underflows this variable
+    [928, 932) 'height' (line 758)
+    [944, 948) 'bitdepth' (line 758)
+    [960, 964) 'ncomp' (line 758)
+    [976, 980) 'dx260' (line 806)
+    [992, 996) 'dy261' (line 806)
+    [1008, 1012) 'numlayers' (line 871)
+    [1024, 1025) 'sep651' (line 957)
+    [1040, 1044) 'cblockw_init' (line 983)
+    [1056, 1060) 'cblockh_init' (line 983)
+    [1072, 1077) 'progression' (line 1015)
+    [1104, 1108) 'value' (line 1101)
+    [1120, 1124) 'fps' (line 1176)
+    [1136, 1140) 'mainlevel' (line 1208)
+    [1152, 1156) 'sublevel' (line 1209)
+    [1168, 1172) 'framerate' (line 1211)
+    [1184, 1224) 'limitMBitsSec' (line 1277)
+    [1264, 1268) 'mct_mode' (line 1300)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/home/kery-qi/yf/openjpeg/build/bin/opj_compress+0x9c5cf) (BuildId: eb5953054a5c3ac78c3b8f29ab583ad16ac8977c) in vsprintf
+Shadow bytes around the buggy address:
+  0x71e21a400080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71e21a400100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71e21a400180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71e21a400200: 00 00 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2
+  0x71e21a400280: f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00 04 f2
+=>0x71e21a400300: f2 f2 f2 f2 00 00 00 00 00 00[02]f2 f2 f2 f2 f2
+  0x71e21a400380: f8 f2 f8 f2 f8 f2 f8 f2 f8 f2 f8 f2 f8 f2 f8 f2
+  0x71e21a400400: f8 f2 f8 f2 f8 f2 f8 f2 f2 f2 f8 f2 f8 f2 f8 f2
+  0x71e21a400480: f8 f2 f8 f2 f8 f8 f8 f8 f8 f2 f2 f2 f2 f2 f8 f3
+  0x71e21a400500: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x71e21a400580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1259607==ABORTING

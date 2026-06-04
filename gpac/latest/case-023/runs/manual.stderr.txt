@@ -1,0 +1,74 @@
+=================================================================
+==1715599==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000df1 at pc 0x62fba5510be8 bp 0x7ffc11b69db0 sp 0x7ffc11b69570
+WRITE of size 424 at 0x502000000df1 thread T0
+    #0 0x62fba5510be7 in __asan_memcpy (/tmp/gpac-latest-wt/bin/gcc/MP4Box+0x127be7) (BuildId: 86bcdd59ebe5dad32f6bb15f61e1a9391d3acecf)
+    #1 0x70cfcf0f86cf in gf_bs_read_data /tmp/gpac-latest-wt/src/utils/bitstream.c:809:5
+    #2 0x70cfcf5c7cc3 in extl_box_read /tmp/gpac-latest-wt/src/isomedia/box_code_base.c:14804:3
+    #3 0x70cfcf61e78d in gf_isom_box_parse_ex /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:353:14
+    #4 0x70cfcf6214fe in gf_isom_box_array_read /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:2061:7
+    #5 0x70cfcf5900c9 in trak_box_read /tmp/gpac-latest-wt/src/isomedia/box_code_base.c:7379:6
+    #6 0x70cfcf61e78d in gf_isom_box_parse_ex /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:353:14
+    #7 0x70cfcf6214fe in gf_isom_box_array_read /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:2061:7
+    #8 0x70cfcf61e78d in gf_isom_box_parse_ex /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:353:14
+    #9 0x70cfcf61d678 in gf_isom_parse_root_box /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:39:8
+    #10 0x70cfcf63e573 in gf_isom_parse_movie_boxes_internal /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:416:7
+    #11 0x70cfcf63de49 in gf_isom_parse_movie_boxes /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:951:6
+    #12 0x70cfcf643957 in gf_isom_open_file /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:1085:19
+    #13 0x62fba5565758 in mp4box_main /tmp/gpac-latest-wt/applications/mp4box/mp4box.c:6488:12
+    #14 0x70cfce22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #15 0x70cfce22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #16 0x62fba5477e54 in _start (/tmp/gpac-latest-wt/bin/gcc/MP4Box+0x8ee54) (BuildId: 86bcdd59ebe5dad32f6bb15f61e1a9391d3acecf)
+
+0x502000000df1 is located 0 bytes after 1-byte region [0x502000000df0,0x502000000df1)
+allocated by thread T0 here:
+    #0 0x62fba5512ca3 in malloc (/tmp/gpac-latest-wt/bin/gcc/MP4Box+0x129ca3) (BuildId: 86bcdd59ebe5dad32f6bb15f61e1a9391d3acecf)
+    #1 0x70cfcf5c7c87 in extl_box_read /tmp/gpac-latest-wt/src/isomedia/box_code_base.c:14802:26
+    #2 0x70cfcf61e78d in gf_isom_box_parse_ex /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:353:14
+    #3 0x70cfcf6214fe in gf_isom_box_array_read /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:2061:7
+    #4 0x70cfcf5900c9 in trak_box_read /tmp/gpac-latest-wt/src/isomedia/box_code_base.c:7379:6
+    #5 0x70cfcf61e78d in gf_isom_box_parse_ex /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:353:14
+    #6 0x70cfcf6214fe in gf_isom_box_array_read /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:2061:7
+    #7 0x70cfcf61e78d in gf_isom_box_parse_ex /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:353:14
+    #8 0x70cfcf61d678 in gf_isom_parse_root_box /tmp/gpac-latest-wt/src/isomedia/box_funcs.c:39:8
+    #9 0x70cfcf63e573 in gf_isom_parse_movie_boxes_internal /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:416:7
+    #10 0x70cfcf63de49 in gf_isom_parse_movie_boxes /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:951:6
+    #11 0x70cfcf643957 in gf_isom_open_file /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:1085:19
+    #12 0x62fba5565758 in mp4box_main /tmp/gpac-latest-wt/applications/mp4box/mp4box.c:6488:12
+    #13 0x70cfce22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #14 0x70cfce22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #15 0x62fba5477e54 in _start (/tmp/gpac-latest-wt/bin/gcc/MP4Box+0x8ee54) (BuildId: 86bcdd59ebe5dad32f6bb15f61e1a9391d3acecf)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/gpac-latest-wt/bin/gcc/MP4Box+0x127be7) (BuildId: 86bcdd59ebe5dad32f6bb15f61e1a9391d3acecf) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x502000000b00: fa fa 06 fa fa fa 07 fa fa fa 07 fa fa fa 00 fa
+  0x502000000b80: fa fa 05 fa fa fa 06 fa fa fa 00 01 fa fa 00 07
+  0x502000000c00: fa fa 07 fa fa fa 04 fa fa fa 00 00 fa fa 05 fa
+  0x502000000c80: fa fa 00 00 fa fa 00 02 fa fa 00 02 fa fa 00 07
+  0x502000000d00: fa fa 00 00 fa fa 00 00 fa fa 00 fa fa fa 00 04
+=>0x502000000d80: fa fa 00 00 fa fa 00 fa fa fa 00 00 fa fa[01]fa
+  0x502000000e00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000e80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000f00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000f80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001000: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1715599==ABORTING
+timeout: the monitored command dumped core

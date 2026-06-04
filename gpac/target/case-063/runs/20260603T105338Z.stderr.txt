@@ -1,0 +1,12 @@
+/home/kery-qi/yf/gpac/src/filters/restamp.c:206:10: runtime error: division by zero
+    #0 0x7897850b2d03 in restamp_configure_pid /home/kery-qi/yf/gpac/src/filters/restamp.c
+    #1 0x789784bab5e9 in gf_filter_pid_configure /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:977:6
+    #2 0x789784bcf5cb in gf_filter_pid_connect_task /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:1417:3
+    #3 0x789784c22024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #4 0x789784c1fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #5 0x57ff16baa17b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #6 0x78978302a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x78978302a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x57ff16acc3c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/filters/restamp.c:206:10 

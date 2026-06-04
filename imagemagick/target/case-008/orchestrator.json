@@ -1,0 +1,50 @@
+{
+  "case_id": "case-008",
+  "codex_returncode": null,
+  "duration_seconds": 0.000543,
+  "finished_utc": "2026-06-03T17:13:20.515062+00:00",
+  "last_message": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008",
+  "prompt": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+    "complete": true,
+    "file": "coders/xcf.c",
+    "function": "load_level",
+    "harness": {
+      "harness_design_rationale": "no harness was written; the PoC is a generated XCF file plus an executable run script.",
+      "harness_evidence_role": "no harness evidence was used.",
+      "harness_necessity": "no harness was needed because the executable reaches the vulnerable reader through its normal file input surface.",
+      "harness_used": "no",
+      "related_library": "MagickCore XCF coder, linked into the provided executable.",
+      "related_library_entrypoint": "executable entrypoint `magick identify`; internal reader path `ReadXCFImage -> ReadOneLayer -> load_hierarchy -> load_level`."
+    },
+    "id": "case-008",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008",
+    "repo": "/home/kery-qi/yf/imagemagick",
+    "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+    "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/reports/case.md",
+    "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/result.json",
+  "row": {
+    "file": "coders/xcf.c",
+    "function": "load_level",
+    "id": "case-008",
+    "type": "Integer Overflow"
+  },
+  "row_number": 8,
+  "started_utc": "2026-06-03T17:13:20.514519+00:00",
+  "status": "skipped-existing",
+  "stderr": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/imagemagick/row-validation-output/case-008/codex.stdout.txt"
+}

@@ -1,0 +1,17 @@
+[37mSystem info: 15686 MB RAM - 16 cores - main thread ID -401164352
+[0m[33mFilters not connected:
+[0m[37minspect[0m[37m ([0m[37mfull:log=null[0m[37m)[0m[37m (idx=3)
+[0m[37m
+[0m[37mFilter stats - 3 filters
+[0m[37m	Filter [0m[37mfin[0m[37m ([0m[37msrc=/home/kery-qi/yf/gpac/row-validation-output/case-014/inputs/header_only.awb:ext=amr[0m[37m)[0m[37m : 0 input pids 1 output pids 3 tasks 140 us process time
+[0m[37m		1 packets sent 9 bytes sent[0m[37m (7142.86 pck/sec 0.514286 mbps)[0m[37m
+[0m[37m		* output PID header_only.awb: 1 packets sent
+[0m[37m	Filter [0m[37mrfamr[0m[37m : 1 input pids 0 output pids 3 tasks 41 us process time
+[0m[37m		1 packets processed 9 bytes processed[0m[37m (24390.2 pck/sec 1.7561 mbps)[0m[37m
+[0m[37m		* input PID header_only.awb: 1 packets received
+[0m[37m	Filter [0m[37minspect[0m[37m ([0m[37mfull:log=null[0m[37m)[0m[37m : 0 input pids 0 output pids 0 tasks 0 us process time
+[0m[37mSession stats - threads 1
+	Thread 1: [0m[37mrun_time 199 us active_time 195 us nb_tasks 7
+[0m[37m
+Total: run_time 199 us active_time 195 us nb_tasks 7
+[0m

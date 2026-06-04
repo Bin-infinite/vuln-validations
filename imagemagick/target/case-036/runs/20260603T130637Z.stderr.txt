@@ -1,0 +1,59 @@
+../MagickCore/splay-tree.c:372:43: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x7e2976d1a8c1 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:372:43
+    #1 0x7e2976b3d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x7e2976a87494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x7e29767c2b85 in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:650:13
+    #4 0x7e29767c67de in ReadImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:1078:9
+    #5 0x7e29759fcc15 in CLINoImageOperator /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:4959:22
+    #6 0x7e29759ecd32 in CLIOption /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:5473:7
+    #7 0x7e29757b6822 in ProcessCommandOptions /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:653:13
+    #8 0x7e29757b882f in MagickImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:1392:5
+    #9 0x7e29757b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #10 0x627c0443e003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #11 0x627c0443e003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #12 0x7e2973e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7e2973e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x627c04362424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:372:43 
+../MagickCore/splay-tree.c:373:7: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x7e2976d1a8fc in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:373:7
+    #1 0x7e2976b3d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x7e2976a87494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x7e29767c2b85 in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:650:13
+    #4 0x7e29767c67de in ReadImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:1078:9
+    #5 0x7e29759fcc15 in CLINoImageOperator /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:4959:22
+    #6 0x7e29759ecd32 in CLIOption /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:5473:7
+    #7 0x7e29757b6822 in ProcessCommandOptions /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:653:13
+    #8 0x7e29757b882f in MagickImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:1392:5
+    #9 0x7e29757b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #10 0x627c0443e003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #11 0x627c0443e003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #12 0x7e2973e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7e2973e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x627c04362424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:373:7 
+magick: CacheResourcesExhausted `/home/kery-qi/yf/imagemagick/row-validation-output/case-036/inputs/palette-2048.gif' @ error/cache.c/OpenPixelCache/3917.
+
+=================================================================
+==1132360==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 262144 byte(s) in 1 object(s) allocated from:
+    #0 0x627c043fd273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7e2976749cc1 in TransformsRGBImage /home/kery-qi/yf/imagemagick/build/../MagickCore/colorspace.c:2427:26
+    #2 0x7e2975a1888f in CLISimpleOperatorImage /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:2101:18
+    #3 0x7e2975a017ef in CLISimpleOperatorImages /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:3802:12
+    #4 0x7e29759ecdd5 in CLIOption /home/kery-qi/yf/imagemagick/build/../MagickWand/operation.c:5488:16
+    #5 0x7e29757b6852 in ProcessCommandOptions /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:706:7
+    #6 0x7e29757b882f in MagickImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:1392:5
+    #7 0x7e29757b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #8 0x627c0443e003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #9 0x627c0443e003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #10 0x7e2973e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x7e2973e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x627c04362424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: AddressSanitizer: 262144 byte(s) leaked in 1 allocation(s).

@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+Validated case-007 with an executable PoC against the sanitizer-built `radare2` binary. UBSan reports the target integer overflow in `cmd_anal_opcode_bits` at `libr/core/cmd_anal.inc.c:9627:26`, reproduced in 2 runs.
+
+Final gate passed with Chinese report required. `result.json` is at:
+
+`/home/kery-qi/yf/radare2/row-validation-output/case-007/result.json`

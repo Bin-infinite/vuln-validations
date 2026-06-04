@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gnutls/build/src",
+  "complete": true,
+  "file": "lib/accelerated/x86/hmac-x86-ssse3.c",
+  "function": "wrap_x86_hmac_fast",
+  "harness": {
+    "harness_design_rationale": "The harness calls `gnutls_global_init()`, then invokes `gnutls_hmac_fast()` with `GNUTLS_CPUID_OVERRIDE=0x4` to force SSSE3 provider registration and passes `NULL` as the key with a nonzero key length. Other buffers are valid so the sanitizer report isolates the null-key path.",
+    "harness_evidence_role": "Confirming evidence",
+    "harness_necessity": "This is library code with a static internal function, so a minimal linked harness is needed to call the public API and let GnuTLS select the registered accelerated provider.",
+    "harness_used": "yes",
+    "related_library": "`libgnutls` at `/home/kery-qi/yf/gnutls/build/lib/.libs/libgnutls.so.30.34.5`",
+    "related_library_entrypoint": "`gnutls_hmac_fast(GNUTLS_MAC_SHA1, key, keylen, ptext, ptext_len, digest)`"
+  },
+  "id": "case-004",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gnutls/row-validation-output/case-004",
+  "repo": "/home/kery-qi/yf/gnutls",
+  "repo_commit": "e21700cebd9f02c89b760fbc4001761c686b490a",
+  "report": "/home/kery-qi/yf/gnutls/row-validation-output/case-004/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gnutls/row-validation-output/case-004/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gnutls/row-validation-output/case-004/summary.zh.md"
+}

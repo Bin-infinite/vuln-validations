@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042/build",
+  "id": "case-042",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042/pocs",
+  "record": {
+    "file": "src/filters/mux_gsf.c",
+    "function": "gsfmx_send_packets",
+    "id": "case-042",
+    "type": "Integer Overflow"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-042/workspace"
+}

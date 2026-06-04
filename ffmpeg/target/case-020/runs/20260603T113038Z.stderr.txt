@@ -1,0 +1,4 @@
+[Parsed_nullsrc_0 @ 0x510000000040] [IMGUTILS @ 0x763574210620] Picture size 1073741816x4 is invalid
+[in#0 @ 0x512000000040] Error opening input: Invalid argument
+Error opening input file nullsrc=s=1073741816x4:d=0.04.
+Error opening input files: Invalid argument

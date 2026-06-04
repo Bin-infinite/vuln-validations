@@ -1,0 +1,10 @@
+{
+  "case_id": "case-031",
+  "row": {
+    "file": "libr/core/cmd_print.inc.c",
+    "function": "cmd_print",
+    "id": "case-031",
+    "type": "Integer Overflow"
+  },
+  "row_number": 31
+}

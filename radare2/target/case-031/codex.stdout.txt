@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+UBSan confirms a signed integer overflow in `cmd_print` at `libr/core/cmd_print.inc.c:7058` via the sanitizer-built `radare2` executable. Final completion gate passed with Chinese report included.
+
+`result.json`: [result.json](/home/kery-qi/yf/radare2/row-validation-output/case-031/result.json)

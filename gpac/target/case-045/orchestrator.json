@@ -1,0 +1,50 @@
+{
+  "case_id": "case-045",
+  "codex_returncode": null,
+  "duration_seconds": 0.00122,
+  "finished_utc": "2026-06-03T11:44:48.854189+00:00",
+  "last_message": "/home/kery-qi/yf/gpac/row-validation-output/case-045/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-045",
+  "prompt": "/home/kery-qi/yf/gpac/row-validation-output/case-045/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+    "complete": true,
+    "file": "src/isomedia/isom_read.c",
+    "function": "gf_isom_release_segment",
+    "harness": {
+      "harness_design_rationale": "the generated MP4 contains `moov/mvex` and an external track (`extk` with `tkhd` and `extl`). GPAC parses this as a fragmented movie with a track that has `Media == NULL`; `gf_isom_release_segment` then iterates the track list and dereferences `trak->Media->information`.",
+      "harness_evidence_role": "confirming evidence.",
+      "harness_necessity": "the requested target is library code. The harness provides the smallest stable public-API sequence that opens a crafted local MP4 and calls the exported release API.",
+      "harness_used": "/home/kery-qi/yf/gpac/row-validation-output/case-045/pocs/release_segment_null.c",
+      "related_library": "libgpac, /home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0",
+      "related_library_entrypoint": "`gf_isom_open(argv[1], GF_ISOM_OPEN_READ, NULL)` followed by `gf_isom_release_segment(movie, GF_TRUE)`."
+    },
+    "id": "case-045",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/home/kery-qi/yf/gpac/row-validation-output/case-045",
+    "repo": "/home/kery-qi/yf/gpac",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/home/kery-qi/yf/gpac/row-validation-output/case-045/reports/case.md",
+    "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-045/result.json",
+    "run_count": 2,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Null Pointer Dereference",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-045/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-045/result.json",
+  "row": {
+    "file": "src/isomedia/isom_read.c",
+    "function": "gf_isom_release_segment",
+    "id": "case-045",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 45,
+  "started_utc": "2026-06-03T11:44:48.852969+00:00",
+  "status": "skipped-existing",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-045/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-045/codex.stdout.txt"
+}

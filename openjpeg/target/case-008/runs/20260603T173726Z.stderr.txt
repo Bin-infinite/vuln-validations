@@ -1,0 +1,45 @@
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:434:9: runtime error: call to function opj_j2k_setup_decoder through pointer to incorrect function type 'void (*)(void *, struct opj_dparameters *)'
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/j2k.c:6749: note: opj_j2k_setup_decoder defined here
+    #0 0x7f656b70754e in opj_setup_decoder /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:434:9
+    #1 0x5e069b0f2af0 in main /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c:1492:14
+    #2 0x7f656b02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7f656b02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e069b0137c4 in _start (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x757c4) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:434:9 
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:475:16: runtime error: call to function opj_j2k_read_header through pointer to incorrect function type 'int (*)(struct opj_stream_private *, void *, struct opj_image **, struct opj_event_mgr *)'
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/j2k.c:8492: note: opj_j2k_read_header defined here
+    #0 0x7f656b707a5c in opj_read_header /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:475:16
+    #1 0x5e069b0f2b46 in main /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c:1520:15
+    #2 0x7f656b02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7f656b02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e069b0137c4 in _start (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x757c4) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:475:16 
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:628:16: runtime error: call to function opj_j2k_get_tile through pointer to incorrect function type 'int (*)(void *, struct opj_stream_private *, struct opj_image *, struct opj_event_mgr *, unsigned int)'
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/j2k.c:12440: note: opj_j2k_get_tile defined here
+    #0 0x7f656b708d4f in opj_get_decoded_tile /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:628:16
+    #1 0x5e069b0f2c07 in main /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c:1601:18
+    #2 0x7f656b02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7f656b02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e069b0137c4 in _start (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x757c4) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:628:16 
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/j2k.c:12497:69: runtime error: signed integer overflow: 0 - -2147483648 cannot be represented in type 'OPJ_INT32' (aka 'int')
+    #0 0x7f656b679ced in opj_j2k_get_tile /home/kery-qi/yf/openjpeg/src/lib/openjp2/j2k.c:12497:69
+    #1 0x5e069b0f2c07 in main /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c:1601:18
+    #2 0x7f656b02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7f656b02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e069b0137c4 in _start (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x757c4) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/openjpeg/src/lib/openjp2/j2k.c:12497:69 
+ERROR -> opj_decompress: failed to decode tile!
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:1007:13: runtime error: call to function opj_j2k_destroy through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/openjpeg/src/lib/openjp2/j2k.c:9354: note: opj_j2k_destroy defined here
+    #0 0x7f656b70bf84 in opj_destroy_codec /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:1007:13
+    #1 0x5e069b0f359b in main /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c
+    #2 0x7f656b02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7f656b02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5e069b0137c4 in _start (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x757c4) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/openjpeg/src/lib/openjp2/openjpeg.c:1007:13 

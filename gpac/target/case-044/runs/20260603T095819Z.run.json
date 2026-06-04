@@ -1,0 +1,39 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-044/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "member access within null pointer of type 'GF_HintMediaHeaderBox'",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/gpac/row-validation-output/case-044/build/setup_hint_harness",
+    "/home/kery-qi/yf/gpac/row-validation-output/case-044/inputs/missing_hmhd_hint.mp4"
+  ],
+  "cwd": "/home/kery-qi/yf/gpac/row-validation-output/case-044",
+  "duration_seconds": 5.095359,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T09:58:24.467202+00:00",
+  "id": "case-044",
+  "input_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-044/inputs",
+  "output_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-044",
+  "poc_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-044/pocs",
+  "started_utc": "2026-06-03T09:58:19.371843+00:00",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-044/runs/20260603T095819Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-044/runs/20260603T095819Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 10.0
+}

@@ -1,0 +1,9 @@
+../libr/util/str.c:996:9: runtime error: signed integer overflow: 2147483639 + 31 cannot be represented in type 'int'
+    #0 0x7e0087c3fb0f in r_str_replace /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/str.c:996:9
+    #1 0x597ce2a55ac9 in main /home/kery-qi/yf/radare2/latest-validation-output/case-028/pocs/r_str_replace_int_overflow_harness.c:50:17
+    #2 0x7e008742a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7e008742a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x597ce297c354 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-028/build/r_str_replace_int_overflow_harness.latest-rerun+0x2c354) (BuildId: cebc5d5931815d13eec988404e1f77fc3f75aef4)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/str.c:996:9 
+timeout: the monitored command dumped core

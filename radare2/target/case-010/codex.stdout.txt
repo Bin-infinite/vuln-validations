@@ -1,0 +1,9 @@
+Completed case-010 only.
+
+Verdict: `confirmed`  
+Validation mode: `library-harness`  
+Evidence: UBSan signed integer overflow in `r_print_format_hexpairs` at `libr/util/format.c:971`, reproduced in confirming runs.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/home/kery-qi/yf/radare2/row-validation-output/case-010/result.json`

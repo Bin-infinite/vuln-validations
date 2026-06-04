@@ -1,0 +1,6 @@
+{
+  "file": "src/isomedia/isom_write.c",
+  "function": "gf_isom_clone_track",
+  "id": "case-046",
+  "type": "Null Pointer Dereference"
+}

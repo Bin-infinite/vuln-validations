@@ -1,0 +1,7 @@
+../libr/util/str.c:870:36: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+    #0 0x709abea138ac in r_str_append /home/kery-qi/yf/radare2/build/../libr/util/str.c:870
+    #1 0x600045a62b7c in main row-validation-output/case-027/pocs/r_str_append_overflow_harness.c:108
+    #2 0x709abda2a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #3 0x709abda2a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x600045a623a4 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-027/build/r_str_append_overflow_harness+0x23a4) (BuildId: 11f186dac84b554693545d4a8d15629efd81b583)
+

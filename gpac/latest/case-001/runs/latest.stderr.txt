@@ -1,0 +1,68 @@
+configure_stream=0 dsi_len=7 au1_len=20 au2_len=18
+decode_au1=0
+=================================================================
+==1712700==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5020000010f2 at pc 0x56d97a9f3f59 bp 0x7ffe0089e8b0 sp 0x7ffe0089e070
+READ of size 1 at 0x5020000010f2 thread T0
+    #0 0x56d97a9f3f58 in StrtolFixAndCheck(void*, char const*, char**, char*, int) asan_interceptors.cpp.o
+    #1 0x56d97a9dfa52 in strtol (/tmp/gpac-latest-recheck-20260604/cases/case-001/build/lsr_read_id_poc+0xafa52) (BuildId: 40e58ceb889dd9b9d0e5a1d6762db4e240802a7b)
+    #2 0x7c51e850daa3 in atoi /usr/include/stdlib.h:483:16
+    #3 0x7c51e850daa3 in lsr_read_id /tmp/gpac-latest-wt/src/laser/lsr_dec.c:796:24
+    #4 0x7c51e850ac68 in lsr_read_rect /tmp/gpac-latest-wt/src/laser/lsr_dec.c:4051:3
+    #5 0x7c51e8503e85 in lsr_read_update_content_model /tmp/gpac-latest-wt/src/laser/lsr_dec.c:4824:8
+    #6 0x7c51e84ff555 in lsr_read_add_replace_insert /tmp/gpac-latest-wt/src/laser/lsr_dec.c:5749:26
+    #7 0x7c51e84fc648 in lsr_read_command_list /tmp/gpac-latest-wt/src/laser/lsr_dec.c:5994:4
+    #8 0x7c51e84fae18 in lsr_decode_laser_unit /tmp/gpac-latest-wt/src/laser/lsr_dec.c:6267:6
+    #9 0x7c51e84f96a3 in gf_laser_decode_au /tmp/gpac-latest-wt/src/laser/lsr_dec.c:196:6
+    #10 0x56d97aa36414 in main /tmp/gpac-latest-recheck-20260604/cases/case-001/pocs/lsr_read_id_poc.c:301:6
+    #11 0x7c51e622a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #12 0x7c51e622a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #13 0x56d97a95c434 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-001/build/lsr_read_id_poc+0x2c434) (BuildId: 40e58ceb889dd9b9d0e5a1d6762db4e240802a7b)
+
+0x5020000010f2 is located 0 bytes after 2-byte region [0x5020000010f0,0x5020000010f2)
+allocated by thread T0 here:
+    #0 0x56d97a9f7283 in malloc (/tmp/gpac-latest-recheck-20260604/cases/case-001/build/lsr_read_id_poc+0xc7283) (BuildId: 40e58ceb889dd9b9d0e5a1d6762db4e240802a7b)
+    #1 0x7c51e8503049 in lsr_read_byte_align_string /tmp/gpac-latest-wt/src/laser/lsr_dec.c:520:18
+    #2 0x7c51e8518a7f in lsr_read_any_uri /tmp/gpac-latest-wt/src/laser/lsr_dec.c:645:3
+    #3 0x7c51e8504311 in lsr_read_update_value /tmp/gpac-latest-wt/src/laser/lsr_dec.c:5203:4
+    #4 0x7c51e8500243 in lsr_read_add_replace_insert /tmp/gpac-latest-wt/src/laser/lsr_dec.c:5565:6
+    #5 0x7c51e84fc648 in lsr_read_command_list /tmp/gpac-latest-wt/src/laser/lsr_dec.c:5994:4
+    #6 0x7c51e84fae18 in lsr_decode_laser_unit /tmp/gpac-latest-wt/src/laser/lsr_dec.c:6267:6
+    #7 0x7c51e84f96a3 in gf_laser_decode_au /tmp/gpac-latest-wt/src/laser/lsr_dec.c:196:6
+    #8 0x56d97aa36414 in main /tmp/gpac-latest-recheck-20260604/cases/case-001/pocs/lsr_read_id_poc.c:301:6
+    #9 0x7c51e622a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7c51e622a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x56d97a95c434 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-001/build/lsr_read_id_poc+0x2c434) (BuildId: 40e58ceb889dd9b9d0e5a1d6762db4e240802a7b)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow asan_interceptors.cpp.o in StrtolFixAndCheck(void*, char const*, char**, char*, int)
+Shadow bytes around the buggy address:
+  0x502000000e00: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 01
+  0x502000000e80: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000000f00: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000000f80: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000001000: fa fa 00 00 fa fa 00 00 fa fa 00 fa fa fa 00 fa
+=>0x502000001080: fa fa fd fa fa fa 00 00 fa fa 00 00 fa fa[02]fa
+  0x502000001100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1712700==ABORTING

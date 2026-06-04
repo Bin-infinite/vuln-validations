@@ -1,0 +1,50 @@
+{
+  "case_id": "case-052",
+  "codex_returncode": null,
+  "duration_seconds": 0.000709,
+  "finished_utc": "2026-06-03T11:44:48.862323+00:00",
+  "last_message": "/home/kery-qi/yf/gpac/row-validation-output/case-052/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-052",
+  "prompt": "/home/kery-qi/yf/gpac/row-validation-output/case-052/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+    "complete": true,
+    "file": "src/utils/bitstream.c",
+    "function": "gf_bs_write_data",
+    "harness": {
+      "harness_design_rationale": "The harness uses only public bitstream APIs, chooses `declared_size = 2^32 + 1` to trigger the `u64` to `u32` allocation-size truncation in `gf_bs_new`, then writes 16 bytes so `gf_bs_write_data` reaches the aligned dynamic-buffer `memcpy` without reallocating.",
+      "harness_evidence_role": "confirming evidence",
+      "harness_necessity": "The vulnerable code is a library routine that requires a caller-created `GF_BitStream`; no executable-level input surface was identified for directly controlling this exact oversized `BufferSize` boundary.",
+      "harness_used": "yes",
+      "related_library": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0",
+      "related_library_entrypoint": "`gf_bs_new(NULL, declared_size, GF_BITSTREAM_WRITE)` followed by `gf_bs_write_data(bs, payload, sizeof(payload))`"
+    },
+    "id": "case-052",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/home/kery-qi/yf/gpac/row-validation-output/case-052",
+    "repo": "/home/kery-qi/yf/gpac",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/home/kery-qi/yf/gpac/row-validation-output/case-052/reports/case.md",
+    "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-052/result.json",
+    "run_count": 4,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-052/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-052/result.json",
+  "row": {
+    "file": "src/utils/bitstream.c",
+    "function": "gf_bs_write_data",
+    "id": "case-052",
+    "type": "Integer Overflow"
+  },
+  "row_number": 52,
+  "started_utc": "2026-06-03T11:44:48.861614+00:00",
+  "status": "skipped-existing",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-052/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-052/codex.stdout.txt"
+}

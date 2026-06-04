@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/openjpeg/build/bin",
+  "complete": true,
+  "file": "src/lib/openjp2/j2k.c",
+  "function": "opj_j2k_get_tile",
+  "harness": {
+    "harness_design_rationale": "Not applicable; the PoC is a crafted J2K input consumed by `opj_decompress`.",
+    "harness_evidence_role": "None",
+    "harness_necessity": "Not applicable; the executable exposes the required JPEG 2000 tile decode input surface.",
+    "harness_used": "No",
+    "related_library": "/home/kery-qi/yf/openjpeg/build/bin/libopenjp2.so.2.5.4",
+    "related_library_entrypoint": "`opj_get_decoded_tile`, which dispatches to `opj_j2k_get_tile`"
+  },
+  "id": "case-008",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/openjpeg/row-validation-output/case-008",
+  "repo": "/home/kery-qi/yf/openjpeg",
+  "repo_commit": "6c4a29b00211eb0430fa0e5e890f1ce5c80f409f",
+  "report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-008/reports/case.md",
+  "result_json": "/home/kery-qi/yf/openjpeg/row-validation-output/case-008/result.json",
+  "run_count": 5,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-008/summary.zh.md"
+}

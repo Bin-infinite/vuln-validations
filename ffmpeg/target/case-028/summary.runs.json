@@ -1,0 +1,10 @@
+{
+  "file": "libavcodec/adx_parser.c",
+  "function": "adx_parse",
+  "id": "case-028",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

@@ -1,0 +1,1 @@
+gf_svg_parse_attribute returned 0

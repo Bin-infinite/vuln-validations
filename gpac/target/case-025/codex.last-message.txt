@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The final gate passed with Chinese report required, and `result.json` is complete here:
+
+`/home/kery-qi/yf/gpac/row-validation-output/case-025/result.json`
+
+Key evidence: LeakSanitizer reports a 512-byte direct leak from `gf_bs_new` called by `MergeTrack` at `src/isomedia/track.c:644`, reproduced through the sanitizer-built `gpac` executable with the `mp4dmx:sigfrag` path.

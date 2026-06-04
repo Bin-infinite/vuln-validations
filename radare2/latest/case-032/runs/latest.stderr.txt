@@ -1,0 +1,12 @@
+../libr/util/libstore.c:80:10: runtime error: call to function r_asm_plugin_add through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/asm/asm.c:18: note: r_asm_plugin_add defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/libstore.c:80:10 
+../libr/lang/lang.c:186:16: runtime error: call to function lang_c_init through pointer to incorrect function type 'bool (*)(struct r_lang_session_t *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/lang/p/c.c:94: note: lang_c_init defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/lang/lang.c:186:16 
+../subprojects/sdb/src/ht.inc.c:20:26: runtime error: call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../subprojects/sdb/include/sdb/sdb.h:336: note: sdb_hash defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:20:26 
+../libr/core/core.c:2595:2: runtime error: call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/arch/arch_config.c:5: note: _ac_free defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/core/core.c:2595:2 

@@ -1,0 +1,7 @@
+Verdict: `confirmed`
+
+Validation mode: `library-harness`. UBSan confirmed a null pointer passed to `strcmp` in `gf_sg_script_to_node_field` at `src/scenegraph/vrml_js.c:2985`.
+
+Final gate passed with Chinese report included. `result.json` is here:
+
+`/tmp/gpac-latest-recheck-20260604/cases/case-049/result.json`

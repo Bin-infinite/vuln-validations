@@ -1,0 +1,74 @@
+repo	case	file	function	type	target_commit	target_status	latest_status	latest_source
+ffmpeg	case-003	libavformat/hlsenc.c	parse_playlist	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-003
+ffmpeg	case-009	libavfilter/vf_v360.c	config_output	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-009
+ffmpeg	case-012	libavfilter/vf_estdif.c	deinterlace_slice	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-012
+ffmpeg	case-014	libavfilter/vf_convolution.c	filter_slice	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-014
+ffmpeg	case-020	libavfilter/vf_w3fdif.c	config_input	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-020
+ffmpeg	case-023	libavformat/iamf_writer.c	write_parameter_block	Memory Leak	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-023
+ffmpeg	case-024	libavformat/iamf_writer.c	iamf_write_mixing_presentation	Memory Leak	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-024
+ffmpeg	case-027	libavfilter/vf_convolution.c	filter_3x3	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-027
+ffmpeg	case-028	libavcodec/adx_parser.c	adx_parse	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-028
+ffmpeg	case-029	libavcodec/g723_1_parser.c	g723_1_parse	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-029
+ffmpeg	case-030	libavformat/mov.c	mov_build_index	Integer Overflow	eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75	confirmed	still_present	ffmpeg-latest/latest-recheck/case-030
+gnutls	case-002	lib/x509/pkcs7.c	gnutls_pkcs7_get_signature_info	Double Free	e21700cebd9f02c89b760fbc4001761c686b490a	confirmed	confirmed	gnutls-latest-validation/case-002
+gnutls	case-003	lib/nettle/mac.c	wrap_nettle_mac_fast	Null Pointer Dereference	e21700cebd9f02c89b760fbc4001761c686b490a	confirmed	confirmed	gnutls-latest-validation/case-003
+gnutls	case-004	lib/accelerated/x86/hmac-x86-ssse3.c	wrap_x86_hmac_fast	Null Pointer Dereference	e21700cebd9f02c89b760fbc4001761c686b490a	confirmed	confirmed	gnutls-latest-validation/case-004
+gnutls	case-005	lib/accelerated/x86/sha-x86-ssse3.c	wrap_x86_hash_fast	Null Pointer Dereference	e21700cebd9f02c89b760fbc4001761c686b490a	confirmed	confirmed	gnutls-latest-validation/case-005
+imagemagick	case-008	coders/xcf.c	load_level	Integer Overflow	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-008
+imagemagick	case-015	coders/tiff.c	WriteTIFFImage	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-015
+imagemagick	case-017	coders/miff.c	WriteMIFFImage	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-017
+imagemagick	case-018	coders/icon.c	WriteICONImage	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-018
+imagemagick	case-019	coders/viff.c	WriteVIFFImage	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-019
+imagemagick	case-022	coders/miff.c	WriteMIFFImage	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-022
+imagemagick	case-025	coders/yuv.c	ReadYUVImage	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-025
+imagemagick	case-026	coders/tiff.c	TIFFWritePhotoshopLayers	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-026
+imagemagick	case-028	coders/png.c	WriteOneJNGImage	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-028
+imagemagick	case-033	MagickCore/feature.c	RenderHoughLines	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-033
+imagemagick	case-036	MagickCore/colorspace.c	TransformsRGBImage	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-036
+imagemagick	case-039	coders/ps.c	ReadPSImage	Integer Overflow	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-039
+imagemagick	case-056	coders/tiff.c	WriteGROUP4Image	Memory Leak	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-056
+imagemagick	case-057	coders/ps.c	ReadPSImage	Integer Overflow	3fcd081c0278427fc0e8ac40ef75c0a1537792f7	confirmed	still_exists	imagemagick-latest-verify/latest-validation-output/case-057
+radare2	case-002	libr/include/r_endian.h	r_read_at_le64	Null Pointer Dereference	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-002
+radare2	case-007	libr/core/cmd_anal.inc.c	cmd_anal_opcode_bits	Integer Overflow	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-007
+radare2	case-008	libr/core/cmd_anal.inc.c	core_anal_bytes	Integer Overflow	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-008
+radare2	case-009	libr/util/format2.c	r_print_format_hexpairs	Integer Overflow	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-009
+radare2	case-010	libr/util/format.c	r_print_format_hexpairs	Integer Overflow	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-010
+radare2	case-012	libr/io/p/io_dsc.c	rebase_bytes_v2	Divide By Zero	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-012
+radare2	case-015	shlr/java/class.c	r_bin_java_line_number_table_attr_new	Out-of-bounds Read	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-015
+radare2	case-018	libr/core/disasm.c	r_core_disasm_pde	Use After Free	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-018
+radare2	case-027	libr/util/str.c	r_str_append	Integer Overflow	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-027
+radare2	case-028	libr/util/str.c	r_str_replace	Integer Overflow	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-028
+radare2	case-029	libr/util/str.c	r_str_word_get0set	Integer Overflow	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-029
+radare2	case-031	libr/core/cmd_print.inc.c	cmd_print	Integer Overflow	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-031
+radare2	case-032	libr/core/cfile.c	r_core_bin_load	Use After Free	a2bb4f058c410f9ef988f9ce13b37303b9d739e8	confirmed	still_present	radare2/latest-validation-output/case-032
+gpac	case-001	src/laser/lsr_dec.c	lsr_read_id	Out-of-bounds Read	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-001
+gpac	case-004	src/filters/write_nhml.c	nhmldump_send_frame	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-004
+gpac	case-007	src/filters/encrypt_cenc_isma.c	cenc_encrypt_packet	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-007
+gpac	case-014	src/filters/reframe_amr.c	amrdmx_process	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-014
+gpac	case-015	src/isomedia/stbl_write.c	stbl_RemoveChunk	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-015
+gpac	case-017	src/isomedia/track.c	GetESD	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-017
+gpac	case-023	src/isomedia/box_code_base.c	extl_box_read	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-023
+gpac	case-024	src/media_tools/isom_tools.c	gf_media_split_svc	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-024
+gpac	case-025	src/isomedia/track.c	MergeTrack	Memory Leak	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-025
+gpac	case-026	src/isomedia/media_odf.c	Media_RewriteODFrame	Memory Leak	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-026
+gpac	case-028	src/isomedia/media_odf.c	Media_ParseODFrame	Memory Leak	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-028
+gpac	case-029	src/filters/reframe_nalu.c	naludmx_set_hevc_oinf	Memory Leak	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-029
+gpac	case-037	src/media_tools/av_parsers.c	av1_read_ns	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-037
+gpac	case-042	src/filters/mux_gsf.c	gsfmx_send_packets	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-042
+gpac	case-043	src/filters/reframe_amr.c	amrdmx_process	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-043
+gpac	case-044	src/isomedia/hint_track.c	gf_isom_setup_hint_track	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-044
+gpac	case-045	src/isomedia/isom_read.c	gf_isom_release_segment	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-045
+gpac	case-046	src/isomedia/isom_write.c	gf_isom_clone_track	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-046
+gpac	case-049	src/scenegraph/vrml_js.c	gf_sg_script_to_node_field	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-049
+gpac	case-052	src/utils/bitstream.c	gf_bs_write_data	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-052
+gpac	case-054	src/filters/reframe_mpgvid.c	mpgviddmx_process	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-054
+gpac	case-056	src/bifs/quantize.c	Q_EncCoordOnUnitSphere	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-056
+gpac	case-059	src/utils/xml_bin_custom.c	gf_xml_parse_bit_sequence_bs	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-059
+gpac	case-061	src/scenegraph/svg_attributes.c	svg_parse_strokedasharray	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-061
+gpac	case-063	src/filters/restamp.c	restamp_configure_pid	Divide By Zero	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-063
+gpac	case-065	src/media_tools/isom_tools.c	gf_media_get_color_info	Null Pointer Dereference	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-065
+gpac	case-069	src/filters/rewrite_mhas.c	mhasmx_process	Integer Overflow	1d334557b18021a3aef3d17e1e72a0808d3e4e46	confirmed	still_exists	/tmp/gpac-latest-recheck-20260604/cases/case-069
+openjpeg	case-004	tests/pdf2jp2.c	main	Buffer Overflow	6c4a29b00211eb0430fa0e5e890f1ce5c80f409f	confirmed	still_exists	/tmp/openjpeg-latest-results/case-004
+openjpeg	case-005	src/bin/jp2/opj_decompress.c	parse_cmdline_decoder	Buffer Overflow	6c4a29b00211eb0430fa0e5e890f1ce5c80f409f	confirmed	still_exists	/tmp/openjpeg-latest-results/case-005
+openjpeg	case-006	src/bin/jp2/opj_compress.c	parse_cmdline_encoder	Buffer Overflow	6c4a29b00211eb0430fa0e5e890f1ce5c80f409f	confirmed	still_exists	/tmp/openjpeg-latest-results/case-006
+openjpeg	case-008	src/lib/openjp2/j2k.c	opj_j2k_get_tile	Integer Overflow	6c4a29b00211eb0430fa0e5e890f1ce5c80f409f	confirmed	still_exists	/tmp/openjpeg-latest-results/case-008

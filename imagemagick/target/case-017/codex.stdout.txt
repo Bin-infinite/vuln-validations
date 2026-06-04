@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case validated as an `executable-poc`: running the sanitizer-built `magick` executable triggers an LSan leak in `WriteMIFFImage` after `coders/miff.c:2190`.
+
+Final gate passed with Chinese report required. `result.json` is here:
+
+`/home/kery-qi/yf/imagemagick/row-validation-output/case-017/result.json`

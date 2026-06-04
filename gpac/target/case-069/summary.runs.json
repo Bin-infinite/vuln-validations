@@ -1,0 +1,11 @@
+{
+  "file": "src/filters/rewrite_mhas.c",
+  "function": "mhasmx_process",
+  "id": "case-069",
+  "runs": 6,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan"
+  ],
+  "type": "Integer Overflow"
+}

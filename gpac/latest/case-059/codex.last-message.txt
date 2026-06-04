@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+Case `case-059` was validated in `library-harness` mode. The harness triggered UBSan twice with `member access within null pointer of type 'GF_XMLNode'` at `src/utils/xml_bin_custom.c:556` in `gf_xml_parse_bit_sequence_bs`.
+
+Final gate passed with Chinese report required.
+
+`result.json`: `/tmp/gpac-latest-recheck-20260604/cases/case-059/result.json`

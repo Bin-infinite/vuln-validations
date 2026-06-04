@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/core/cmd_print.inc.c",
+  "function": "cmd_print",
+  "harness": {
+    "harness_design_rationale": "not applicable",
+    "harness_evidence_role": "not applicable",
+    "harness_necessity": "not applicable; the executable command surface can reach the vulnerable code directly.",
+    "harness_used": "no",
+    "related_library": "not applicable",
+    "related_library_entrypoint": "not applicable"
+  },
+  "id": "case-031",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-031",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-031/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-031/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-031/summary.zh.md"
+}

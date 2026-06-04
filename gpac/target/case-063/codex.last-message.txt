@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case was validated in `executable-poc` mode using the sanitizer-built `gpac` executable. UBSan reproducibly reports division by zero at `src/filters/restamp.c:206` in `restamp_configure_pid`.
+
+Final gate passed. `result.json` is at:
+
+`/home/kery-qi/yf/gpac/row-validation-output/case-063/result.json`

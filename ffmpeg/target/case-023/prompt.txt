@@ -1,0 +1,30 @@
+Use $sanitizer-vuln-validator for exactly one CSV-row vulnerability case.
+
+Repository: /home/kery-qi/yf/ffmpeg
+Sanitizer binary: /home/kery-qi/yf/ffmpeg/build
+Output directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-023
+CSV source: /home/kery-qi/yf/ffmpeg/FFmpeg.csv
+CSV row number: 23
+CSV row JSON: {"file": "libavformat/iamf_writer.c", "function": "write_parameter_block", "id": "case-023", "type": "Memory Leak"}
+Skill helper scripts: /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts
+
+Suggested initialization command:
+
+```bash
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init \
+  --repo /home/kery-qi/yf/ffmpeg \
+  --binary /home/kery-qi/yf/ffmpeg/build \
+  --record /home/kery-qi/yf/ffmpeg/row-validation-output/case-023/row.json \
+  --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-023
+```
+
+Requirements:
+- Use $sanitizer-vuln-validator for exactly one case.
+- Do not process any other CSV rows.
+- Initialize the case workspace from the CSV row JSON.
+- Respect the validation mode constraint: library code may use a harness, but executable-contained code must be confirmed by running the sanitizer-built executable.
+- Write reports/case.md and summary.zh.md.
+- Run: check_completion.py --out OUTPUT --require-zh-report
+- Leave OUTPUT/result.json for the orchestrator.
+- In your final response, state the verdict and the result.json path.
+

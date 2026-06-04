@@ -1,0 +1,42 @@
+{
+  "case_id": "case-015",
+  "codex_returncode": null,
+  "duration_seconds": 0.000584,
+  "finished_utc": "2026-06-03T11:44:48.815839+00:00",
+  "last_message": "/tmp/gpac-latest-recheck-20260604/cases/case-015/codex.last-message.txt",
+  "out_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-015",
+  "prompt": "/tmp/gpac-latest-recheck-20260604/cases/case-015/prompt.txt",
+  "result": {
+    "binary": "/tmp/gpac-latest-wt/bin/gcc",
+    "complete": true,
+    "file": "src/isomedia/stbl_write.c",
+    "function": "stbl_RemoveChunk",
+    "id": "case-015",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/tmp/gpac-latest-recheck-20260604/cases/case-015",
+    "repo": "/tmp/gpac-latest-wt",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/tmp/gpac-latest-recheck-20260604/cases/case-015/reports/case.md",
+    "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-015/result.json",
+    "run_count": 2,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-015/summary.zh.md"
+  },
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-015/result.json",
+  "row": {
+    "file": "src/isomedia/stbl_write.c",
+    "function": "stbl_RemoveChunk",
+    "id": "case-015",
+    "type": "Integer Overflow"
+  },
+  "row_number": 15,
+  "started_utc": "2026-06-03T11:44:48.815255+00:00",
+  "status": "skipped-existing",
+  "stderr": "/tmp/gpac-latest-recheck-20260604/cases/case-015/codex.stderr.txt",
+  "stdout": "/tmp/gpac-latest-recheck-20260604/cases/case-015/codex.stdout.txt"
+}

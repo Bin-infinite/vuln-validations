@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case was validated in `library-harness` mode. UBSan reproducibly reports signed integer overflow in `r_str_replace` at `libr/util/str.c:956`.
+
+Final gate passed with Chinese report required. Machine-readable result is at:
+
+`/home/kery-qi/yf/radare2/row-validation-output/case-028/result.json`

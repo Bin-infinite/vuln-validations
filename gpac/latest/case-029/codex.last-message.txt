@@ -1,0 +1,10 @@
+Verdict: `confirmed`.
+
+Validated case-029 as a memory leak in `naludmx_set_hevc_oinf` using `library-harness` mode. The confirming runs triggered LSan on the OOM path where `oinf` is allocated and then not freed after the `LHEVC_ProfileTierLevel` allocation fails.
+
+Reports written:
+- [case.md](/tmp/gpac-latest-recheck-20260604/cases/case-029/reports/case.md)
+- [summary.zh.md](/tmp/gpac-latest-recheck-20260604/cases/case-029/summary.zh.md)
+
+Final gate passed, and the orchestrator result is at:
+[result.json](/tmp/gpac-latest-recheck-20260604/cases/case-029/result.json)

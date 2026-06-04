@@ -1,0 +1,41 @@
+[Parsed_nullsrc_0 @ 0x510000000040] size:2x32767 rate:25/1 duration:0.100000 sar:1/1
+Input #0, lavfi, from 'nullsrc=s=2x32767:d=0.1':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p, 2x32767 [SAR 1:1 DAR 2:32767], 25 fps, 25 tbr, 25 tbn
+[out#0/null @ 0x511000000400] No explicit maps, mapping streams automatically...
+[vost#0:0/wrapped_avframe @ 0x517000000080] Created video stream from input stream 0:0
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> wrapped_avframe (native))
+[vost#0:0/wrapped_avframe @ 0x517000000080] Starting thread...
+[vf#0:0 @ 0x50e00006a0e0] Starting thread...
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Starting thread...
+[in#0/lavfi @ 0x512000000040] Starting thread...
+Press [q] to stop, [?] for help
+[in#0/lavfi @ 0x512000000040] EOF while reading input
+[in#0/lavfi @ 0x512000000040] Terminating thread with return code 0 (success)
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Decoder thread received EOF packet
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Decoder returned EOF, finishing
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Terminating thread with return code 0 (success)
+[graph 0 input from stream 0:0 @ 0x510000008140] w:2 h:32767 pixfmt:yuv420p tb:1/25 fr:25/1 sar:1/1 csp:unknown range:unknown
+[graph 0 input from stream 0:0 @ 0x510000008140] video frame properties congruent with link at pts_time: 0
+Output #0, null, to 'pipe:':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p(progressive), 2x65534 [SAR 1:1 DAR 1:32767], q=2-31, 200 kb/s, 25 fps, 25 tbn
+      Metadata:
+        encoder         : Lavc61.3.100 wrapped_avframe
+[out#0/null @ 0x511000000400] Starting thread...
+[vf#0:0 @ 0x50e00006a0e0] All consumers returned EOF
+[vost#0:0/wrapped_avframe @ 0x517000000080] Encoder thread received EOF
+[vost#0:0/wrapped_avframe @ 0x517000000080] Terminating thread with return code 0 (success)
+[out#0/null @ 0x511000000400] All streams finished
+[out#0/null @ 0x511000000400] Terminating thread with return code 0 (success)
+[vf#0:0 @ 0x50e00006a0e0] Terminating thread with return code 0 (success)
+[out#0/null @ 0x511000000400] Output file #0 (pipe:):
+[out#0/null @ 0x511000000400]   Output stream #0:0 (video): 1 frames encoded; 1 packets muxed (440 bytes); 
+[out#0/null @ 0x511000000400]   Total: 1 packets (440 bytes) muxed
+[out#0/null @ 0x511000000400] video:0KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame=    1 fps=0.2 q=-0.0 Lsize=N/A time=00:00:00.04 bitrate=N/A speed=0.00636x    
+[in#0/lavfi @ 0x512000000040] Input file #0 (nullsrc=s=2x32767:d=0.1):
+[in#0/lavfi @ 0x512000000040]   Input stream #0:0 (video): 3 packets read (1320 bytes); 3 frames decoded; 0 decode errors; 
+[in#0/lavfi @ 0x512000000040]   Total: 3 packets (1320 bytes) demuxed

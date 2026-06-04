@@ -1,0 +1,7 @@
+In file included from /tmp/gpac-latest-recheck-20260604/cases/case-052/pocs/gf_bs_write_data_overflow.c:4:
+In file included from /tmp/gpac-latest-wt/include/gpac/bitstream.h:48:
+In file included from /tmp/gpac-latest-wt/include/gpac/tools.h:33:
+/tmp/gpac-latest-wt/include/gpac/setup.h:57:11: fatal error: 'config.h' file not found
+   57 | # include "config.h"
+      |           ^~~~~~~~~~
+1 error generated.

@@ -1,0 +1,17 @@
+Group {
+ children [
+  DEF W WorldInfo {
+   title "seed"
+  }
+  Script {
+   field SFNode target USE W
+   url "javascript:
+globalThis.initialize = function()
+{
+  print('case049 initialize');
+  target.title = Symbol('case049');
+}
+"
+  }
+ ]
+}

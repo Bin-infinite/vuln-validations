@@ -1,0 +1,7 @@
+../libr/util/format.c:2085:28: runtime error: signed integer overflow: 2147483647 + 2 cannot be represented in type 'int'
+    #0 0x780c046c895d in r_print_format /home/kery-qi/yf/radare2/build/../libr/util/format.c:2085
+    #1 0x5769efda250a in main /home/kery-qi/yf/radare2/row-validation-output/case-010/pocs/hexpairs_overflow_harness.c:28
+    #2 0x780c0382a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #3 0x780c0382a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #4 0x5769efda2244 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-010/build/hexpairs_overflow_harness+0x1244) (BuildId: 2259321fadca76a95c9708e8e0f4354aa83199e9)
+

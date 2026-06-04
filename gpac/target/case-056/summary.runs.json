@@ -1,0 +1,10 @@
+{
+  "file": "src/bifs/quantize.c",
+  "function": "Q_EncCoordOnUnitSphere",
+  "id": "case-056",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

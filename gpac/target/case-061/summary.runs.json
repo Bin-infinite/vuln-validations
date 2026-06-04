@@ -1,0 +1,10 @@
+{
+  "file": "src/scenegraph/svg_attributes.c",
+  "function": "svg_parse_strokedasharray",
+  "id": "case-061",
+  "runs": 9,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Null Pointer Dereference"
+}

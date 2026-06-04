@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavcodec/g723_1_parser.c",
+  "function": "g723_1_parse",
+  "harness": {
+    "harness_design_rationale": "The harness creates minimal `AVCodecParserContext`, `AVCodecContext`, and parser private data, reads a one-byte G.723.1 input, sets `nb_channels` to `INT_MAX / 24 + 64`, and calls the parser callback. It stubs `ff_combine_frame` and `ff_parse_close` only to satisfy unresolved symbols because the integer overflow occurs before `ff_combine_frame` is called.",
+    "harness_evidence_role": "confirming evidence",
+    "harness_necessity": "`g723_1_parse` is a static parser callback, so the smallest stable way to reach it is through the exported `ff_g723_1_parser` library descriptor. There is no case-specific executable input format requirement in the row, and the validated code is part of libavcodec parser library behavior.",
+    "harness_used": "yes",
+    "related_library": "FFmpeg libavcodec, `/home/kery-qi/yf/ffmpeg/build/libavcodec/g723_1_parser.o` from the sanitized build",
+    "related_library_entrypoint": "`ff_g723_1_parser.parser_parse(AVCodecParserContext *, AVCodecContext *, const uint8_t **, int *, const uint8_t *, int)`"
+  },
+  "id": "case-029",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.zh.md"
+}

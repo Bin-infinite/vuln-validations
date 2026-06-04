@@ -1,0 +1,12 @@
+Validated `case-008` only.
+
+Verdict: `confirmed`  
+Mode: `executable-poc`  
+Evidence: UBSan reports signed integer overflow at `libr/core/cmd_anal.inc.c:9857` from the `aos 268435456` command path, immediately before the call into `core_anal_bytes`.
+
+Reports written:
+- `/home/kery-qi/yf/radare2/row-validation-output/case-008/reports/case.md`
+- `/home/kery-qi/yf/radare2/row-validation-output/case-008/summary.zh.md`
+
+Final gate passed. `result.json` path:
+`/home/kery-qi/yf/radare2/row-validation-output/case-008/result.json`

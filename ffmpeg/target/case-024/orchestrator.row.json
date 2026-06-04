@@ -1,0 +1,10 @@
+{
+  "case_id": "case-024",
+  "row": {
+    "file": "libavformat/iamf_writer.c",
+    "function": "iamf_write_mixing_presentation",
+    "id": "case-024",
+    "type": "Memory Leak"
+  },
+  "row_number": 24
+}

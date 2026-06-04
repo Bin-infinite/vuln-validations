@@ -1,0 +1,10 @@
+{
+  "file": "libr/core/cfile.c",
+  "function": "r_core_bin_load",
+  "id": "case-032",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Use After Free"
+}

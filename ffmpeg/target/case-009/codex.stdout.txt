@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The final gate passed with `--require-zh-report`. Artifacts are in `/home/kery-qi/yf/ffmpeg/row-validation-output/case-009`, including:
+
+- English report: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/reports/case.md`
+- Chinese summary: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/summary.zh.md`
+- Orchestrator result: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/result.json`

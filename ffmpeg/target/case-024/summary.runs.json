@@ -1,0 +1,11 @@
+{
+  "file": "libavformat/iamf_writer.c",
+  "function": "iamf_write_mixing_presentation",
+  "id": "case-024",
+  "runs": 3,
+  "sanitizers_detected": [
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

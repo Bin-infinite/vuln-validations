@@ -1,0 +1,10 @@
+{
+  "case_id": "case-028",
+  "row": {
+    "file": "libr/util/str.c",
+    "function": "r_str_replace",
+    "id": "case-028",
+    "type": "Integer Overflow"
+  },
+  "row_number": 28
+}

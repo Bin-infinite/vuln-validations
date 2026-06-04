@@ -1,0 +1,20 @@
+../subprojects/sdb/src/ht.inc.c:20:26: runtime error: call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/include/sdb/sdb.h:336: note: sdb_hash defined here
+    #0 0x5b34e2c42e2e in hashfn /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/ht.inc.c:20:26
+    #1 0x5b34e2c42e2e in bucketfn /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/ht.inc.c:24:9
+    #2 0x5b34e2c435c5 in ht_pp_find_kv /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/ht.inc.c:308:31
+    #3 0x5b34e2c83e05 in sdb_set_internal /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:606:14
+    #4 0x7bfac1d54eb3 in pal_refresh /home/kery-qi/yf/radare2/build/../libr/cons/pal.c:180:4
+    #5 0x7bfac1d5152f in r_cons_pal_init /home/kery-qi/yf/radare2/build/../libr/cons/pal.c:304:2
+    #6 0x7bfac1ce0a0b in init_cons_context /home/kery-qi/yf/radare2/build/../libr/cons/cons.c:193:3
+    #7 0x7bfac1ce0a0b in r_cons_new2 /home/kery-qi/yf/radare2/build/../libr/cons/cons.c:236:2
+    #8 0x7bfac1ce6986 in r_cons_new /home/kery-qi/yf/radare2/build/../libr/cons/cons.c:715:16
+    #9 0x7bfabd383aab in r_core_init /home/kery-qi/yf/radare2/build/../libr/core/core.c:2626:15
+    #10 0x7bfabd382737 in r_core_new /home/kery-qi/yf/radare2/build/../libr/core/core.c:390:2
+    #11 0x7bfac24b7607 in r_main_radare2 /home/kery-qi/yf/radare2/build/../libr/main/radare2.c:741:13
+    #12 0x5b34e2c08e41 in main /home/kery-qi/yf/radare2/build/../binr/radare2/radare2.c:119:9
+    #13 0x7bfac202a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #14 0x7bfac202a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #15 0x5b34e2b2f524 in _start (/home/kery-qi/yf/radare2/build/binr/radare2/radare2+0x81524) (BuildId: 10d163ca5e9e76d8e8d9ca139c267e53f247572d)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:20:26 

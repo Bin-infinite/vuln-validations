@@ -1,0 +1,20 @@
+[37mSystem info: 15686 MB RAM - 16 cores - main thread ID 2101442496
+[0m[33mUnknown stream type 225
+[0mAddressSanitizer:DEADLYSIGNAL
+=================================================================
+==377355==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000001 (pc 0x5d70497b6790 bp 0x7fffa12b54d0 sp 0x7fffa12b4c70 T0)
+==377355==The signal is caused by a READ memory access.
+==377355==Hint: address points to the zero page.
+    #0 0x5d70497b6790 in strncasecmp (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x6b790) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+    #1 0x7de97f23c849 in amrdmx_process /home/kery-qi/yf/gpac/src/filters/reframe_amr.c:424:8
+    #2 0x7de97ee4ee3a in gf_filter_process_task /home/kery-qi/yf/gpac/src/filter_core/filter.c:3253:7
+    #3 0x7de97ee22024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #4 0x7de97ee1fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #5 0x5d704987b17b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #6 0x7de97d22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x7de97d22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x5d704979d3c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x6b790) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed) in strncasecmp
+==377355==ABORTING

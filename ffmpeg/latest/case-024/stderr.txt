@@ -1,0 +1,42 @@
+Input #0, lavfi, from 'anullsrc=channel_layout=stereo:sample_rate=48000':
+  Duration: N/A, start: 0.000000, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_u8, 48000 Hz, stereo, u8, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_u8 (native) -> flac (native))
+[iamf @ 0x516000000380] Inconsistent amount of labels in submix 0 from Mix Presentation id #1
+[out#0/iamf @ 0x511000000f40] Could not write header (incorrect codec parameters ?): Invalid argument
+[af#0:0 @ 0x51a000000080] Error sending frames to consumers: Invalid argument
+[af#0:0 @ 0x51a000000080] Task finished with error code: -22 (Invalid argument)
+[af#0:0 @ 0x51a000000080] Terminating thread with return code -22 (Invalid argument)
+[out#0/iamf @ 0x511000000f40] Nothing was written into output file, because at least one of its streams received no packets.
+size=       0KiB time=00:00:00.00 bitrate=N/A speed=   0x elapsed=0:00:00.00    
+Conversion failed!
+
+=================================================================
+==1316794==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 1336 byte(s) in 1 object(s) allocated from:
+    #0 0x5c6a159550ab in posix_memalign (/home/kery-qi/yf/ffmpeg-latest/build/ffmpeg+0x3bee0ab) (BuildId: 8c6b4c1663e2b282e02df9556ada2ed00e2ac88c)
+    #1 0x5c6a1ca08621 in av_malloc /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/mem.c:107:9
+    #2 0x5c6a1ca08621 in av_mallocz /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/mem.c:258:17
+    #3 0x5c6a17494c33 in url_open_dyn_buf_internal /home/kery-qi/yf/ffmpeg-latest/build/src/libavformat/aviobuf.c:1352:11
+    #4 0x5c6a17f6e137 in iamf_write_mixing_presentation /home/kery-qi/yf/ffmpeg-latest/build/src/libavformat/iamf_writer.c:887:15
+    #5 0x5c6a17f6e137 in ff_iamf_write_descriptors /home/kery-qi/yf/ffmpeg-latest/build/src/libavformat/iamf_writer.c:1039:15
+    #6 0x5c6a1770c0ff in iamf_write_header /home/kery-qi/yf/ffmpeg-latest/build/src/libavformat/iamfenc.c:121:11
+    #7 0x5c6a17aa21c5 in avformat_write_header /home/kery-qi/yf/ffmpeg-latest/build/src/libavformat/mux.c:481:15
+    #8 0x5c6a15a22b70 in mux_check_init /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_mux.c:562:11
+    #9 0x5c6a15a7eec0 in mux_init /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:1219:11
+    #10 0x5c6a15a7ea38 in sch_mux_stream_ready /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:1285:15
+    #11 0x5c6a159dca6f in enc_open /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_enc.c:364:11
+    #12 0x5c6a15a90152 in enc_open /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:1865:11
+    #13 0x5c6a15a90152 in send_to_enc /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:1985:19
+    #14 0x5c6a15a8f9e4 in sch_filter_send /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:2695:15
+    #15 0x5c6a15a12b44 in fg_output_frame /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:2743:15
+    #16 0x5c6a15a0ded9 in fg_output_step /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:2854:11
+    #17 0x5c6a15a0ded9 in read_frames /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:2895:23
+    #18 0x5c6a159f2d89 in filter_thread /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:3370:15
+    #19 0x5c6a15a94d86 in task_wrapper /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:2776:11
+    #20 0x5c6a159520ac in asan_thread_start(void*) asan_interceptors.cpp.o
+
+SUMMARY: AddressSanitizer: 1336 byte(s) leaked in 1 allocation(s).
+timeout: the monitored command dumped core

@@ -1,0 +1,10 @@
+Verdict: `confirmed`.
+
+UBSan reproducibly detected `shift exponent 32 is too large for 32-bit type 'int'` in [src/bifs/quantize.c](/home/kery-qi/yf/gpac/src/bifs/quantize.c:147), reached through `Q_EncCoordOnUnitSphere` at line 226 using a `library-harness` validation. Two captured runs succeeded in triggering the sanitizer finding.
+
+Final gate passed with `--require-zh-report`.
+
+Artifacts:
+- Result JSON: [result.json](/home/kery-qi/yf/gpac/row-validation-output/case-056/result.json)
+- English report: [case.md](/home/kery-qi/yf/gpac/row-validation-output/case-056/reports/case.md)
+- Chinese report: [summary.zh.md](/home/kery-qi/yf/gpac/row-validation-output/case-056/summary.zh.md)

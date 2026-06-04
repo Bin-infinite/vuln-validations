@@ -1,0 +1,3023 @@
+OpenAI Codex v0.136.0
+--------
+workdir: /home/kery-qi/yf/radare2
+model: gpt-5.5
+provider: popcornapi
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 019e8e6a-eba7-7db0-9450-a042ac275c4c
+--------
+user
+Use $sanitizer-vuln-validator for exactly one CSV-row vulnerability case.
+
+Repository: /home/kery-qi/yf/radare2
+Sanitizer binary: /home/kery-qi/yf/radare2/build
+Output directory: /home/kery-qi/yf/radare2/row-validation-output/case-002
+CSV source: /home/kery-qi/yf/radare2/radare2.csv
+CSV row number: 2
+CSV row JSON: {"file": "libr/include/r_endian.h", "function": "r_read_at_le64", "id": "case-002", "type": "Null Pointer Dereference"}
+Skill helper scripts: /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts
+
+Suggested initialization command:
+
+```bash
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init \
+  --repo /home/kery-qi/yf/radare2 \
+  --binary /home/kery-qi/yf/radare2/build \
+  --record /home/kery-qi/yf/radare2/row-validation-output/case-002/row.json \
+  --out /home/kery-qi/yf/radare2/row-validation-output/case-002
+```
+
+Requirements:
+- Use $sanitizer-vuln-validator for exactly one case.
+- Do not process any other CSV rows.
+- Initialize the case workspace from the CSV row JSON.
+- Respect the validation mode constraint: library code may use a harness, but executable-contained code must be confirmed by running the sanitizer-built executable.
+- Write reports/case.md and summary.zh.md.
+- Run: check_completion.py --out OUTPUT --require-zh-report
+- Leave OUTPUT/result.json for the orchestrator.
+- In your final response, state the verdict and the result.json path.
+
+
+codex
+Using `sanitizer-vuln-validator` for this single CSV-row case. I’ll initialize the case workspace, inspect `r_read_at_le64`, build/run only case-specific evidence, then write the required reports and final gate output.
+exec
+/bin/bash -lc "python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init --repo /home/kery-qi/yf/radare2 --binary /home/kery-qi/yf/radare2/build --record-json '{\"file\": \"libr/include/r_endian.h\", \"function\": \"r_read_at_le64\", \"id\": \"case-002\", \"type\": \"Null Pointer Dereference\"}' --out /home/kery-qi/yf/radare2/row-validation-output/case-002" in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+initialized /home/kery-qi/yf/radare2/row-validation-output/case-002
+case: case-002
+
+codex
+The workspace is initialized. I’m reading the endian helper, nearby API usage, and build metadata now so the validation mode is tied to how this code is actually shipped.
+exec
+/bin/bash -lc "sed -n '1,220p' libr/include/r_endian.h" in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+#ifndef R_ENDIAN_H
+#define R_ENDIAN_H
+
+#include <r_types.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* Endian agnostic functions working on single byte. */
+
+static inline ut8 r_read_ble8(const void *src) {
+	if (!src) {
+		return UT8_MAX;
+	}
+	return *(const ut8 *)src;
+}
+
+static inline ut8 r_read_at_ble8(const void *src, size_t offset) {
+	return r_read_ble8 (((const ut8*)src) + offset);
+}
+
+static inline void r_write_ble8(void *dest, ut8 val) {
+	*(ut8 *)dest = val;
+}
+
+static inline void r_write_at_ble8(void *dest, ut8 val, size_t offset) {
+	ut8 *d = (ut8*)dest + offset;
+	r_write_ble8 (d, val);
+}
+
+/* Big Endian functions. */
+
+static inline ut8 r_read_be8(const void *src) {
+	return r_read_ble8 (src);
+}
+
+static inline ut8 r_read_at_be8(const void *src, size_t offset) {
+	return r_read_at_ble8 (src, offset);
+}
+
+static inline void r_write_be8(void *dest, ut8 val) {
+	r_write_ble8 (dest, val);
+}
+
+static inline void r_write_at_be8(void *dest, ut8 val, size_t offset) {
+	r_write_at_ble8 (dest, val, offset);
+}
+
+static inline ut16 r_read_be16(const void *src) {
+	const ut8 *s = (const ut8*)src;
+	return (((ut16)s[0]) << 8) | (((ut16)s[1]) << 0);
+}
+
+static inline ut16 r_read_at_be16(const void *src, size_t offset) {
+	const ut8 *s = (const ut8*)src + offset;
+	return r_read_be16 (s);
+}
+
+static inline void r_write_be16(void *dest, ut16 val) {
+	r_write_be8 (dest, val >> 8);
+	r_write_at_be8 (dest, (ut8)val, sizeof (ut8));
+}
+
+static inline void r_write_at_be16(void *dest, ut16 val, size_t offset) {
+	ut8 *d = (ut8*)dest + offset;
+	r_write_be16 (d, val);
+}
+
+static inline ut32 r_read_be32(const void *src) {
+	const ut8 *s = (const ut8*)src;
+	return (((ut32)s[0]) << 24) | (((ut32)s[1]) << 16) |
+		(((ut32)s[2]) << 8) | (((ut32)s[3]) << 0);
+}
+
+static inline ut32 r_read_at_be32(const void *src, size_t offset) {
+	const ut8 *s = (const ut8*)src + offset;
+	return r_read_be32 (s);
+}
+
+static inline void r_write_be32(void *dest, ut32 val) {
+	r_write_be16 (dest, val >> 16);
+	r_write_at_be16 (dest, val, sizeof (ut16));
+}
+
+static inline void r_write_be24(void *_dest, ut32 val) {
+	ut8 *dest = (ut8*)_dest;
+	r_write_be8 (dest++, val >> 16);
+	r_write_be8 (dest++, val >> 8);
+	r_write_be8 (dest, val);
+}
+
+static inline void r_write_at_be32(void *dest, ut32 val, size_t offset) {
+	ut8 *d = (ut8*)dest + offset;
+	r_write_be32 (d, val);
+}
+
+static inline ut64 r_read_be64(const void *src) {
+	ut64 val = ((ut64)(r_read_be32 (src))) << 32;
+	val |= r_read_at_be32 (src, sizeof (ut32));
+	return val;
+}
+
+static inline ut64 r_read_at_be64(const void *src, size_t offset) {
+	const ut8 *s = (const ut8*)src + offset;
+	return r_read_be64 (s);
+}
+
+static inline void r_write_be64(void *dest, ut64 val) {
+	r_write_be32 (dest, val >> 32);
+	r_write_at_be32 (dest, (ut32)val, sizeof (ut32));
+}
+
+static inline void r_write_at_be64(void *dest, ut64 val, size_t offset) {
+	ut8 *d = (ut8*)dest + offset;
+	r_write_be64 (d, val);
+}
+
+/* Little Endian functions. */
+
+static inline ut8 r_read_le8(const void *src) {
+	if (!src) {
+		return UT8_MAX;
+	}
+	return r_read_ble8 (src);
+}
+
+static inline ut8 r_read_at_le8(const void *src, size_t offset) {
+	return r_read_at_ble8 (src, offset);
+}
+
+static inline void r_write_le8(void *dest, ut8 val) {
+	r_write_ble8 (dest, val);
+}
+
+static inline void r_write_at_le8(void *dest, ut8 val, size_t offset) {
+	r_write_at_ble8 (dest, val, offset);
+}
+
+static inline ut16 r_read_le16(const void *src) {
+	if (!src) {
+		return UT16_MAX;
+	}
+	const ut8 *s = (const ut8*)src;
+	return (((ut16)s[1]) << 8) | (((ut16)s[0]) << 0);
+}
+
+static inline ut16 r_read_at_le16(const void *src, size_t offset) {
+	if (!src) {
+		return UT16_MAX;
+	}
+	const ut8 *s = (const ut8*)src + offset;
+	return r_read_le16 (s);
+}
+
+static inline void r_write_le16(void *dest, ut16 val) {
+	r_write_le8 (dest, (ut8)val);
+	r_write_at_le8 (dest, val >> 8, sizeof (ut8));
+}
+
+static inline void r_write_at_le16(void *dest, ut16 val, size_t offset) {
+	ut8 *d = (ut8 *)dest + offset;
+	r_write_le16 (d, val);
+}
+
+static inline void r_write_le24(void *_dest, ut32 val) {
+	ut8* dest = (ut8*)_dest;
+	r_write_le8 (dest++, val);
+	r_write_le8 (dest++, val >> 8);
+	r_write_le8 (dest,   val >> 16);
+}
+
+static inline ut32 r_read_le24(const void *src) {
+	if (!src) {
+		return UT32_MAX;
+	}
+	const ut8 *s = (const ut8*)src;
+	return (((ut32)s[2]) << 16) | (((ut32)s[1]) << 8) | (((ut32)s[0]) << 0);
+}
+
+static inline ut32 r_read_be24(const void *src) {
+	if (!src) {
+		return UT32_MAX;
+	}
+	const ut8 *s = (const ut8*)src;
+	return (((ut32)s[0]) << 16) | (((ut32)s[1]) << 8) | (((ut32)s[2]) << 0);
+}
+
+static inline ut32 r_read_le32(const void *src) {
+	if (!src) {
+		return UT32_MAX;
+	}
+	const ut8 *s = (const ut8*)src;
+	return (((ut32)s[3]) << 24) | (((ut32)s[2]) << 16) |
+		(((ut32)s[1]) << 8) | (((ut32)s[0]) << 0);
+}
+
+static inline ut32 r_read_at_le32(const void *src, size_t offset) {
+	if (!src) {
+		return UT32_MAX;
+	}
+	const ut8 *s = (const ut8*)src + offset;
+	return r_read_le32 (s);
+}
+
+static inline void r_write_le32(void *dest, ut32 val) {
+	r_write_le16 (dest, val);
+	r_write_at_le16 (dest, val >> 16, sizeof (ut16));
+}
+
+static inline void r_write_at_le32(void *dest, ut32 val, size_t offset) {
+	ut8 *d = ((ut8*)dest) + offset;
+	r_write_le32 (d, val);
+}
+
+static inline ut64 r_read_le64(const void *src) {
+	ut64 val = ((ut64)(r_read_at_le32 (src, sizeof (ut32)))) <<  32;
+	val |= r_read_le32 (src);
+	return val;
+}
+
+exec
+/bin/bash -lc 'find build -maxdepth 2 -type f -perm -111 | head -80' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+build/libsdb.so.2.1.0
+build/r2sdb
+build/meson-private/sanitycheckc.exe
+
+exec
+/bin/bash -lc 'rg -n "r_read_at_le64|r_read_ble64|r_read_le64|r_read_at_.*64" -S .' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+./row-validation-output/case-002/orchestrator.row.json:5:    "function": "r_read_at_le64",
+./row-validation-output/case-002/prompt.txt:8:CSV row JSON: {"file": "libr/include/r_endian.h", "function": "r_read_at_le64", "id": "case-002", "type": "Null Pointer Dereference"}
+./row-validation-output/case-002/case.json:10:    "function": "r_read_at_le64",
+./row-validation-output/case-002/reports/case.md:49:- Function: r_read_at_le64
+./row-validation-output/case-002/row.json:3:  "function": "r_read_at_le64",
+./libr/core/numvars.inc.c:862:			return r_read_ble64 (buf, be);
+./libr/core/carg.c:31:	return (width == 8)? r_read_ble64 (buf, endian) : (ut64) r_read_ble32 (buf,endian);
+./radare2.csv:3:case-002,libr/include/r_endian.h,r_read_at_le64,Null Pointer Dereference
+./libr/io/p/io_dsc.c:316:				ut64 raw_value = r_read_le64 (raw_value_buf);
+./libr/io/p/io_dsc.c:1180:				ut64 value = r_read_le64 (buf + in_buf);
+./libr/io/p/io_dsc.c:1234:						ut64 raw_value = r_read_le64 (back_bytes + cursor);
+./libr/io/p/io_dsc.c:1248:					ut64 raw_value = r_read_le64 (buf + position);
+./libr/io/p/io_dsc.c:1309:					ut64 raw_value = r_read_le64 (back_bytes + cursor);
+./libr/io/p/io_dsc.c:1330:				ut64 raw_value = r_read_le64 (buf + position);
+./libr/io/p/io_dsc.c:1387:					ut64 raw_value = r_read_le64 (back_bytes + cursor);
+./libr/io/p/io_dsc.c:1408:				ut64 raw_value = r_read_le64 (buf + position);
+./libr/core/disasm.c:3092:					ds->analop.val = r_read_ble64 (buf, be);
+./libr/core/disasm.c:4483:		return r_read_ble64 (buf, be);
+./libr/core/disasm.c:4496:		n64_32 = r_read_ble64 (buf, be);
+./libr/core/disasm.c:4893:			char *str = r_str_from_ut64 (r_read_ble64 (&v, be));
+./libr/core/disasm.c:5233:		ut64 n = r_read_le64 (buf);
+./libr/core/disasm.c:5290:		v = r_read_ble64 (buf, be);
+./libr/include/r_endian.h:104:static inline ut64 r_read_at_be64(const void *src, size_t offset) {
+./libr/include/r_endian.h:216:static inline ut64 r_read_le64(const void *src) {
+./libr/include/r_endian.h:222:static inline ut64 r_read_at_le64(const void *src, size_t offset) {
+./libr/include/r_endian.h:224:	return r_read_le64 (s);
+./libr/include/r_endian.h:314:static inline ut64 r_read_at_me64(const void *src, size_t offset) {
+./libr/include/r_endian.h:343:static inline ut64 r_read_ble64(const void *src, bool big_endian) {
+./libr/include/r_endian.h:344:	return big_endian? r_read_be64 (src): r_read_le64 (src);
+./libr/include/r_endian.h:355:static inline ut64 r_read_at_ble64(const void *src, size_t offset, bool big_endian) {
+./libr/include/r_endian.h:356:	return big_endian ? r_read_at_be64 (src, offset) : r_read_at_le64 (src, offset);
+./libr/include/r_endian.h:368:		return r_read_ble64 (src, big_endian);
+./libr/bin/bfile.c:1142:					ut64 cstr_vaddr = (bits == 64) ? r_read_le64 (p) : r_read_le32 (p);
+./libr/core/core.c:3469:				x = r_read_at_be64 (buf, 1);
+./libr/core/cmd_print.inc.c:4173:				r_cons_printf (core->cons, "f pval.0x%08"PFMT64x"=%"PFMT64d"\n", at, r_read_ble64 (b, be));
+./libr/core/cmd_print.inc.c:4232:				v = r_read_ble64 (block, be);
+./libr/core/cmd_print.inc.c:4241:				v = r_read_ble64 (block, be);
+./libr/core/cmd_print.inc.c:4293:				pj_n (pj, r_read_ble64 (buf, R_ARCH_CONFIG_IS_BIG_ENDIAN (core->anal->config)));
+./libr/core/cmd_print.inc.c:4397:				v = r_read_ble64 (block, be);
+./libr/core/cmd_print.inc.c:4402:				v = r_read_ble64 (block, be);
+./libr/core/cmd_print.inc.c:5532:			n = r_read_ble64 (buf + p, be);
+./libr/core/cmd_print.inc.c:5826:		return r_read_ble64 (buf, be);
+./libr/core/cmd_print.inc.c:6417:	ut64 p1 = r_read_le64 (buf);
+./libr/core/cmd_print.inc.c:8706:					ut64 v = r_read_ble64 (core->block + i, be);
+./libr/core/cmd_print.inc.c:9207:				ut64 ts = r_read_le64 (block + l);
+./libr/anal/vtable.c:22:VTABLE_READ_ADDR_FUNC (vtable_read_addr_le64, r_read_le64, 8)
+./libr/core/vmenus.c:532:				r_cons_printf (cons, "nle: %"PFMT64d"\n", r_read_le64 (buf));
+./libr/core/p/core_prj.c:197:	cmnt->delta = r_read_le64 (buf + r_offsetof (R2ProjectComment, delta));
+./libr/core/p/core_prj.c:198:	cmnt->size = r_read_le64 (buf + r_offsetof (R2ProjectComment, size));
+./libr/core/p/core_prj.c:205:	flag->delta = r_read_le64 (buf + r_offsetof (R2ProjectFlag, delta));
+./libr/core/p/core_prj.c:206:	flag->size = r_read_le64 (buf + r_offsetof (R2ProjectFlag, size));
+./libr/core/p/core_prj.c:302:	mod->pmin = r_read_le64 (buf + r_offsetof (R2ProjectMod, pmin));
+./libr/core/p/core_prj.c:303:	mod->pmax = r_read_le64 (buf + r_offsetof (R2ProjectMod, pmax));
+./libr/core/p/core_prj.c:304:	mod->vmin = r_read_le64 (buf + r_offsetof (R2ProjectMod, vmin));
+./libr/core/p/core_prj.c:305:	mod->vmax = r_read_le64 (buf + r_offsetof (R2ProjectMod, vmax));
+./libr/core/p/core_prj.c:406:	info->time = r_read_le64 (buf + r_offsetof (R2ProjectInfo, time));
+./libr/core/canal.c:820:				ref1.addr = r_read_ble64 (bo, be);
+./libr/core/canal.c:5496:			esilbreak_last_data = refptr = r_read_ble64 (buf,
+./libr/core/canal.c:6517:				case 8: v64 = r_read_ble64 (v, be); match = (v64 >= vmin && v64 <= vmax); value = v64; break;
+./libr/core/anal_objc.c:80:	return r_read_le64 (buf);
+./libr/core/anal_objc.c:168:		ut64 xrefs_to = (word_size == 8)? r_read_le64 (buf + off): r_read_le32 (buf + off);
+./libr/core/anal_objc.c:179:		ut64 xrefs_to = (word_size == 8)? r_read_le64 (buf + off): r_read_le32 (buf + off);
+./libr/core/anal_objc.c:258:		// XXX do a single r_io_read_at() and just r_read_le64() here
+./libr/anal/dwarf_process.c:1379:				address = r_read_ble64 (dump, be);
+./libr/bin/p/bin_elf.inc.c:220:				ut64 addr64 = r_read_le64 (buf + i);
+./libr/bin/p/bin_elf.inc.c:885:		ut64 addr = r_read_le64 (buf);
+./libr/bin/p/bin_xnu_kernelcache.c:493:	ut64 decorated_addr = r_read_le64 (buf);
+./libr/bin/p/bin_xnu_kernelcache.c:1455:		ut64 test = r_read_le64 (cursor);
+./libr/bin/p/bin_xnu_kernelcache.c:1469:			ut64 addr = r_read_le64 (cursor);
+./libr/bin/p/bin_xnu_kernelcache.c:1470:			ut64 x = r_read_le64 (cursor + 8);
+./libr/bin/p/bin_xnu_kernelcache.c:1471:			ut64 y = r_read_le64 (cursor + 16);
+./libr/bin/p/bin_xnu_kernelcache.c:1523:		ut64 addr = K_PPTR (r_read_le64 (cursor));
+./libr/bin/p/bin_xnu_kernelcache.c:1637:		ut64 subs_p = K_PPTR (r_read_le64 (cursor));
+./libr/bin/p/bin_xnu_kernelcache.c:1659:			ut64 should_be_null = r_read_le64 (array_cursor);
+./libr/bin/p/bin_xnu_kernelcache.c:1665:			ut64 routine_p = K_PPTR (r_read_le64 (array_cursor + 8));
+./libr/bin/p/bin_xnu_kernelcache.c:2080:		ut64 decorated_addr = r_read_le64 (bytes);
+./libr/bin/p/bin_xnu_kernelcache.c:2274:					ut64 raw_ptr = r_read_le64 (tmp);
+./libr/anal/jmptbl.c:128:			jmpptr = r_read_le64 (jmptbl + jmpptr_idx * 8);
+./libr/anal/jmptbl.c:217:			jmpptr = r_read_le64 (jmptbl + offs);
+./libr/bin/p/bin_dyldcache.c:1566:				ut64 pointer_to_class = r_read_le64 (cursor);
+./libr/bin/p/bin_mach0.c:135:					ut64 addr64 = r_read_le64 (buf + i);
+./libr/include/r_util/r_buf.h:248:	return r == sizeof (buf)? r_read_le64 (buf): UT64_MAX;
+./libr/include/r_util/r_buf.h:254:	return r == sizeof (buf)? r_read_le64 (buf): UT64_MAX;
+./libr/include/r_util/r_buf.h:272:	return r == sizeof (buf)? r_read_ble64 (buf, big_endian): UT64_MAX;
+./libr/muta/hash/sip_ssl.c:49:	return r_read_le64 (hash);
+./libr/arch/p/wasm/wasm.c:849:				u.v = r_read_at_le64 (buf, 1);
+./libr/util/print.c:1245:					long long w = r_read_ble64 (buf + j, be);
+./libr/util/print.c:1251:					st64 w = r_read_ble64 (buf + j, be);
+./libr/util/print.c:1407:						off = r_read_le64 (buf + i);
+./libr/util/print.c:2606:			ut64 w64 = r_read_ble64 (&buf64[i], be);
+./libr/util/format2.c:71:		*addr64 = r_read_ble64 (buf, endian);
+./libr/util/format2.c:92:	ut64 low = r_read_ble64 (buf, endian);
+./libr/util/format2.c:93:	ut64 hig = r_read_ble64 (buf + 8, endian);
+./libr/reg/rvalue.c:125:			return r_read_ble64 (regset->arena->bytes + off, be) & 0xFFFFFFFFFF;
+./libr/reg/rvalue.c:131:			return r_read_ble64 (regset->arena->bytes + off, be) & 0xFFFFFFFFFFFF;
+./libr/reg/rvalue.c:137:			return r_read_ble64 (regset->arena->bytes + off, be);
+./libr/arch/p/bpf_cs/plugin.c:161:					op->val = r_read_ble64 (insn->bytes + 8, 0) + IMM (0);
+./libr/arch/p/bpf_cs/plugin.c:485:		ut64 val = r_read_ble64((insn->bytes)+8, 0) + IMM (0); // wtf
+./libr/bin/dwarf.c:16:	(((buf) + sizeof (ut64) < buf_end) ? r_read_ble64 (buf, be) : 0); \
+./libr/bin/dwarf.c:23:	(x)=r_read_ble64 (buf, be); idx+=sizeof (ut64);buf+=sizeof (ut64)
+./libr/bin/dwarf.c:485:			ch_size = r_read_ble64 (rawbuf + 8, be);
+./libr/bin/dwarf.c:898:		*val = r_read_ble64 (buf, be);
+./libr/socket/socket_rap_client.c:208:	return r_read_at_be64 (tmp, 1);
+./libr/arch/p/tms320/tms320_dasm.c:1063:	dasm->opcode64 = r_read_le64 (dasm->stream);
+./libr/util/time.c:195:		ut64 l = r_read_ble64 (buf, be);
+./libr/util/buf.c:602:					d4 = r_read_ble64 (tmp, bigendian);
+./libr/util/mem.c:123:		return r_read_le64 (b);
+./libr/util/format.c:66:		*addr64 = r_read_ble64 (buf, endian);
+./libr/util/format.c:85:	ut64 low = r_read_ble64 (buf, endian);
+./libr/util/format.c:86:	ut64 hig = r_read_ble64 (buf + 8, endian);
+./shlr/winkd/iob_net.c:455:		ut8 padsize = r_read_at_be64 (obj->buf, sizeof (kdnet_packet_t)) & 0xF;
+./libr/arch/p/riscv/plugin.c:302:	insn_t word = r_read_le64 (word_bytes);
+./libr/arch/p/riscv/plugin.c:355:		word = r_read_ble64 (buf, be);
+./libr/arch/p/dalvik/plugin.c:218:		*src = (st64)r_read_le64 (data + 2);
+./libr/bin/format/elf/elf.c:37:#define READ64(x, i) r_read_ble64((x) + (i), eo->endian); (i) += 8
+./libr/bin/format/elf/elf.c:201:			ut64 num = r_read_ble64 (&shdr.sh_info, eo->endian);
+./libr/arch/p/ebc/ebc_disas.c:117:	ut64 tmp = r_read_le64 (data);
+./libr/arch/p/ebc/ebc_disas.c:146:		immed = r_read_le64 (bytes + 2);
+./libr/arch/p/ebc/ebc_disas.c:237:		i2 = r_read_le64 (bytes + 2);
+./libr/arch/p/ebc/ebc_disas.c:777:		i3 = r_read_le64 (bytes + ret);
+./libr/arch/p/ebc/ebc_disas.c:907:		v64 = r_read_le64 (bytes + 2);
+./libr/bin/format/mach0/mach0.c:349:	mo->segs[j].vmaddr = r_read_ble64 (scp, mo->big_endian);
+./libr/bin/format/mach0/mach0.c:351:	mo->segs[j].vmsize = r_read_ble64 (scp, mo->big_endian);
+./libr/bin/format/mach0/mach0.c:353:	mo->segs[j].fileoff = r_read_ble64 (scp, mo->big_endian);
+./libr/bin/format/mach0/mach0.c:355:	mo->segs[j].filesize = r_read_ble64 (scp, mo->big_endian);
+./libr/bin/format/mach0/mach0.c:455:			mo->sects[k].addr = r_read_ble64 (scp, be);
+./libr/bin/format/mach0/mach0.c:457:			mo->sects[k].size = r_read_ble64 (scp, be);
+./libr/bin/format/mach0/mach0.c:553:			sti->n_value = r_read_ble64 (&nlst[8], be);
+./libr/bin/format/mach0/mach0.c:692:			mo->modtab[i].objc_module_info_addr = r_read_ble64 (&dymod[48], mo->big_endian);
+./libr/bin/format/mach0/mach0.c:1962:			ep.eo = r_read_ble64 (&sep[0], mo->big_endian);
+./libr/bin/format/mach0/mach0.c:1963:			ep.ss = r_read_ble64 (&sep[8], mo->big_endian);
+./libr/bin/format/mach0/mach0.c:3809:								ut64 raw_ptr = r_read_le64 (tmp);
+./libr/bin/format/mach0/mach0.c:4695:				ut64 ep = r_read_ble64 (&data, false); //  bin->big_endian);
+./libr/bin/format/mach0/mach0.c:4697:				ut64 ss = r_read_ble64 (&data[8], false); //  bin->big_endian);
+./libr/bin/format/mach0/mach0.c:5015:					ut64 raw_ptr = IS_FMT_32BIT (pointer_format)? r_read_le32 (tmp) : r_read_le64 (tmp);
+./libr/bin/format/mach0/coresymbolication.c:226:			seg->paddr = seg->vaddr = r_read_le64 (cursor);
+./libr/bin/format/mach0/coresymbolication.c:231:			seg->size = seg->vsize = r_read_le64 (cursor);
+./libr/bin/format/mach0/dyldcache.c:28:	return r_read_le64 (data);
+./libr/esil/esil_ops.c:1595:			n = r_read_ble64 (b, R_ARCH_CONFIG_IS_BIG_ENDIAN (esil->anal->config));
+./libr/esil/esil_ops.c:1701:			ut64 b = r_read_ble64 (&a, be);
+./libr/esil/esil_ops.c:1702:			ut64 c = r_read_ble64 (&a[8], be);
+./libr/esil/esil_ops.c:1714:		ut64 b = r_read_ble64 (a, esil->anal->config->big_endian);
+./libr/esil/esil_ops.c:1716:		ut64 b = r_read_ble64 (a, 0);
+./libr/bin/format/pdb/types.h:60:	(dst) = (type_name) r_read_le64 (src); \
+./libr/arch/p/dalvik_ns/dalvik.c:130:			instr->f51l.b = r_read_le64 (&v[1]);
+./libr/bin/format/dmp/dmp64.c:66:#define DMPREAD_64(x) obj->header->x = r_read_le64 (buf + r_offsetof (dmp64_header, x))
+./libr/bin/format/dmp/dmp64.c:143:	obj->bmp_header->FirstPage = r_read_le64 (&obj->bmp_header->FirstPage);
+./libr/bin/format/dmp/dmp64.c:144:	obj->bmp_header->TotalPresentPages = r_read_le64 (&obj->bmp_header->TotalPresentPages);
+./libr/bin/format/dmp/dmp64.c:145:	obj->bmp_header->Pages = r_read_le64 (&obj->bmp_header->Pages);
+./libr/bin/format/pyc/marshal.c:63:	return (st64)r_read_le64 (data);
+./libr/bin/format/pyc/marshal.c:80:	doubledata.n = r_read_le64 (doubledata.b);
+
+exec
+/bin/bash -lc 'git rev-parse HEAD && git status --short' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+?? libr/anal/d/types-windows.sdb.txt
+?? radare2.csv
+?? row-validation-output/
+
+codex
+The target is a public static inline helper in `libr/include/r_endian.h`, so an executable-only proof would not match this case. I’m treating it as a library/header API case and will use a small harness to call exactly that helper under sanitizers.
+exec
+/bin/bash -lc "sed -n '200,380p' libr/include/r_endian.h" in /home/kery-qi/yf/radare2
+exec
+/bin/bash -lc 'find build -type f -perm -111 | head -200' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+		return UT32_MAX;
+	}
+	const ut8 *s = (const ut8*)src + offset;
+	return r_read_le32 (s);
+}
+
+static inline void r_write_le32(void *dest, ut32 val) {
+	r_write_le16 (dest, val);
+	r_write_at_le16 (dest, val >> 16, sizeof (ut16));
+}
+
+static inline void r_write_at_le32(void *dest, ut32 val, size_t offset) {
+	ut8 *d = ((ut8*)dest) + offset;
+	r_write_le32 (d, val);
+}
+
+static inline ut64 r_read_le64(const void *src) {
+	ut64 val = ((ut64)(r_read_at_le32 (src, sizeof (ut32)))) <<  32;
+	val |= r_read_le32 (src);
+	return val;
+}
+
+static inline ut64 r_read_at_le64(const void *src, size_t offset) {
+	const ut8 *s = ((const ut8*)src) + offset;
+	return r_read_le64 (s);
+}
+
+static inline void r_write_le64(void *dest, ut64 val) {
+	r_write_le32 (dest, (ut32)val);
+	r_write_at_le32 (dest, val >> 32, sizeof (ut32));
+}
+
+static inline void r_write_at_le64(void *dest, ut64 val, size_t offset) {
+	ut8 *d = (ut8*)dest + offset;
+	r_write_le64 (d, val);
+}
+
+/* Middle Endian functions. */
+
+static inline ut8 r_read_me8(const void *src) {
+	return src ? r_read_ble8 (src): UT8_MAX;
+}
+
+static inline ut8 r_read_at_me8(const void *src, size_t offset) {
+	return r_read_at_ble8 (src, offset);
+}
+
+static inline void r_write_me8(void *dest, ut8 val) {
+	r_write_ble8 (dest, val);
+}
+
+static inline void r_write_at_me8(void *dest, ut8 val, size_t offset) {
+	r_write_at_ble8 (dest, val, offset);
+}
+
+static inline ut16 r_read_me16(const void *src) {
+	if (!src) {
+		return UT16_MAX;
+	}
+	const ut8 *s = (const ut8*)src;
+	return (((ut16)s[0]) << 8) | (((ut16)s[1]) << 0);
+}
+
+static inline ut16 r_read_at_me16(const void *src, size_t offset) {
+	if (!src) {
+		return UT16_MAX;
+	}
+	const ut8 *s = (const ut8*)src + offset;
+	return r_read_me16 (s);
+}
+
+static inline void r_write_me16(void *dest, ut16 val) {
+	r_write_me8 (dest, val >> 8);
+	r_write_at_me8 (dest, (ut8)val, sizeof (ut8));
+}
+
+static inline void r_write_at_me16(void *dest, ut16 val, size_t offset) {
+	ut8 *d = (ut8 *)dest + offset;
+	r_write_me16 (d, val);
+}
+
+static inline ut32 r_read_me32(const void *src) {
+	if (!src) {
+		return UT32_MAX;
+	}
+	const ut8 *s = (const ut8*)src;
+	return (((ut32)s[2]) << 24) | (((ut32)s[1]) << 16) |
+		(((ut32)s[0]) << 8) | (((ut32)s[1]) << 0);
+}
+
+static inline ut32 r_read_at_me32(const void *src, size_t offset) {
+	if (!src) {
+		return UT32_MAX;
+	}
+	const ut8 *s = (const ut8*)src + offset;
+	return r_read_me32 (s);
+}
+
+static inline void r_write_me32(void *dest, ut32 val) {
+	r_write_me16 (dest, val);
+	r_write_at_me16 (dest, val >> 16, sizeof (ut16));
+}
+
+static inline void r_write_at_me32(void *dest, ut32 val, size_t offset) {
+	ut8 *d = ((ut8*)dest) + offset;
+	r_write_me32 (d, val);
+}
+
+static inline ut64 r_read_me64(const void *src) {
+	ut64 val = ((ut64)(r_read_at_me32 (src, sizeof (ut32)))) <<  32;
+	val |= r_read_me32 (src);
+	return val;
+}
+
+static inline ut64 r_read_at_me64(const void *src, size_t offset) {
+	const ut8 *s = ((const ut8*)src) + offset;
+	return r_read_me64 (s);
+}
+
+static inline void r_write_me64(void *dest, ut64 val) {
+	r_write_me32 (dest, (ut32)val);
+	r_write_at_me32 (dest, val >> 32, sizeof (ut32));
+}
+
+static inline void r_write_at_me64(void *dest, ut64 val, size_t offset) {
+	ut8 *d = (ut8*)dest + offset;
+	r_write_me64 (d, val);
+}
+
+/* Helper functions --- this is all spaguetti that can be rewritten with 1 line macro */
+
+static inline ut16 r_read_ble16(const void *src, bool big_endian) {
+	return big_endian? r_read_be16 (src): r_read_le16 (src);
+}
+
+static inline ut32 r_read_ble24(const void *src, bool big_endian) {
+	return big_endian? r_read_be24 (src): r_read_le24 (src);
+}
+
+static inline ut32 r_read_ble32(const void *src, bool big_endian) {
+	return big_endian? r_read_be32 (src): r_read_le32 (src);
+}
+
+static inline ut64 r_read_ble64(const void *src, bool big_endian) {
+	return big_endian? r_read_be64 (src): r_read_le64 (src);
+}
+
+static inline ut16 r_read_at_ble16(const void *src, size_t offset, bool big_endian) {
+	return big_endian ? r_read_at_be16 (src, offset) : r_read_at_le16 (src, offset);
+}
+
+static inline ut32 r_read_at_ble32(const void *src, size_t offset, bool big_endian) {
+	return big_endian ? r_read_at_be32 (src, offset) : r_read_at_le32 (src, offset);
+}
+
+static inline ut64 r_read_at_ble64(const void *src, size_t offset, bool big_endian) {
+	return big_endian ? r_read_at_be64 (src, offset) : r_read_at_le64 (src, offset);
+}
+
+static inline ut64 r_read_ble(const void *src, bool big_endian, int size) {
+	switch (size) {
+	case 8:
+		return (ut64) ((const ut8*)src)[0];
+	case 16:
+		return r_read_ble16 (src, big_endian);
+	case 32:
+		return r_read_ble32 (src, big_endian);
+	case 64:
+		return r_read_ble64 (src, big_endian);
+	default:
+		return UT64_MAX;
+	}
+}
+
+static inline void r_write_ble16(void *dest, ut16 val, bool big_endian) {
+	big_endian? r_write_be16 (dest, val): r_write_le16 (dest, val);
+}
+
+static inline void r_write_ble24(void *dest, ut32 val, bool big_endian) {
+	big_endian? r_write_be24 (dest, val): r_write_le24 (dest, val);
+}
+
+ succeeded in 0ms:
+build/binr/radare2/radare2
+build/binr/rahash2/rahash2
+build/binr/rapatch2/rapatch2
+build/binr/rax2/rax2
+build/binr/rabin2/rabin2
+build/binr/r2r/r2r
+build/binr/rasign2/rasign2
+build/binr/r2pm/r2pm
+build/binr/ravc2/ravc2
+build/binr/rasm2/rasm2
+build/binr/ragg2/ragg2
+build/binr/rarun2/rarun2
+build/binr/r2agent/r2agent
+build/binr/radiff2/radiff2
+build/binr/rafind2/rafind2
+build/libr/arch/libr_arch.so.6.0.0
+build/libr/magic/libr_magic.so.6.0.0
+build/libr/lang/libr_lang.so.6.0.0
+build/libr/socket/libr_socket.so.6.0.0
+build/libr/cons/libr_cons.so.6.0.0
+build/libr/search/libr_search.so.6.0.0
+build/libr/bp/libr_bp.so.6.0.0
+build/libr/debug/libr_debug.so.6.0.0
+build/libr/bin/libr_bin.so.6.0.0
+build/libr/fs/libr_fs.so.6.0.0
+build/libr/reg/libr_reg.so.6.0.0
+build/libr/syscall/libr_syscall.so.6.0.0
+build/libr/asm/libr_asm.so.6.0.0
+build/libr/core/libr_core.so.6.0.0
+build/libr/flag/libr_flag.so.6.0.0
+build/libr/esil/libr_esil.so.6.0.0
+build/libr/util/libr_util.so.6.0.0
+build/libr/muta/libr_muta.so.6.0.0
+build/libr/config/libr_config.so.6.0.0
+build/libr/anal/libr_anal.so.6.0.0
+build/libr/egg/libr_egg.so.6.0.0
+build/libr/main/libr_main.so.6.0.0
+build/libr/io/libr_io.so.6.0.0
+build/libsdb.so.2.1.0
+build/r2sdb
+build/meson-private/sanitycheckc.exe
+build/meson-private/__CMake_compiler_info__/CMakeFiles/3.28.3/CMakeDetermineCompilerABI_C.bin
+build/meson-private/__CMake_compiler_info__/CMakeFiles/3.28.3/CompilerIdC/a.out
+build/subprojects/sdb/sdb
+build/subprojects/sdb/libsdb.so.2.1.0
+
+exec
+/bin/bash -lc 'test -f build/compile_commands.json && rg -n "sanitize|fsanitize|r_endian|r_types" build/compile_commands.json | head -80 || true' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+4:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_adler32.c.o -MF shlr/zip/libr2zlib.a.p/zlib_adler32.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_adler32.c.o -c ../shlr/zip/zlib/adler32.c",
+10:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_compress.c.o -MF shlr/zip/libr2zlib.a.p/zlib_compress.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_compress.c.o -c ../shlr/zip/zlib/compress.c",
+16:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_crc32.c.o -MF shlr/zip/libr2zlib.a.p/zlib_crc32.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_crc32.c.o -c ../shlr/zip/zlib/crc32.c",
+22:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_deflate.c.o -MF shlr/zip/libr2zlib.a.p/zlib_deflate.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_deflate.c.o -c ../shlr/zip/zlib/deflate.c",
+28:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_gzclose.c.o -MF shlr/zip/libr2zlib.a.p/zlib_gzclose.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_gzclose.c.o -c ../shlr/zip/zlib/gzclose.c",
+34:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_gzlib.c.o -MF shlr/zip/libr2zlib.a.p/zlib_gzlib.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_gzlib.c.o -c ../shlr/zip/zlib/gzlib.c",
+40:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_gzread.c.o -MF shlr/zip/libr2zlib.a.p/zlib_gzread.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_gzread.c.o -c ../shlr/zip/zlib/gzread.c",
+46:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_gzwrite.c.o -MF shlr/zip/libr2zlib.a.p/zlib_gzwrite.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_gzwrite.c.o -c ../shlr/zip/zlib/gzwrite.c",
+52:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_infback.c.o -MF shlr/zip/libr2zlib.a.p/zlib_infback.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_infback.c.o -c ../shlr/zip/zlib/infback.c",
+58:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_inffast.c.o -MF shlr/zip/libr2zlib.a.p/zlib_inffast.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_inffast.c.o -c ../shlr/zip/zlib/inffast.c",
+64:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_inflate.c.o -MF shlr/zip/libr2zlib.a.p/zlib_inflate.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_inflate.c.o -c ../shlr/zip/zlib/inflate.c",
+70:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_inftrees.c.o -MF shlr/zip/libr2zlib.a.p/zlib_inftrees.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_inftrees.c.o -c ../shlr/zip/zlib/inftrees.c",
+76:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_trees.c.o -MF shlr/zip/libr2zlib.a.p/zlib_trees.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_trees.c.o -c ../shlr/zip/zlib/trees.c",
+82:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_uncompr.c.o -MF shlr/zip/libr2zlib.a.p/zlib_uncompr.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_uncompr.c.o -c ../shlr/zip/zlib/uncompr.c",
+88:    "command": "clang -Ishlr/zip/libr2zlib.a.p -I. -I.. -I../libr/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zlib.a.p/zlib_zutil.c.o -MF shlr/zip/libr2zlib.a.p/zlib_zutil.c.o.d -o shlr/zip/libr2zlib.a.p/zlib_zutil.c.o -c ../shlr/zip/zlib/zutil.c",
+94:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_add.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_add.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_add.c.o -c ../shlr/zip/zip/zip_add.c",
+100:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_add_dir.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_add_dir.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_add_dir.c.o -c ../shlr/zip/zip/zip_add_dir.c",
+106:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_add_entry.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_add_entry.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_add_entry.c.o -c ../shlr/zip/zip/zip_add_entry.c",
+112:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_algorithm_deflate.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_algorithm_deflate.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_algorithm_deflate.c.o -c ../shlr/zip/zip/zip_algorithm_deflate.c",
+118:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_buffer.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_buffer.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_buffer.c.o -c ../shlr/zip/zip/zip_buffer.c",
+124:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_close.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_close.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_close.c.o -c ../shlr/zip/zip/zip_close.c",
+130:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_delete.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_delete.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_delete.c.o -c ../shlr/zip/zip/zip_delete.c",
+136:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_dir_add.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_dir_add.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_dir_add.c.o -c ../shlr/zip/zip/zip_dir_add.c",
+142:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_dirent.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_dirent.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_dirent.c.o -c ../shlr/zip/zip/zip_dirent.c",
+148:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_discard.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_discard.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_discard.c.o -c ../shlr/zip/zip/zip_discard.c",
+154:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_entry.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_entry.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_entry.c.o -c ../shlr/zip/zip/zip_entry.c",
+160:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_err_str.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_err_str.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_err_str.c.o -c ../shlr/zip/zip/zip_err_str.c",
+166:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_error.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_error.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_error.c.o -c ../shlr/zip/zip/zip_error.c",
+172:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_error_clear.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_error_clear.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_error_clear.c.o -c ../shlr/zip/zip/zip_error_clear.c",
+178:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_error_get.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_error_get.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_error_get.c.o -c ../shlr/zip/zip/zip_error_get.c",
+184:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_error_get_sys_type.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_error_get_sys_type.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_error_get_sys_type.c.o -c ../shlr/zip/zip/zip_error_get_sys_type.c",
+190:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_error_strerror.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_error_strerror.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_error_strerror.c.o -c ../shlr/zip/zip/zip_error_strerror.c",
+196:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_error_to_str.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_error_to_str.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_error_to_str.c.o -c ../shlr/zip/zip/zip_error_to_str.c",
+202:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_extra_field.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_extra_field.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_extra_field.c.o -c ../shlr/zip/zip/zip_extra_field.c",
+208:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_extra_field_api.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_extra_field_api.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_extra_field_api.c.o -c ../shlr/zip/zip/zip_extra_field_api.c",
+214:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_fclose.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_fclose.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_fclose.c.o -c ../shlr/zip/zip/zip_fclose.c",
+220:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_fdopen.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_fdopen.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_fdopen.c.o -c ../shlr/zip/zip/zip_fdopen.c",
+226:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_add.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_add.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_add.c.o -c ../shlr/zip/zip/zip_file_add.c",
+232:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_error_clear.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_error_clear.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_error_clear.c.o -c ../shlr/zip/zip/zip_file_error_clear.c",
+238:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_error_get.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_error_get.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_error_get.c.o -c ../shlr/zip/zip/zip_file_error_get.c",
+244:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_get_comment.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_get_comment.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_get_comment.c.o -c ../shlr/zip/zip/zip_file_get_comment.c",
+250:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_get_external_attributes.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_get_external_attributes.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_get_external_attributes.c.o -c ../shlr/zip/zip/zip_file_get_external_attributes.c",
+256:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_get_offset.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_get_offset.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_get_offset.c.o -c ../shlr/zip/zip/zip_file_get_offset.c",
+262:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_rename.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_rename.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_rename.c.o -c ../shlr/zip/zip/zip_file_rename.c",
+268:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_replace.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_replace.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_replace.c.o -c ../shlr/zip/zip/zip_file_replace.c",
+274:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_set_comment.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_set_comment.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_set_comment.c.o -c ../shlr/zip/zip/zip_file_set_comment.c",
+280:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_set_external_attributes.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_set_external_attributes.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_set_external_attributes.c.o -c ../shlr/zip/zip/zip_file_set_external_attributes.c",
+286:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_set_mtime.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_set_mtime.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_set_mtime.c.o -c ../shlr/zip/zip/zip_file_set_mtime.c",
+292:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_file_strerror.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_file_strerror.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_file_strerror.c.o -c ../shlr/zip/zip/zip_file_strerror.c",
+298:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_filerange_crc.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_filerange_crc.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_filerange_crc.c.o -c ../shlr/zip/zip/zip_filerange_crc.c",
+304:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_fopen.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_fopen.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_fopen.c.o -c ../shlr/zip/zip/zip_fopen.c",
+310:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_fopen_index.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_fopen_index.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_fopen_index.c.o -c ../shlr/zip/zip/zip_fopen_index.c",
+316:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_fopen_index_encrypted.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_fopen_index_encrypted.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_fopen_index_encrypted.c.o -c ../shlr/zip/zip/zip_fopen_index_encrypted.c",
+322:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_fread.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_fread.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_fread.c.o -c ../shlr/zip/zip/zip_fread.c",
+328:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_fseek.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_fseek.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_fseek.c.o -c ../shlr/zip/zip/zip_fseek.c",
+334:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_ftell.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_ftell.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_ftell.c.o -c ../shlr/zip/zip/zip_ftell.c",
+340:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_get_archive_comment.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_get_archive_comment.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_get_archive_comment.c.o -c ../shlr/zip/zip/zip_get_archive_comment.c",
+346:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_get_archive_flag.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_get_archive_flag.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_get_archive_flag.c.o -c ../shlr/zip/zip/zip_get_archive_flag.c",
+352:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_get_file_comment.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_get_file_comment.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_get_file_comment.c.o -c ../shlr/zip/zip/zip_get_file_comment.c",
+358:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_get_name.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_get_name.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_get_name.c.o -c ../shlr/zip/zip/zip_get_name.c",
+364:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_get_num_entries.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_get_num_entries.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_get_num_entries.c.o -c ../shlr/zip/zip/zip_get_num_entries.c",
+370:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_get_num_files.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_get_num_files.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_get_num_files.c.o -c ../shlr/zip/zip/zip_get_num_files.c",
+376:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_hash.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_hash.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_hash.c.o -c ../shlr/zip/zip/zip_hash.c",
+382:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_io_util.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_io_util.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_io_util.c.o -c ../shlr/zip/zip/zip_io_util.c",
+388:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_libzip_version.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_libzip_version.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_libzip_version.c.o -c ../shlr/zip/zip/zip_libzip_version.c",
+394:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_memdup.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_memdup.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_memdup.c.o -c ../shlr/zip/zip/zip_memdup.c",
+400:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_name_locate.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_name_locate.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_name_locate.c.o -c ../shlr/zip/zip/zip_name_locate.c",
+406:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_new.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_new.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_new.c.o -c ../shlr/zip/zip/zip_new.c",
+412:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_open.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_open.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_open.c.o -c ../shlr/zip/zip/zip_open.c",
+418:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_pkware.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_pkware.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_pkware.c.o -c ../shlr/zip/zip/zip_pkware.c",
+424:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_progress.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_progress.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_progress.c.o -c ../shlr/zip/zip/zip_progress.c",
+430:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_random_unix.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_random_unix.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_random_unix.c.o -c ../shlr/zip/zip/zip_random_unix.c",
+436:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_rename.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_rename.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_rename.c.o -c ../shlr/zip/zip/zip_rename.c",
+442:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_replace.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_replace.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_replace.c.o -c ../shlr/zip/zip/zip_replace.c",
+448:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_set_archive_comment.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_set_archive_comment.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_set_archive_comment.c.o -c ../shlr/zip/zip/zip_set_archive_comment.c",
+454:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_set_archive_flag.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_set_archive_flag.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_set_archive_flag.c.o -c ../shlr/zip/zip/zip_set_archive_flag.c",
+460:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_set_default_password.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_set_default_password.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_set_default_password.c.o -c ../shlr/zip/zip/zip_set_default_password.c",
+466:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_set_file_comment.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_set_file_comment.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_set_file_comment.c.o -c ../shlr/zip/zip/zip_set_file_comment.c",
+472:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_set_file_compression.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_set_file_compression.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_set_file_compression.c.o -c ../shlr/zip/zip/zip_set_file_compression.c",
+478:    "command": "clang -Ishlr/zip/libr2zip.a.p -I. -I.. -I../libr/include -I../shlr/zip/include -I../shlr/zip/zlib -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -O2 -g -fvisibility=hidden -fPIC -MD -MQ shlr/zip/libr2zip.a.p/zip_zip_set_name.c.o -MF shlr/zip/libr2zip.a.p/zip_zip_set_name.c.o.d -o shlr/zip/libr2zip.a.p/zip_zip_set_name.c.o -c ../shlr/zip/zip/zip_set_name.c",
+
+exec
+/bin/bash -lc "find build -maxdepth 3 -type f \\( -name 'r2' -o -name 'radare2' -o -name 'rabin2' -o -name 'rahash2' -o -name 'rasm2' \\) -perm -111 -print" in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+build/binr/radare2/radare2
+build/binr/rahash2/rahash2
+build/binr/rabin2/rabin2
+build/binr/rasm2/rasm2
+
+codex
+I found the build uses `-fsanitize=address,undefined`, which is the right family for this hypothesis. I’m adding a tiny harness in the case output directory that includes the public header and passes a null base plus nonzero offset to `r_read_at_le64`, then I’ll run it through the validator wrapper twice.
+apply patch
+patch: completed
+/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+
+codex
+The harness is in place. I’m compiling it with the same sanitizer families seen in `build/compile_commands.json`, keeping the binary under the case workspace.
+exec
+/bin/bash -lc 'mkdir -p /home/kery-qi/yf/radare2/row-validation-output/case-002/build && clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+
+codex
+Compilation succeeded. I’m running the harness through the validator wrapper now so stdout, stderr, exit code, and sanitizer classification land in `runs/`.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/radare2/row-validation-output/case-002 --cwd /home/kery-qi/yf/radare2/row-validation-output/case-002 --timeout 10 -- /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1' in /home/kery-qi/yf/radare2
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+
+ succeeded in 2448ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "applying non-zero offset 1 to null pointer",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness",
+    "1"
+  ],
+  "cwd": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "duration_seconds": 2.461955,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T16:59:04.171452+00:00",
+  "id": "case-002",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs",
+  "started_utc": "2026-06-03T16:59:01.709497+00:00",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 10.0
+}
+
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run --out /home/kery-qi/yf/radare2/row-validation-output/case-002 --cwd /home/kery-qi/yf/radare2/row-validation-output/case-002 --timeout 10 -- /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1' in /home/kery-qi/yf/radare2
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+
+ succeeded in 3448ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "applying non-zero offset 1 to null pointer",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness",
+    "1"
+  ],
+  "cwd": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "duration_seconds": 3.455509,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T16:59:21.267535+00:00",
+  "id": "case-002",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs",
+  "started_utc": "2026-06-03T16:59:17.812026+00:00",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 10.0
+}
+
+codex
+Both runs reproduced the same UBSan diagnostic. I’m pulling the exact stack/source lines and binary hashes next, then I’ll replace the report template rather than leaving any placeholders.
+exec
+/bin/bash -lc "sed -n '1,120p' /home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt" in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer
+    #0 0x5847d5f48819 in r_read_at_le64 /home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35
+    #1 0x5847d5f48819 in call_r_read_at_le64 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9
+    #2 0x5847d5f487a5 in main /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15
+    #3 0x7c76bd42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x7c76bd42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x5847d5e6f354 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness+0x2b354) (BuildId: cd456ad69335d927f5d8bbac578b270ae938efd3)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35 
+
+exec
+/bin/bash -lc 'sha256sum /home/kery-qi/yf/radare2/build/binr/radare2/radare2 /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8  /home/kery-qi/yf/radare2/build/binr/radare2/radare2
+29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce  /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness
+
+exec
+/bin/bash -lc "sed -n '1,160p' /home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt" in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer
+    #0 0x55ece69cd819 in r_read_at_le64 /home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35
+    #1 0x55ece69cd819 in call_r_read_at_le64 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9
+    #2 0x55ece69cd7a5 in main /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15
+    #3 0x72e4d8a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x72e4d8a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x55ece68f4354 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness+0x2b354) (BuildId: cd456ad69335d927f5d8bbac578b270ae938efd3)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35 
+
+exec
+/bin/bash -lc "nl -ba libr/include/r_endian.h | sed -n '214,226p'" in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+   214	}
+   215	
+   216	static inline ut64 r_read_le64(const void *src) {
+   217		ut64 val = ((ut64)(r_read_at_le32 (src, sizeof (ut32)))) <<  32;
+   218		val |= r_read_le32 (src);
+   219		return val;
+   220	}
+   221	
+   222	static inline ut64 r_read_at_le64(const void *src, size_t offset) {
+   223		const ut8 *s = ((const ut8*)src) + offset;
+   224		return r_read_le64 (s);
+   225	}
+   226	
+
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py summarize --out /home/kery-qi/yf/radare2/row-validation-output/case-002' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+/home/kery-qi/yf/radare2/row-validation-output/case-002/summary.runs.md
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+
+codex
+The sanitizer stack points directly to `libr/include/r_endian.h:223`, the suspected inline function. I’m writing the English report now with the confirmation, harness rationale, exact commands, and limitations.
+exec
+/bin/bash -lc "sed -n '1,240p' /home/kery-qi/yf/radare2/row-validation-output/case-002/reports/case.md" in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+# case-002 - sanitizer validation report
+
+## Verdict
+
+- Status: pending
+- Sanitizer evidence: pending
+- Reason: pending
+
+## Target
+
+- Repository: /home/kery-qi/yf/radare2
+- Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+- Worktree dirty at init: True
+- Binary: /home/kery-qi/yf/radare2/build
+- Binary SHA-256: None
+- Sanitizer family: 
+
+## Validation Mode
+
+- Mode: pending
+- Mode reason: pending
+- Confirming target: pending
+- Auxiliary harness used: pending
+
+## Harness Details
+
+- Harness used: pending
+- Harness necessity: pending
+- Related library: pending
+- Related library API/entrypoint: pending
+- Harness design rationale: pending
+- Harness evidence role: pending
+
+## Workspace
+
+- Output directory: /home/kery-qi/yf/radare2/row-validation-output/case-002
+- Workspace directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/workspace
+- Build directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/build
+- PoC directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs
+- Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+- Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+- Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+- Shared read-only artifacts: pending
+
+## Case
+
+- ID: case-002
+- File: libr/include/r_endian.h
+- Function: r_read_at_le64
+- Type: Null Pointer Dereference
+- Notes: 
+
+## PoC
+
+- Files: pending
+- Command: pending
+- Working directory: pending
+- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+- Timeout: pending
+
+## Evidence
+
+- Run log: pending
+- Exit code: pending
+- Sanitizer kind: pending
+- Relevant excerpt: pending
+- Relevant stack/source frames: pending
+
+## Reasoning
+
+pending
+
+## Limitations
+
+pending
+
+## Remediation Hint
+
+pending
+
+exec
+/bin/bash -lc 'cat /home/kery-qi/yf/radare2/row-validation-output/case-002/case.json' in /home/kery-qi/yf/radare2
+exec
+/bin/bash -lc 'cat /home/kery-qi/yf/radare2/row-validation-output/case-002/manifest.json' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts",
+  "build_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/build",
+  "id": "case-002",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs",
+  "record": {
+    "file": "libr/include/r_endian.h",
+    "function": "r_read_at_le64",
+    "id": "case-002",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/reports",
+  "run_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/runs",
+  "tmp_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/tmp",
+  "workspace_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-002/workspace"
+}
+
+ succeeded in 0ms:
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "binary_sha256": null,
+  "created_utc": "2026-06-03T16:57:27.737027+00:00",
+  "record_source": "",
+  "record_source_type": "record_json",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "repo_dirty": true
+}
+
+exec
+/bin/bash -lc 'cat /home/kery-qi/yf/radare2/row-validation-output/case-002/summary.runs.md' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+# Sanitizer Validation Run Summary
+
+- Repository: /home/kery-qi/yf/radare2
+- Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+- Binary: /home/kery-qi/yf/radare2/build
+- Binary SHA-256: None
+- Case: case-002
+- File: libr/include/r_endian.h
+- Function: r_read_at_le64
+- Type: Null Pointer Dereference
+- Runs: 2
+- Sanitizer detected: UBSan
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+
+codex
+One detail: the provided “binary” is a build directory, not one executable, so I’m recording that explicitly and including the SHA-256 for the representative built `radare2` executable and for the confirming harness binary.
+apply patch
+patch: completed
+/home/kery-qi/yf/radare2/row-validation-output/case-002/reports/case.md
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+
+codex
+The English report is filled in with a confirmed verdict and no pending placeholders. I’m running the completion checker now before generating the Chinese summary.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py --out /home/kery-qi/yf/radare2/row-validation-output/case-002' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+Completion check: PASS
+Case: case-002
+Status: confirmed
+Validation mode: library-harness
+Runs: 2
+
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+
+codex
+The first completion gate passed. I’m generating `summary.zh.md` from the completed case report and then I’ll run the final gate with the Chinese-report requirement.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/generate_zh_report.py --out /home/kery-qi/yf/radare2/row-validation-output/case-002' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+/home/kery-qi/yf/radare2/row-validation-output/case-002/summary.zh.md
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+
+codex
+`summary.zh.md` has been generated. I’m doing the final required check now; this should also leave the orchestrator-facing `result.json`.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py --out /home/kery-qi/yf/radare2/row-validation-output/case-002 --require-zh-report' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+Completion check: PASS
+Case: case-002
+Status: confirmed
+Validation mode: library-harness
+Runs: 2
+
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+
+exec
+/bin/bash -lc 'cat /home/kery-qi/yf/radare2/row-validation-output/case-002/result.json' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/include/r_endian.h",
+  "function": "r_read_at_le64",
+  "harness": {
+    "harness_design_rationale": "the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.",
+    "harness_evidence_role": "confirming evidence for this library-harness validation mode.",
+    "harness_necessity": "the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.",
+    "harness_used": "yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`",
+    "related_library": "radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.",
+    "related_library_entrypoint": "`r_read_at_le64(const void *src, size_t offset)`"
+  },
+  "id": "case-002",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-002/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-002/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-002/summary.zh.md"
+}
+
+exec
+/bin/bash -lc "sed -n '1,220p' /home/kery-qi/yf/radare2/row-validation-output/case-002/summary.zh.md" in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+# Sanitizer 漏洞验证报告
+
+- 生成时间: 2026-06-03 17:01:20 UTC
+- 输出目录: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
+
+## 验证结论
+
+- 结论: **成功验证**
+- 状态: `成功验证`
+- 验证模式: `library-harness`
+- Sanitizer 证据: UBSan: applying non-zero offset 1 to null pointer
+- 运行次数: 2
+- 原因: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+
+## 目标信息
+
+- 仓库: `/home/kery-qi/yf/radare2`
+- Commit: `a2bb4f058c410f9ef988f9ce13b37303b9d739e8`
+- 初始化时工作区有未提交变更: `True`
+- Sanitizer 二进制: `/home/kery-qi/yf/radare2/build`
+- 二进制 SHA-256: `None`
+- 记录来源: ``
+- 记录来源类型: `record_json`
+
+## Case 信息
+
+- ID: `case-002`
+- 文件: `libr/include/r_endian.h`
+- 函数: `r_read_at_le64`
+- 类型: `Null Pointer Dereference`
+- 说明: 无
+
+## Harness 说明
+
+- 是否使用自编 harness: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
+- 为什么必须使用 harness: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
+- 关联 lib/library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
+- 关联 API/入口点: `r_read_at_le64(const void *src, size_t offset)`
+- 为什么这样写 harness: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
+- Harness 证据角色: confirming evidence for this library-harness validation mode.
+
+## 运行与证据
+
+| 序号 | Exit code | Sanitizer | stdout | stderr | run JSON |
+| ---: | ---: | --- | --- | --- | --- |
+| 1 | -6 | UBSan | [stdout](runs/20260603T165901Z.stdout.txt) | [stderr](runs/20260603T165901Z.stderr.txt) | [json](runs/20260603T165901Z.run.json) |
+| 2 | -6 | UBSan | [stdout](runs/20260603T165917Z.stdout.txt) | [stderr](runs/20260603T165917Z.stderr.txt) | [json](runs/20260603T165917Z.run.json) |
+
+## 报告链接
+
+- 英文详细报告: [reports/case.md](reports/case.md)
+- 机器可读结果: [result.json](result.json)
+
+## 状态说明
+
+- `成功验证` 表示 PoC 触发了 sanitizer 诊断，并且证据能关联到目标文件、目标函数或直接调用链。
+- `未成功验证` 表示没有得到可确认该 case 的 sanitizer 证据。
+- `证据不明确` 表示 sanitizer 触发点与该 case 的关系不足以确认。
+- `已跳过` 表示该 case 不适合当前 sanitizer 验证或缺少必要 instrumentation。
+- `阻塞` 表示环境、构建、输入格式或依赖问题阻止了验证。
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+
+codex
+The final gate passed and `result.json` is present. I noticed the generated Chinese summary inherited a few English explanatory fields from the English report, so I’m tightening those Chinese sections and then rerunning the final gate.
+apply patch
+patch: completed
+/home/kery-qi/yf/radare2/row-validation-output/case-002/summary.zh.md
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+diff --git a/row-validation-output/case-002/summary.zh.md b/row-validation-output/case-002/summary.zh.md
+index 34d7b7609c0f6fb74e6952065adf10d903273a2d..c6559f3e9e7a2f9704599bca9ac32d2944b08772
+--- a/row-validation-output/case-002/summary.zh.md
++++ b/row-validation-output/case-002/summary.zh.md
+@@ -10,7 +10,7 @@
+ - 验证模式: `library-harness`
+ - Sanitizer 证据: UBSan: applying non-zero offset 1 to null pointer
+ - 运行次数: 2
+-- 原因: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
++- 原因: 将空基址指针和非零偏移传入目标 helper 后，执行到 `r_read_at_le64` 内部的指针运算，UBSan 稳定报告 `applying non-zero offset 1 to null pointer`。
+ 
+ ## 目标信息
+ 
+@@ -18,7 +18,7 @@
+ - Commit: `a2bb4f058c410f9ef988f9ce13b37303b9d739e8`
+ - 初始化时工作区有未提交变更: `True`
+ - Sanitizer 二进制: `/home/kery-qi/yf/radare2/build`
+-- 二进制 SHA-256: `None`
++- 二进制 SHA-256: 提供的目标是 build 目录，目录本身无 SHA-256；代表性可执行文件 `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` 的 SHA-256 为 `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`。
+ - 记录来源: ``
+ - 记录来源类型: `record_json`
+ 
+@@ -33,11 +33,11 @@
+ ## Harness 说明
+ 
+ - 是否使用自编 harness: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
+-- 为什么必须使用 harness: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
+-- 关联 lib/library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- 为什么必须使用 harness: 目标函数是公开头文件中的 `static inline` helper，需要一个很小的调用者在 UBSan 下实例化并插桩这段内联代码。
++- 关联 lib/library: radare2 的公开 include/library API，具体为 libr 组件使用的 `libr/include/r_endian.h`。
+ - 关联 API/入口点: `r_read_at_le64(const void *src, size_t offset)`
+-- 为什么这样写 harness: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
+-- Harness 证据角色: confirming evidence for this library-harness validation mode.
++- 为什么这样写 harness: harness 通过 noinline 包装函数调用 `r_read_at_le64(NULL, 1)`。偏移值 `1` 保持输入最小，同时强制表达式 `((const ut8*)src) + offset` 在空基址上执行。
++- Harness 证据角色: 该 harness 是本次 `library-harness` 验证模式下的确认性证据。
+ 
+ ## 运行与证据
+ 
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+diff --git a/row-validation-output/case-002/summary.zh.md b/row-validation-output/case-002/summary.zh.md
+index 34d7b7609c0f6fb74e6952065adf10d903273a2d..c6559f3e9e7a2f9704599bca9ac32d2944b08772
+--- a/row-validation-output/case-002/summary.zh.md
++++ b/row-validation-output/case-002/summary.zh.md
+@@ -10,7 +10,7 @@
+ - 验证模式: `library-harness`
+ - Sanitizer 证据: UBSan: applying non-zero offset 1 to null pointer
+ - 运行次数: 2
+-- 原因: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
++- 原因: 将空基址指针和非零偏移传入目标 helper 后，执行到 `r_read_at_le64` 内部的指针运算，UBSan 稳定报告 `applying non-zero offset 1 to null pointer`。
+ 
+ ## 目标信息
+ 
+@@ -18,7 +18,7 @@
+ - Commit: `a2bb4f058c410f9ef988f9ce13b37303b9d739e8`
+ - 初始化时工作区有未提交变更: `True`
+ - Sanitizer 二进制: `/home/kery-qi/yf/radare2/build`
+-- 二进制 SHA-256: `None`
++- 二进制 SHA-256: 提供的目标是 build 目录，目录本身无 SHA-256；代表性可执行文件 `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` 的 SHA-256 为 `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`。
+ - 记录来源: ``
+ - 记录来源类型: `record_json`
+ 
+@@ -33,11 +33,11 @@
+ ## Harness 说明
+ 
+ - 是否使用自编 harness: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
+-- 为什么必须使用 harness: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
+-- 关联 lib/library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- 为什么必须使用 harness: 目标函数是公开头文件中的 `static inline` helper，需要一个很小的调用者在 UBSan 下实例化并插桩这段内联代码。
++- 关联 lib/library: radare2 的公开 include/library API，具体为 libr 组件使用的 `libr/include/r_endian.h`。
+ - 关联 API/入口点: `r_read_at_le64(const void *src, size_t offset)`
+-- 为什么这样写 harness: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
+-- Harness 证据角色: confirming evidence for this library-harness validation mode.
++- 为什么这样写 harness: harness 通过 noinline 包装函数调用 `r_read_at_le64(NULL, 1)`。偏移值 `1` 保持输入最小，同时强制表达式 `((const ut8*)src) + offset` 在空基址上执行。
++- Harness 证据角色: 该 harness 是本次 `library-harness` 验证模式下的确认性证据。
+ 
+ ## 运行与证据
+ 
+
+codex
+The Chinese summary now carries the harness rationale in Chinese and records the usable executable hash. I’m rerunning the final gate once more to make sure the edited artifacts still satisfy the contract.
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py --out /home/kery-qi/yf/radare2/row-validation-output/case-002 --require-zh-report && cat /home/kery-qi/yf/radare2/row-validation-output/case-002/result.json' in /home/kery-qi/yf/radare2
+ succeeded in 0ms:
+Completion check: PASS
+Case: case-002
+Status: confirmed
+Validation mode: library-harness
+Runs: 2
+
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/include/r_endian.h",
+  "function": "r_read_at_le64",
+  "harness": {
+    "harness_design_rationale": "the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.",
+    "harness_evidence_role": "confirming evidence for this library-harness validation mode.",
+    "harness_necessity": "the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.",
+    "harness_used": "yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`",
+    "related_library": "radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.",
+    "related_library_entrypoint": "`r_read_at_le64(const void *src, size_t offset)`"
+  },
+  "id": "case-002",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-002",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-002/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-002/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-002/summary.zh.md"
+}
+
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+diff --git a/row-validation-output/case-002/summary.zh.md b/row-validation-output/case-002/summary.zh.md
+index 34d7b7609c0f6fb74e6952065adf10d903273a2d..c6559f3e9e7a2f9704599bca9ac32d2944b08772
+--- a/row-validation-output/case-002/summary.zh.md
++++ b/row-validation-output/case-002/summary.zh.md
+@@ -10,7 +10,7 @@
+ - 验证模式: `library-harness`
+ - Sanitizer 证据: UBSan: applying non-zero offset 1 to null pointer
+ - 运行次数: 2
+-- 原因: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
++- 原因: 将空基址指针和非零偏移传入目标 helper 后，执行到 `r_read_at_le64` 内部的指针运算，UBSan 稳定报告 `applying non-zero offset 1 to null pointer`。
+ 
+ ## 目标信息
+ 
+@@ -18,7 +18,7 @@
+ - Commit: `a2bb4f058c410f9ef988f9ce13b37303b9d739e8`
+ - 初始化时工作区有未提交变更: `True`
+ - Sanitizer 二进制: `/home/kery-qi/yf/radare2/build`
+-- 二进制 SHA-256: `None`
++- 二进制 SHA-256: 提供的目标是 build 目录，目录本身无 SHA-256；代表性可执行文件 `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` 的 SHA-256 为 `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`。
+ - 记录来源: ``
+ - 记录来源类型: `record_json`
+ 
+@@ -33,11 +33,11 @@
+ ## Harness 说明
+ 
+ - 是否使用自编 harness: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
+-- 为什么必须使用 harness: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
+-- 关联 lib/library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- 为什么必须使用 harness: 目标函数是公开头文件中的 `static inline` helper，需要一个很小的调用者在 UBSan 下实例化并插桩这段内联代码。
++- 关联 lib/library: radare2 的公开 include/library API，具体为 libr 组件使用的 `libr/include/r_endian.h`。
+ - 关联 API/入口点: `r_read_at_le64(const void *src, size_t offset)`
+-- 为什么这样写 harness: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
+-- Harness 证据角色: confirming evidence for this library-harness validation mode.
++- 为什么这样写 harness: harness 通过 noinline 包装函数调用 `r_read_at_le64(NULL, 1)`。偏移值 `1` 保持输入最小，同时强制表达式 `((const ut8*)src) + offset` 在空基址上执行。
++- Harness 证据角色: 该 harness 是本次 `library-harness` 验证模式下的确认性证据。
+ 
+ ## 运行与证据
+ 
+
+codex
+Verdict: `confirmed`.
+
+UBSan reproduced the null-pointer undefined behavior twice in `r_read_at_le64` at `libr/include/r_endian.h:223` using `library-harness` validation. The final completion gate passed with the Chinese report required.
+
+Result JSON: `/home/kery-qi/yf/radare2/row-validation-output/case-002/result.json`
+diff --git a/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e15146fd921a687b2a4e749e627eb2b9823242
+--- /dev/null
++++ b/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c
+@@ -0,0 +1,17 @@
++#include <stdio.h>
++#include <stdlib.h>
++
++#include "r_endian.h"
++
++__attribute__((noinline))
++static ut64 call_r_read_at_le64(const void *src, size_t offset) {
++	return r_read_at_le64 (src, offset);
++}
++
++int main(int argc, char **argv) {
++	size_t offset = argc > 1 ? strtoull (argv[1], NULL, 0) : 1;
++	const void *src = NULL;
++	ut64 value = call_r_read_at_le64 (src, offset);
++	printf ("value=%" PFMT64x "\n", value);
++	return 0;
++}
+diff --git a/row-validation-output/case-002/reports/case.md b/row-validation-output/case-002/reports/case.md
+index e1ccb6b92fc15f596ed44cebd105cd6b93ecf826..213adde0645e85af0807bc1f4e2d9b8c5c33d17f
+--- a/row-validation-output/case-002/reports/case.md
++++ b/row-validation-output/case-002/reports/case.md
+@@ -2,9 +2,9 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan reports undefined behavior in `r_read_at_le64` at `libr/include/r_endian.h:223`.
++- Reason: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
+ 
+ ## Target
+ 
+@@ -12,24 +12,24 @@
+ - Commit: a2bb4f058c410f9ef988f9ce13b37303b9d739e8
+ - Worktree dirty at init: True
+ - Binary: /home/kery-qi/yf/radare2/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary SHA-256: N/A for the provided build directory. Representative executable `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` SHA-256: `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`. Confirming harness SHA-256: `29d735a99dadb92ba7c8afd9ca1b85a1132b6032cb0bd6115cd09e0d96b007ce`.
++- Sanitizer family: AddressSanitizer and UndefinedBehaviorSanitizer. The build compile database contains `-fsanitize=address,undefined`; the confirming diagnostic is UBSan.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: library-harness
++- Mode reason: `r_read_at_le64` is a public `static inline` helper in `libr/include/r_endian.h`. It is header/library API code, not a standalone executable input parser with a stable CLI surface for this single helper.
++- Confirming target: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Auxiliary harness used: no. The harness is the confirming target for this library/header API case.
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++- Harness necessity: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
++- Related library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- Related library API/entrypoint: `r_read_at_le64(const void *src, size_t offset)`
++- Harness design rationale: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
++- Harness evidence role: confirming evidence for this library-harness validation mode.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/inputs
+ - Run directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/runs
+ - Artifact directory: /home/kery-qi/yf/radare2/row-validation-output/case-002/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: source checkout `/home/kery-qi/yf/radare2`; sanitized build directory `/home/kery-qi/yf/radare2/build`.
+ 
+ ## Case
+ 
+@@ -48,32 +48,43 @@
+ - File: libr/include/r_endian.h
+ - Function: r_read_at_le64
+ - Type: Null Pointer Dereference
+-- Notes: 
++- Notes: CSV row 2 from `/home/kery-qi/yf/radare2/radare2.csv`.
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
+-- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Files:
++  - Harness source: `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
++  - Harness binary: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Build command: `clang -I/home/kery-qi/yf/radare2/libr/include -I/home/kery-qi/yf/radare2/build -fdiagnostics-color=always -fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 /home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c -o /home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness`
++- Run command: `/home/kery-qi/yf/radare2/row-validation-output/case-002/build/r_read_at_le64_null_harness 1`
++- Working directory: `/home/kery-qi/yf/radare2/row-validation-output/case-002`
++- Environment: `ASAN_OPTIONS=abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1`; `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`; other sanitizer defaults captured in run JSON.
++- Timeout: 10 seconds
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run logs:
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165901Z.stderr.txt`
++  - `/home/kery-qi/yf/radare2/row-validation-output/case-002/runs/20260603T165917Z.stderr.txt`
++- Exit code: `-6` for both confirming runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35: runtime error: applying non-zero offset 1 to null pointer`
++- Relevant stack/source frames:
++  - `r_read_at_le64` at `/home/kery-qi/yf/radare2/libr/include/r_endian.h:223:35`
++  - `call_r_read_at_le64` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:8:9`
++  - `main` at `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c:14:15`
++- Source link: `/home/kery-qi/yf/radare2/libr/include/r_endian.h:222` defines `r_read_at_le64`; line 223 computes `((const ut8*)src) + offset`.
+ 
+ ## Reasoning
+ 
+-pending
++The case is confirmed. `r_read_at_le64` does not check `src` before computing `((const ut8*)src) + offset`. With `src == NULL` and `offset == 1`, UBSan reports null-pointer undefined behavior exactly at the suspected function and source line. The report reproduced twice with the same sanitizer finding and stack shape. Although the CSV type says "Null Pointer Dereference", the sanitizer stops at the earlier null-pointer arithmetic that leads into the later read path; this is the concrete sanitizer-captured null-pointer defect in the suspected helper.
+ 
+ ## Limitations
+ 
+-pending
++- The provided binary argument is a build directory, so there is no single SHA-256 for `/home/kery-qi/yf/radare2/build`; hashes for a representative built executable and the confirming harness are recorded above.
++- This validates the public inline helper as library/header API code, not a particular radare2 CLI workflow.
++- The observed sanitizer is UBSan null-pointer arithmetic, not an ASan null load, because UBSan halts before the later read occurs.
+ 
+ ## Remediation Hint
+ 
+-pending
++Add a null check in `r_read_at_le64` before pointer arithmetic, matching the defensive pattern used by nearby `r_read_at_le16` and `r_read_at_le32`, for example returning `UT64_MAX` when `src` is null.
+diff --git a/row-validation-output/case-002/summary.zh.md b/row-validation-output/case-002/summary.zh.md
+index 34d7b7609c0f6fb74e6952065adf10d903273a2d..c6559f3e9e7a2f9704599bca9ac32d2944b08772
+--- a/row-validation-output/case-002/summary.zh.md
++++ b/row-validation-output/case-002/summary.zh.md
+@@ -10,7 +10,7 @@
+ - 验证模式: `library-harness`
+ - Sanitizer 证据: UBSan: applying non-zero offset 1 to null pointer
+ - 运行次数: 2
+-- 原因: Passing a null base pointer with a nonzero offset reaches the suspected helper and UBSan deterministically reports `applying non-zero offset 1 to null pointer` at the pointer arithmetic inside the function.
++- 原因: 将空基址指针和非零偏移传入目标 helper 后，执行到 `r_read_at_le64` 内部的指针运算，UBSan 稳定报告 `applying non-zero offset 1 to null pointer`。
+ 
+ ## 目标信息
+ 
+@@ -18,7 +18,7 @@
+ - Commit: `a2bb4f058c410f9ef988f9ce13b37303b9d739e8`
+ - 初始化时工作区有未提交变更: `True`
+ - Sanitizer 二进制: `/home/kery-qi/yf/radare2/build`
+-- 二进制 SHA-256: `None`
++- 二进制 SHA-256: 提供的目标是 build 目录，目录本身无 SHA-256；代表性可执行文件 `/home/kery-qi/yf/radare2/build/binr/radare2/radare2` 的 SHA-256 为 `ce482e32c0a23332736d0ade364e396bc5604d2f2967ac3ea5d811205bd6c7d8`。
+ - 记录来源: ``
+ - 记录来源类型: `record_json`
+ 
+@@ -33,11 +33,11 @@
+ ## Harness 说明
+ 
+ - 是否使用自编 harness: yes, `/home/kery-qi/yf/radare2/row-validation-output/case-002/pocs/r_read_at_le64_null_harness.c`
+-- 为什么必须使用 harness: the suspected function is an inline public helper. A small caller is required to instantiate and instrument the inline code under UBSan.
+-- 关联 lib/library: radare2 public include/library API, specifically `libr/include/r_endian.h` as consumed by libr components.
++- 为什么必须使用 harness: 目标函数是公开头文件中的 `static inline` helper，需要一个很小的调用者在 UBSan 下实例化并插桩这段内联代码。
++- 关联 lib/library: radare2 的公开 include/library API，具体为 libr 组件使用的 `libr/include/r_endian.h`。
+ - 关联 API/入口点: `r_read_at_le64(const void *src, size_t offset)`
+-- 为什么这样写 harness: the harness calls `r_read_at_le64(NULL, 1)` through a noinline wrapper. Offset `1` keeps the input minimal while forcing the exact pointer arithmetic expression `((const ut8*)src) + offset` to operate on a null base.
+-- Harness 证据角色: confirming evidence for this library-harness validation mode.
++- 为什么这样写 harness: harness 通过 noinline 包装函数调用 `r_read_at_le64(NULL, 1)`。偏移值 `1` 保持输入最小，同时强制表达式 `((const ut8*)src) + offset` 在空基址上执行。
++- Harness 证据角色: 该 harness 是本次 `library-harness` 验证模式下的确认性证据。
+ 
+ ## 运行与证据
+ 
+
+tokens used
+102,751

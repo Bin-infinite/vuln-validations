@@ -1,0 +1,52 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-028/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "ASan",
+        "sanitizer": "ASan"
+      },
+      {
+        "detail": "call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "detected memory leaks",
+        "sanitizer": "LSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "ASan",
+      "UBSan",
+      "LSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/imagemagick/row-validation-output/case-028/pocs/run_poc.sh"
+  ],
+  "cwd": "/home/kery-qi/yf/imagemagick/row-validation-output/case-028",
+  "duration_seconds": 3.850654,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=1:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=1",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 1,
+  "finished_utc": "2026-06-03T12:36:58.362745+00:00",
+  "id": "case-028",
+  "input_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-028/inputs",
+  "output_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-028",
+  "poc_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-028/pocs",
+  "started_utc": "2026-06-03T12:36:54.512091+00:00",
+  "stderr": "/home/kery-qi/yf/imagemagick/row-validation-output/case-028/runs/20260603T123654Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/imagemagick/row-validation-output/case-028/runs/20260603T123654Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 30.0
+}

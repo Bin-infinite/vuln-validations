@@ -1,0 +1,25 @@
+
+=================================================================
+==1716098==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 512 byte(s) in 1 object(s) allocated from:
+    #0 0x648b8b5a6213 in malloc (/tmp/gpac-latest-wt/bin/gcc/gpac+0xed213) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+    #1 0x70a2adaf4850 in gf_bs_new /tmp/gpac-latest-wt/src/utils/bitstream.c:164:29
+    #2 0x70a2ae166186 in MergeTrack /tmp/gpac-latest-wt/src/isomedia/track.c:645:10
+    #3 0x70a2ae03c189 in MergeFragment /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:91:7
+    #4 0x70a2ae041516 in gf_isom_parse_movie_boxes_internal /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:788:9
+    #5 0x70a2ae03de49 in gf_isom_parse_movie_boxes /tmp/gpac-latest-wt/src/isomedia/isom_intern.c:951:6
+    #6 0x70a2ae04b395 in gf_isom_open_progressive_ex /tmp/gpac-latest-wt/src/isomedia/isom_read.c:479:7
+    #7 0x70a2ae04ca9c in gf_isom_open_progressive /tmp/gpac-latest-wt/src/isomedia/isom_read.c:505:9
+    #8 0x70a2aeaa6746 in isoffin_setup /tmp/gpac-latest-wt/src/filters/isoffin_read.c:138:6
+    #9 0x70a2aeaa437a in isoffin_configure_pid /tmp/gpac-latest-wt/src/filters/isoffin_read.c:522:9
+    #10 0x70a2ae7ab909 in gf_filter_pid_configure /tmp/gpac-latest-wt/src/filter_core/filter_pid.c:977:6
+    #11 0x70a2ae7cf8eb in gf_filter_pid_connect_task /tmp/gpac-latest-wt/src/filter_core/filter_pid.c:1417:3
+    #12 0x70a2ae822344 in gf_fs_thread_proc /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2418:3
+    #13 0x70a2ae81ff34 in gf_fs_run /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2726:3
+    #14 0x648b8b5e917b in gpac_main /tmp/gpac-latest-wt/applications/gpac/gpac.c:1585:7
+    #15 0x70a2acc2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x70a2acc2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x648b8b50b3c4 in _start (/tmp/gpac-latest-wt/bin/gcc/gpac+0x523c4) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+
+SUMMARY: AddressSanitizer: 512 byte(s) leaked in 1 allocation(s).

@@ -1,0 +1,10 @@
+{
+  "file": "src/lib/openjp2/j2k.c",
+  "function": "opj_j2k_get_tile",
+  "id": "case-008",
+  "runs": 5,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+The executable PoC triggered UBSan signed integer overflow in `libavfilter/vf_estdif.c:356` inside `deinterlace_slice`, using the sanitizer-built `ffmpeg` executable. Final gate passed with `--require-zh-report`.
+
+Result JSON: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-012/result.json`

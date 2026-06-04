@@ -1,0 +1,8 @@
+Verdict: `confirmed`.
+
+Validated `case-022` as an executable-level PoC. The sanitizer-built `magick` executable reproduced an LSan-reported leak in `WriteMIFFImage` twice, and the final completion gate passed with Chinese report required.
+
+Artifacts:
+- `result.json`: `/home/kery-qi/yf/imagemagick/row-validation-output/case-022/result.json`
+- English report: `/home/kery-qi/yf/imagemagick/row-validation-output/case-022/reports/case.md`
+- Chinese summary: `/home/kery-qi/yf/imagemagick/row-validation-output/case-022/summary.zh.md`

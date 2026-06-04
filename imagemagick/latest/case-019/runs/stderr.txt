@@ -1,0 +1,32 @@
+faulting_acquire: returning NULL for 720 bytes
+WriteImage status=0 fail_size=720 fail_count=1
+viff_leak_harness: MemoryAllocationFailed `/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-019/tmp/harness-output.viff' @ error/viff.c/WriteVIFFImage/1151.
+
+=================================================================
+==1593090==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 4128 byte(s) in 1 object(s) allocated from:
+    #0 0x58a516643d4b in posix_memalign (/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-019/build/viff_leak_harness+0xc7d4b) (BuildId: d8749c830d3561dbde8f44033c6c838821f0801b)
+    #1 0x742d606ef404 in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:277:7
+    #2 0x742d606ef404 in AcquireAlignedMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:355:10
+    #3 0x742d606ef404 in AcquireVirtualMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:728:30
+    #4 0x742d60eee8cf in WriteVIFFImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/viff.c:1103:16
+    #5 0x742d603d1002 in WriteImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1353:16
+    #6 0x58a516681bef in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:88:10
+    #7 0x742d5f62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x742d5f62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x58a5165a8414 in _start (/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: d8749c830d3561dbde8f44033c6c838821f0801b)
+
+Indirect leak of 256 byte(s) in 1 object(s) allocated from:
+    #0 0x58a516643d4b in posix_memalign (/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-019/build/viff_leak_harness+0xc7d4b) (BuildId: d8749c830d3561dbde8f44033c6c838821f0801b)
+    #1 0x742d606eebd1 in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:277:7
+    #2 0x742d606eebd1 in AcquireAlignedMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:355:10
+    #3 0x742d606ef1f9 in AcquireVirtualMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:737:25
+    #4 0x742d60eee8cf in WriteVIFFImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/viff.c:1103:16
+    #5 0x742d603d1002 in WriteImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1353:16
+    #6 0x58a516681bef in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:88:10
+    #7 0x742d5f62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x742d5f62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x58a5165a8414 in _start (/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: d8749c830d3561dbde8f44033c6c838821f0801b)
+
+SUMMARY: AddressSanitizer: 4384 byte(s) leaked in 2 allocation(s).

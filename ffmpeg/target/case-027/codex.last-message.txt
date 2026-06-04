@@ -1,0 +1,8 @@
+Verdict: `confirmed`.
+
+The executable PoC triggered UBSan signed integer overflow in `libavfilter/vf_convolution.c::filter_3x3` in 2 captured runs. Final gate passed with `--require-zh-report`.
+
+Artifacts:
+- [reports/case.md](/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md)
+- [summary.zh.md](/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.zh.md)
+- [result.json](/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/result.json)

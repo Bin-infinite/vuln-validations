@@ -1,0 +1,50 @@
+{
+  "case_id": "case-036",
+  "codex_returncode": null,
+  "duration_seconds": 0.000229,
+  "finished_utc": "2026-06-03T17:46:58.642346+00:00",
+  "last_message": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036",
+  "prompt": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+    "complete": true,
+    "file": "MagickCore/colorspace.c",
+    "function": "TransformsRGBImage",
+    "harness": {
+      "harness_design_rationale": "not applicable",
+      "harness_evidence_role": "not applicable",
+      "harness_necessity": "not applicable",
+      "harness_used": "no",
+      "related_library": "not applicable",
+      "related_library_entrypoint": "not applicable"
+    },
+    "id": "case-036",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036",
+    "repo": "/home/kery-qi/yf/imagemagick",
+    "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+    "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036/reports/case.md",
+    "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036/result.json",
+    "run_count": 5,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Memory Leak",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036/result.json",
+  "row": {
+    "file": "MagickCore/colorspace.c",
+    "function": "TransformsRGBImage",
+    "id": "case-036",
+    "type": "Memory Leak"
+  },
+  "row_number": 36,
+  "started_utc": "2026-06-03T17:46:58.642117+00:00",
+  "status": "skipped-existing",
+  "stderr": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/imagemagick/row-validation-output/case-036/codex.stdout.txt"
+}

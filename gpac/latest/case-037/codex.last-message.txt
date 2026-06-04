@@ -1,0 +1,10 @@
+Verdict: `confirmed` (`library-harness`). UBSan reproducibly reports the integer shift UB in `av1_read_ns` at `src/media_tools/av_parsers.c:1540`.
+
+Wrote:
+- `reports/case.md`
+- `summary.zh.md`
+- `result.json`
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/tmp/gpac-latest-recheck-20260604/cases/case-037/result.json`

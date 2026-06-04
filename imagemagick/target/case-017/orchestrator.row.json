@@ -1,0 +1,10 @@
+{
+  "case_id": "case-017",
+  "row": {
+    "file": "coders/miff.c",
+    "function": "WriteMIFFImage",
+    "id": "case-017",
+    "type": "Memory Leak"
+  },
+  "row_number": 17
+}

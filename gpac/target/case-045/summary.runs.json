@@ -1,0 +1,10 @@
+{
+  "file": "src/isomedia/isom_read.c",
+  "function": "gf_isom_release_segment",
+  "id": "case-045",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Null Pointer Dereference"
+}

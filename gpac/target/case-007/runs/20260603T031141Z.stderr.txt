@@ -1,0 +1,15 @@
+[33m[CENC] VP9 mandates that blockAlign="always". Forcing value.
+[0m/home/kery-qi/yf/gpac/src/media_tools/av_parsers.c:2279:11: runtime error: member access within null pointer of type 'GF_VPConfig'
+    #0 0x742b0720bebd in gf_vp9_parse_sample /home/kery-qi/yf/gpac/src/media_tools/av_parsers.c:2279:11
+    #1 0x742b079d617b in cenc_encrypt_packet /home/kery-qi/yf/gpac/src/filters/encrypt_cenc_isma.c:1982:10
+    #2 0x742b079d1404 in cenc_process /home/kery-qi/yf/gpac/src/filters/encrypt_cenc_isma.c:2756:6
+    #3 0x742b079d1404 in cenc_enc_process /home/kery-qi/yf/gpac/src/filters/encrypt_cenc_isma.c:2792:8
+    #4 0x742b0784ee3a in gf_filter_process_task /home/kery-qi/yf/gpac/src/filter_core/filter.c:3253:7
+    #5 0x742b07822024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #6 0x742b0781fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #7 0x62e8a1d6d17b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #8 0x742b05c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #9 0x742b05c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #10 0x62e8a1c8f3c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/media_tools/av_parsers.c:2279:11 

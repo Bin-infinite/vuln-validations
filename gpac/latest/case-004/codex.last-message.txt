@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The executable PoC triggered UBSan twice via the sanitizer-built `gpac` executable, with the stack linking the null pointer use to `nhmldump_send_frame` at `src/filters/write_nhml.c:882`.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/tmp/gpac-latest-recheck-20260604/cases/case-004/result.json`

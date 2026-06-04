@@ -1,0 +1,10 @@
+Validated `case-057` only.
+
+Verdict: `confirmed`. The executable PoC triggers UBSan in `ReadPSImage` at `coders/ps.c:693` and `coders/ps.c:695` via an extreme PostScript `%%BoundingBox`.
+
+Final gate passed with `--require-zh-report`.
+
+Artifacts:
+- English report: [case.md](/home/kery-qi/yf/imagemagick/row-validation-output/case-057/reports/case.md)
+- Chinese summary: [summary.zh.md](/home/kery-qi/yf/imagemagick/row-validation-output/case-057/summary.zh.md)
+- Orchestrator result: [result.json](/home/kery-qi/yf/imagemagick/row-validation-output/case-057/result.json)

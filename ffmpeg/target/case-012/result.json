@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavfilter/vf_estdif.c",
+  "function": "deinterlace_slice",
+  "harness": {
+    "harness_design_rationale": "No self-written harness was used.",
+    "harness_evidence_role": "Not used as evidence.",
+    "harness_necessity": "No harness was needed because `ffmpeg -filter_complex ... estdif ...` reaches the target function.",
+    "harness_used": "No",
+    "related_library": "libavfilter, reached through the FFmpeg executable",
+    "related_library_entrypoint": "command-line filter graph using the `estdif` video filter"
+  },
+  "id": "case-012",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-012",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-012/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-012/result.json",
+  "run_count": 5,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-012/summary.zh.md"
+}

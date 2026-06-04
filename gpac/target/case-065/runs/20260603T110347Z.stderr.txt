@@ -1,0 +1,10 @@
+[31mCouldn't find any modules in lib path /home/kery-qi/yf/gpac/row-validation-output/case-065/build/gpac
+[0m[33mCouldn't find any modules in HOME path (app path /home/kery-qi/.gpac/modules)
+[0m/home/kery-qi/yf/gpac/src/media_tools/isom_tools.c:987:4: runtime error: store to null pointer of type 'u32' (aka 'unsigned int')
+    #0 0x5d20ae2e7b34 in gf_media_get_color_info /home/kery-qi/yf/gpac/src/media_tools/isom_tools.c:987:17
+    #1 0x5d20ae0bb59a in main /home/kery-qi/yf/gpac/row-validation-output/case-065/pocs/color_info_null_harness.c:84:13
+    #2 0x774b4f22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x774b4f22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5d20adfe1df4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-065/build/color_info_null_harness+0xaa9df4) (BuildId: 135d0309d1ee0133e539295e22d36e0b1316da89)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/media_tools/isom_tools.c:987:4 

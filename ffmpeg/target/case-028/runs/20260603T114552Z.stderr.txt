@@ -1,0 +1,9 @@
+src/libavcodec/adx_parser.c:78:58: runtime error: signed integer overflow: 119304648 * 18 cannot be represented in type 'int'
+    #0 0x630811b039cc in adx_parse /home/kery-qi/yf/ffmpeg/build/src/libavcodec/adx_parser.c:78:58
+    #1 0x630811b01a9b in main /home/kery-qi/yf/ffmpeg/row-validation-output/case-028/pocs/adx_parser_overflow_harness.c:45:16
+    #2 0x794865a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x794865a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x630811a28384 in _start (/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/build/adx_parser_overflow_harness+0x38384) (BuildId: 25c616d35a0a642787e0a948275606e66b59ad5e)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavcodec/adx_parser.c:78:58 
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/pocs/run_adx_parser_overflow.sh: line 7: 1053735 Aborted                 (core dumped) "$case_dir/build/adx_parser_overflow_harness"

@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+`rebase_bytes_v2` triggers UBSan division-by-zero at `libr/io/p/io_dsc.c:1197`, reproduced twice via a library harness. Final gate passed with Chinese report required.
+
+Result JSON: `/home/kery-qi/yf/radare2/row-validation-output/case-012/result.json`

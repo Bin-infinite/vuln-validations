@@ -1,0 +1,11 @@
+Verdict: `confirmed`.
+
+ASan reproduced a `stack-buffer-overflow` in `tests/pdf2jp2.c::main` at line 88, overflowing the fixed `offsets[32]` stack array with 33 `JPXDecode` markers.
+
+Artifacts written:
+
+- English report: [reports/case.md](/home/kery-qi/yf/openjpeg/row-validation-output/case-004/reports/case.md)
+- Chinese summary: [summary.zh.md](/home/kery-qi/yf/openjpeg/row-validation-output/case-004/summary.zh.md)
+- Orchestrator result: [result.json](/home/kery-qi/yf/openjpeg/row-validation-output/case-004/result.json)
+
+Final gate passed: `check_completion.py --out /home/kery-qi/yf/openjpeg/row-validation-output/case-004 --require-zh-report`.

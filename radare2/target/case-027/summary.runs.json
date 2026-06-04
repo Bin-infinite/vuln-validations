@@ -1,0 +1,10 @@
+{
+  "file": "libr/util/str.c",
+  "function": "r_str_append",
+  "id": "case-027",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

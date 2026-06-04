@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028/build",
+  "id": "case-028",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028/pocs",
+  "record": {
+    "file": "src/isomedia/media_odf.c",
+    "function": "Media_ParseODFrame",
+    "id": "case-028",
+    "type": "Memory Leak"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-028/workspace"
+}

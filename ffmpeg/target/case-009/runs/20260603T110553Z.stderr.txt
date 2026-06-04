@@ -1,0 +1,36 @@
+[Parsed_nullsrc_0 @ 0x510000000040] size:2x32767 rate:25/1 duration:0.100000 sar:1/1
+Input #0, lavfi, from 'nullsrc=s=2x32767:d=0.1':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p, 2x32767 [SAR 1:1 DAR 2:32767], 25 fps, 25 tbr, 25 tbn
+[out#0/null @ 0x511000000400] No explicit maps, mapping streams automatically...
+[vost#0:0/wrapped_avframe @ 0x517000000080] Created video stream from input stream 0:0
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> wrapped_avframe (native))
+[vost#0:0/wrapped_avframe @ 0x517000000080] Starting thread...
+[vf#0:0 @ 0x50e00006a0e0] Starting thread...
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Starting thread...
+[in#0/lavfi @ 0x512000000040] Starting thread...
+Press [q] to stop, [?] for help
+[in#0/lavfi @ 0x512000000040] EOF while reading input
+[in#0/lavfi @ 0x512000000040] Terminating thread with return code 0 (success)
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Decoder thread received EOF packet
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Decoder returned EOF, finishing
+[vist#0:0/wrapped_avframe @ 0x513000000900] [dec:wrapped_avframe @ 0x512000001e40] Terminating thread with return code 0 (success)
+[graph 0 input from stream 0:0 @ 0x510000008140] w:2 h:32767 pixfmt:yuv420p tb:1/25 fr:25/1 sar:1/1 csp:unknown range:unknown
+src/libavfilter/vf_v360.c:4255:42: runtime error: applying zero offset to null pointer
+    #0 0x5f57e2eeb0b4 in v360_slice /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_v360.c:4255:42
+    #1 0x5f57e216524f in default_execute /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:676:17
+    #2 0x5f57e2ea6feb in ff_filter_execute /home/kery-qi/yf/ffmpeg/build/src/libavfilter/internal.h:137:12
+    #3 0x5f57e2ea6feb in config_output /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_v360.c:4893:5
+    #4 0x5f57e215db73 in ff_filter_config_links /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:371:31
+    #5 0x5f57e2177f67 in graph_config_links /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfiltergraph.c:254:24
+    #6 0x5f57e2177f67 in avfilter_graph_config /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfiltergraph.c:1251:16
+    #7 0x5f57e1f18307 in configure_filtergraph /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:1763:16
+    #8 0x5f57e1f07aa3 in send_frame /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2673:15
+    #9 0x5f57e1f07aa3 in filter_thread /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2829:19
+    #10 0x5f57e1fbb9e6 in task_wrapper /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_sched.c:2447:11
+    #11 0x5f57e1e61b0c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #12 0x762627a9caa3 in start_thread nptl/pthread_create.c:447:8
+    #13 0x762627b29c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_v360.c:4255:42 

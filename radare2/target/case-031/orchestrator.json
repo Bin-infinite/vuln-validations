@@ -1,0 +1,50 @@
+{
+  "case_id": "case-031",
+  "codex_returncode": 0,
+  "duration_seconds": 347.331852,
+  "finished_utc": "2026-06-03T17:34:32.785545+00:00",
+  "last_message": "/home/kery-qi/yf/radare2/row-validation-output/case-031/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-031",
+  "prompt": "/home/kery-qi/yf/radare2/row-validation-output/case-031/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/radare2/build",
+    "complete": true,
+    "file": "libr/core/cmd_print.inc.c",
+    "function": "cmd_print",
+    "harness": {
+      "harness_design_rationale": "not applicable",
+      "harness_evidence_role": "not applicable",
+      "harness_necessity": "not applicable; the executable command surface can reach the vulnerable code directly.",
+      "harness_used": "no",
+      "related_library": "not applicable",
+      "related_library_entrypoint": "not applicable"
+    },
+    "id": "case-031",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/radare2/row-validation-output/case-031",
+    "repo": "/home/kery-qi/yf/radare2",
+    "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+    "report": "/home/kery-qi/yf/radare2/row-validation-output/case-031/reports/case.md",
+    "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-031/result.json",
+    "run_count": 2,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-031/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-031/result.json",
+  "row": {
+    "file": "libr/core/cmd_print.inc.c",
+    "function": "cmd_print",
+    "id": "case-031",
+    "type": "Integer Overflow"
+  },
+  "row_number": 31,
+  "started_utc": "2026-06-03T17:28:45.453693+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-031/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-031/codex.stdout.txt"
+}

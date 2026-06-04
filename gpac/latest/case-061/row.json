@@ -1,0 +1,6 @@
+{
+  "file": "src/scenegraph/svg_attributes.c",
+  "function": "svg_parse_strokedasharray",
+  "id": "case-061",
+  "type": "Null Pointer Dereference"
+}

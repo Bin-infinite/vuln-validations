@@ -1,0 +1,12 @@
+filters/restamp.c:206:10: runtime error: division by zero
+    #0 0x78dbb7cb3253 in restamp_configure_pid /tmp/gpac-latest-wt/src/filters/restamp.c
+    #1 0x78dbb77ab909 in gf_filter_pid_configure /tmp/gpac-latest-wt/src/filter_core/filter_pid.c:977:6
+    #2 0x78dbb77cf8eb in gf_filter_pid_connect_task /tmp/gpac-latest-wt/src/filter_core/filter_pid.c:1417:3
+    #3 0x78dbb7822344 in gf_fs_thread_proc /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2418:3
+    #4 0x78dbb781ff34 in gf_fs_run /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2726:3
+    #5 0x6527cb7be17b in gpac_main /tmp/gpac-latest-wt/applications/gpac/gpac.c:1585:7
+    #6 0x78dbb5c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x78dbb5c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x6527cb6e03c4 in _start (/tmp/gpac-latest-wt/bin/gcc/gpac+0x523c4) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior filters/restamp.c:206:10 

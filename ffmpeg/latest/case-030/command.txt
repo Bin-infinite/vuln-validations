@@ -1,0 +1,1 @@
+/home/kery-qi/yf/ffmpeg-latest/build/ffprobe -advanced_editlist 0 -v trace -show_entries format=duration,bit_rate -of default=nw=1:nk=1 /home/kery-qi/yf/ffmpeg-latest/latest-recheck/case-030/case030-elst-overflow.mp4

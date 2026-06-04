@@ -1,0 +1,10 @@
+{
+  "file": "shlr/java/class.c",
+  "function": "r_bin_java_line_number_table_attr_new",
+  "id": "case-015",
+  "runs": 3,
+  "sanitizers_detected": [
+    "ASan"
+  ],
+  "type": "Out-of-bounds Read"
+}

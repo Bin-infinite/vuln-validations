@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+ASan reproduced a heap-buffer-overflow in `r_bin_java_line_number_table_attr_new` at `shlr/java/class.c:3761` using `library-harness` validation. The final completion gate passed with the Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/radare2/row-validation-output/case-015/result.json`

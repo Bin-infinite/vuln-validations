@@ -1,0 +1,30 @@
+calling gnutls_hash_fast(SHA256, NULL, 64, digest)
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:357:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:131: note: x86_sha256_update defined here
+    #0 0x7d85e3df998f in wrap_x86_hash_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:357:2
+    #1 0x7d85e39d9aff in _gnutls_hash_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/hash_int.c:153:7
+    #2 0x7d85e3a85a78 in gnutls_hash_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/crypto-api.c:998:8
+    #3 0x57d3fc9de8b7 in main /home/kery-qi/yf/gnutls-latest-validation/case-005/pocs/hash_fast_null_harness.c:21:8
+    #4 0x7d85e322a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7d85e322a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x57d3fc905384 in _start (/home/kery-qi/yf/gnutls-latest-validation/case-005/build/hash_fast_null_harness+0x2c384) (BuildId: 3970ab8b0df13a6efeb6b39aec0ef4fb1ea470ed)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:357:2 
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1695272==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7d85e3e00b98 bp 0x7ffcd5500390 sp 0x7ffcd5500200 T0)
+==1695272==The signal is caused by a READ memory access.
+==1695272==Hint: address points to the zero page.
+    #0 0x7d85e3e00b98 in sha256_block_data_order_ssse3 /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/elf/sha256-ssse3-x86_64.s:2066
+    #1 0x7d85e3df82f6 in x86_sha256_update /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:160:3
+    #2 0x7d85e3df9852 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:357:2
+    #3 0x7d85e39d9aff in _gnutls_hash_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/hash_int.c:153:7
+    #4 0x7d85e3a85a78 in gnutls_hash_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/crypto-api.c:998:8
+    #5 0x57d3fc9de8b7 in main /home/kery-qi/yf/gnutls-latest-validation/case-005/pocs/hash_fast_null_harness.c:21:8
+    #6 0x7d85e322a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x7d85e322a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x57d3fc905384 in _start (/home/kery-qi/yf/gnutls-latest-validation/case-005/build/hash_fast_null_harness+0x2c384) (BuildId: 3970ab8b0df13a6efeb6b39aec0ef4fb1ea470ed)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/accelerated/x86/../../../../lib/accelerated/x86/elf/sha256-ssse3-x86_64.s:2066 in sha256_block_data_order_ssse3
+==1695272==ABORTING

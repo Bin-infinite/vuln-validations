@@ -1,0 +1,10 @@
+{
+  "case_id": "case-015",
+  "row": {
+    "file": "shlr/java/class.c",
+    "function": "r_bin_java_line_number_table_attr_new",
+    "id": "case-015",
+    "type": "Out-of-bounds Read"
+  },
+  "row_number": 15
+}

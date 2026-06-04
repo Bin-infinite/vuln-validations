@@ -1,0 +1,29 @@
+{
+  "binary": "/tmp/gpac-latest-wt/bin/gcc",
+  "complete": true,
+  "file": "src/filters/reframe_mpgvid.c",
+  "function": "mpgviddmx_process",
+  "harness": {
+    "harness_design_rationale": "not applicable.",
+    "harness_evidence_role": "none.",
+    "harness_necessity": "not applicable; the executable exposes the target filter through the GPAC filter graph.",
+    "harness_used": "no self-written harness.",
+    "related_library": "/tmp/gpac-latest-wt/bin/gcc/libgpac.so.16.16.0",
+    "related_library_entrypoint": "built-in `rfmpgvid` filter, invoked by the `gpac` filter graph."
+  },
+  "id": "case-054",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/tmp/gpac-latest-recheck-20260604/cases/case-054",
+  "repo": "/tmp/gpac-latest-wt",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/tmp/gpac-latest-recheck-20260604/cases/case-054/reports/case.md",
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-054/result.json",
+  "run_count": 5,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-054/summary.zh.md"
+}

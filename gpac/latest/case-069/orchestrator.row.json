@@ -1,0 +1,10 @@
+{
+  "case_id": "case-069",
+  "row": {
+    "file": "src/filters/rewrite_mhas.c",
+    "function": "mhasmx_process",
+    "id": "case-069",
+    "type": "Integer Overflow"
+  },
+  "row_number": 69
+}

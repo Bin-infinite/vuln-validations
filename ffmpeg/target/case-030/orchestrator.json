@@ -1,0 +1,50 @@
+{
+  "case_id": "case-030",
+  "codex_returncode": 0,
+  "duration_seconds": 421.01161,
+  "finished_utc": "2026-06-03T11:52:26.737459+00:00",
+  "last_message": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030",
+  "prompt": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/ffmpeg/build",
+    "complete": true,
+    "file": "libavformat/mov.c",
+    "function": "mov_build_index",
+    "harness": {
+      "harness_design_rationale": "not applicable",
+      "harness_evidence_role": "not applicable",
+      "harness_necessity": "not applicable; the executable can parse the crafted MOV/MP4 input directly.",
+      "harness_used": "no",
+      "related_library": "`libavformat`",
+      "related_library_entrypoint": "executable run reaches `avformat_open_input`, `mov_read_header`, `mov_read_trak`, and then `mov_build_index`."
+    },
+    "id": "case-030",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030",
+    "repo": "/home/kery-qi/yf/ffmpeg",
+    "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+    "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/reports/case.md",
+    "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/result.json",
+  "row": {
+    "file": "libavformat/mov.c",
+    "function": "mov_build_index",
+    "id": "case-030",
+    "type": "Integer Overflow"
+  },
+  "row_number": 30,
+  "started_utc": "2026-06-03T11:45:25.725849+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/codex.stdout.txt"
+}

@@ -1,0 +1,14 @@
+../subprojects/sdb/src/ht.inc.c:20:26: runtime error: call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'
+../subprojects/sdb/include/sdb/sdb.h:336: note: sdb_hash defined here
+    #0 0x7d10f58e878e in hashfn ../subprojects/sdb/src/ht.inc.c:20
+    #1 0x7d10f58e878e in bucketfn ../subprojects/sdb/src/ht.inc.c:24
+    #2 0x7d10f58e8f25 in ht_pp_find_kv ../subprojects/sdb/src/ht.inc.c:308
+    #3 0x7d10f592594d in sdb_const_get_len /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:236
+    #4 0x7d10f5926b35 in sdb_get_len /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:290
+    #5 0x7d10f5926b35 in sdb_get /home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:295
+    #6 0x7d10f56c2b94 in r_print_format /home/kery-qi/yf/radare2/build/../libr/util/format.c:2061
+    #7 0x635652e4e3df in main /home/kery-qi/yf/radare2/row-validation-output/case-010/pocs/hexpairs_overflow_harness.c:32
+    #8 0x7d10f482a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #9 0x7d10f482a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #10 0x635652e4e204 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-010/build/hexpairs_overflow_harness+0x1204) (BuildId: cd94f1504fcce34961b955b3554fa93a48804c54)
+

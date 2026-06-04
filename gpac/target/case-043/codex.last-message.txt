@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The executable PoC triggered ASan `heap-buffer-overflow` in `amrdmx_process` at `src/filters/reframe_amr.c:457`, caused by the unchecked short-packet offset handling around `remain`.
+
+Final gate passed with `complete: true`.
+
+`result.json`: `/home/kery-qi/yf/gpac/row-validation-output/case-043/result.json`

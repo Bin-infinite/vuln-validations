@@ -1,0 +1,784 @@
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7859e3787160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7859e33aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7859e345376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7859e35e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7859e35e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x5c7f6d062c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x5c7f6d062c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7859e2c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7859e2c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5c7f6cf884c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=1, alloc_count=1
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x751ec5b87160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x751ec57aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x751ec585376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x751ec59e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x751ec59e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x583a7e7f3c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x583a7e7f3c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x751ec502a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x751ec502a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x583a7e7194c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-302 (Error in parsing.), fail_after=2, alloc_count=2
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7a2569787160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7a25693aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7a256945376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7a25695e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7a25695e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x557347fe7c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x557347fe7c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7a2568c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7a2568c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x557347f0d4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=3, alloc_count=3
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7dbc50387160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7dbc4ffaae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7dbc5005376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7dbc501e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7dbc501e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x5cb7f71bac7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x5cb7f71bac7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7dbc4f82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7dbc4f82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5cb7f70e04c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=4, alloc_count=4
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7eeecbf87160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7eeecbbaae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7eeecbc5376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7eeecbde3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7eeecbde09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x635443199c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x635443199c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7eeecb42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7eeecb42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x6354430bf4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=5, alloc_count=5
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7ea52bb87160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7ea52b7aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7ea52b85376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7ea52b9e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7ea52b9e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x56ac84278c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x56ac84278c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7ea52b02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7ea52b02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x56ac8419e4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=6, alloc_count=6
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x719910187160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x71990fdaae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x71990fe5376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x71990ffe3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x71990ffe09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x558ac8e22c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x558ac8e22c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x71990f62a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x71990f62a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x558ac8d484c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=7, alloc_count=7
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x715cbc987160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x715cbc5aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x715cbc65376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x715cbc7e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x715cbc7e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x5cb21582bc7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x5cb21582bc7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x715cbbe2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x715cbbe2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5cb2157514c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=8, alloc_count=8
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x717988587160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7179881aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x71798825376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7179883e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7179883e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x55fcf4995c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x55fcf4995c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x717987a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x717987a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x55fcf48bb4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+=================================================================
+==1031735==ERROR: AddressSanitizer: heap-use-after-free on address 0x5030000029f8 at pc 0x7179883e572e bp 0x7ffc915470e0 sp 0x7ffc915470d8
+READ of size 8 at 0x5030000029f8 thread T0
+    #0 0x7179883e572d in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13
+    #1 0x7179883d8135 in gnutls_pkcs7_signature_info_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:476:2
+    #2 0x7179883d98db in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:746:2
+    #3 0x55fcf4995eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x717987a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x717987a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x55fcf48bb4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+0x5030000029f8 is located 24 bytes inside of 32-byte region [0x5030000029e0,0x503000002a00)
+freed by thread T0 here:
+    #0 0x55fcf495607a in free (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc807a) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7179883e5455 in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:159:3
+    #2 0x7179883e50a1 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:87:2
+    #3 0x7179883d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #4 0x55fcf4995eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #5 0x717987a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x717987a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x55fcf48bb4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+previously allocated by thread T0 here:
+    #0 0x55fcf49564fd in calloc (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc84fd) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7179883e4d47 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:60:6
+    #2 0x7179883d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #3 0x55fcf4995eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x717987a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x717987a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x55fcf48bb4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13 in gnutls_pkcs7_attrs_deinit
+Shadow bytes around the buggy address:
+  0x503000002700: fa fa fd fd fd fa fa fa fd fd fd fa fa fa fd fd
+  0x503000002780: fd fd fa fa fd fd fd fa fa fa 00 00 07 fa fa fa
+  0x503000002800: 00 00 05 fa fa fa 00 00 01 fa fa fa 00 00 07 fa
+  0x503000002880: fa fa fd fd fd fa fa fa 00 00 05 fa fa fa 00 00
+  0x503000002900: 05 fa fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+=>0x503000002980: fd fd fd fd fa fa fd fd fd fa fa fa fd fd fd[fd]
+  0x503000002a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1031735==ABORTING
+/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/scan_fail_after.sh: line 8: 1031735 Aborted                 (core dumped) FAIL_AFTER="$i" "$bin"
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x758936387160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x758935faae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x75893605376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7589361e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7589361e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x60302f313c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x60302f313c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x75893582a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x75893582a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x60302f2394c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+=================================================================
+==1032158==ERROR: AddressSanitizer: heap-use-after-free on address 0x5030000029f8 at pc 0x7589361e572e bp 0x7ffeb70be7a0 sp 0x7ffeb70be798
+READ of size 8 at 0x5030000029f8 thread T0
+    #0 0x7589361e572d in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13
+    #1 0x7589361d8135 in gnutls_pkcs7_signature_info_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:476:2
+    #2 0x7589361d98db in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:746:2
+    #3 0x60302f313eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x75893582a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x75893582a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x60302f2394c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+0x5030000029f8 is located 24 bytes inside of 32-byte region [0x5030000029e0,0x503000002a00)
+freed by thread T0 here:
+    #0 0x60302f2d407a in free (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc807a) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7589361e5455 in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:159:3
+    #2 0x7589361e50a1 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:87:2
+    #3 0x7589361d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #4 0x60302f313eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #5 0x75893582a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x75893582a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x60302f2394c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+previously allocated by thread T0 here:
+    #0 0x60302f2d44fd in calloc (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc84fd) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7589361e4d47 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:60:6
+    #2 0x7589361d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #3 0x60302f313eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x75893582a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x75893582a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x60302f2394c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13 in gnutls_pkcs7_attrs_deinit
+Shadow bytes around the buggy address:
+  0x503000002700: fa fa fd fd fd fa fa fa fd fd fd fa fa fa fd fd
+  0x503000002780: fd fd fa fa fd fd fd fa fa fa 00 00 07 fa fa fa
+  0x503000002800: 00 00 05 fa fa fa 00 00 01 fa fa fa 00 00 07 fa
+  0x503000002880: fa fa fd fd fd fa fa fa 00 00 05 fa fa fa 00 00
+  0x503000002900: 05 fa fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+=>0x503000002980: fd fd fd fd fa fa fd fd fd fa fa fa fd fd fd[fd]
+  0x503000002a00: fa fa fd fd fd fd fa fa fa fa fa fa fa fa fa fa
+  0x503000002a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1032158==ABORTING
+/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/scan_fail_after.sh: line 8: 1032158 Aborted                 (core dumped) FAIL_AFTER="$i" "$bin"
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x70317fb87160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x70317f7aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x70317f85376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x70317f9e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x70317f9e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x5d8cea194c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x5d8cea194c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x70317f02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x70317f02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5d8cea0ba4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+=================================================================
+==1034036==ERROR: AddressSanitizer: heap-use-after-free on address 0x5030000029f8 at pc 0x70317f9e572e bp 0x7ffd94d092a0 sp 0x7ffd94d09298
+READ of size 8 at 0x5030000029f8 thread T0
+    #0 0x70317f9e572d in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13
+    #1 0x70317f9d8135 in gnutls_pkcs7_signature_info_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:476:2
+    #2 0x70317f9d98db in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:746:2
+    #3 0x5d8cea194eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x70317f02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x70317f02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5d8cea0ba4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+0x5030000029f8 is located 24 bytes inside of 32-byte region [0x5030000029e0,0x503000002a00)
+freed by thread T0 here:
+    #0 0x5d8cea15507a in free (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc807a) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x70317f9e5455 in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:159:3
+    #2 0x70317f9e50a1 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:87:2
+    #3 0x70317f9d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #4 0x5d8cea194eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #5 0x70317f02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x70317f02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5d8cea0ba4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+previously allocated by thread T0 here:
+    #0 0x5d8cea1554fd in calloc (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc84fd) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x70317f9e4d47 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:60:6
+    #2 0x70317f9d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #3 0x5d8cea194eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x70317f02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x70317f02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5d8cea0ba4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13 in gnutls_pkcs7_attrs_deinit
+Shadow bytes around the buggy address:
+  0x503000002700: fa fa fd fd fd fa fa fa fd fd fd fa fa fa fd fd
+  0x503000002780: fd fd fa fa fd fd fd fa fa fa 00 00 07 fa fa fa
+  0x503000002800: 00 00 05 fa fa fa 00 00 01 fa fa fa 00 00 07 fa
+  0x503000002880: fa fa fd fd fd fa fa fa 00 00 05 fa fa fa 00 00
+  0x503000002900: 05 fa fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+=>0x503000002980: fd fd fd fd fa fa fd fd fd fa fa fa fd fd fd[fd]
+  0x503000002a00: fa fa fd fd fd fd fa fa fa fa fa fa fa fa fa fa
+  0x503000002a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1034036==ABORTING
+/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/scan_fail_after.sh: line 8: 1034036 Aborted                 (core dumped) FAIL_AFTER="$i" "$bin"
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x763debb87160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x763deb7aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x763deb85376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x763deb9e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x763deb9e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x5c4d66476c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x5c4d66476c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x763deb02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x763deb02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5c4d6639c4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=12, alloc_count=12
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7141b4787160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7141b43aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7141b445376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7141b45e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7141b45e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x609e1c6f3c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x609e1c6f3c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7141b3c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7141b3c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x609e1c6194c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+=================================================================
+==1034796==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000002a28 at pc 0x7141b45e572e bp 0x7ffeb32e69c0 sp 0x7ffeb32e69b8
+READ of size 8 at 0x503000002a28 thread T0
+    #0 0x7141b45e572d in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13
+    #1 0x7141b45d8135 in gnutls_pkcs7_signature_info_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:476:2
+    #2 0x7141b45d98db in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:746:2
+    #3 0x609e1c6f3eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x7141b3c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7141b3c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x609e1c6194c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+0x503000002a28 is located 24 bytes inside of 32-byte region [0x503000002a10,0x503000002a30)
+freed by thread T0 here:
+    #0 0x609e1c6b407a in free (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc807a) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7141b45e5455 in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:159:3
+    #2 0x7141b45e50a1 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:87:2
+    #3 0x7141b45d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #4 0x609e1c6f3eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #5 0x7141b3c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7141b3c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x609e1c6194c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+previously allocated by thread T0 here:
+    #0 0x609e1c6b44fd in calloc (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc84fd) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7141b45e4d47 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:60:6
+    #2 0x7141b45d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #3 0x609e1c6f3eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x7141b3c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7141b3c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x609e1c6194c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13 in gnutls_pkcs7_attrs_deinit
+Shadow bytes around the buggy address:
+  0x503000002780: fd fd fa fa fd fd fd fa fa fa 00 00 07 fa fa fa
+  0x503000002800: 00 00 05 fa fa fa 00 00 01 fa fa fa 00 00 07 fa
+  0x503000002880: fa fa fd fd fd fa fa fa 00 00 05 fa fa fa 00 00
+  0x503000002900: 05 fa fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+  0x503000002980: fd fd fd fd fa fa fd fd fd fa fa fa fd fd fd fd
+=>0x503000002a00: fa fa fd fd fd[fd]fa fa fa fa fa fa fa fa fa fa
+  0x503000002a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1034796==ABORTING
+/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/scan_fail_after.sh: line 8: 1034796 Aborted                 (core dumped) FAIL_AFTER="$i" "$bin"
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7b82cfd87160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7b82cf9aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7b82cfa5376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7b82cfbe3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7b82cfbe09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x5ab8950ffc7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x5ab8950ffc7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7b82cf22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7b82cf22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5ab8950254c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+=================================================================
+==1035846==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000002a28 at pc 0x7b82cfbe572e bp 0x7ffe97a578a0 sp 0x7ffe97a57898
+READ of size 8 at 0x503000002a28 thread T0
+    #0 0x7b82cfbe572d in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13
+    #1 0x7b82cfbd8135 in gnutls_pkcs7_signature_info_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:476:2
+    #2 0x7b82cfbd98db in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:746:2
+    #3 0x5ab8950ffeb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x7b82cf22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7b82cf22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5ab8950254c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+0x503000002a28 is located 24 bytes inside of 32-byte region [0x503000002a10,0x503000002a30)
+freed by thread T0 here:
+    #0 0x5ab8950c007a in free (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc807a) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7b82cfbe5455 in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:159:3
+    #2 0x7b82cfbe50a1 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:87:2
+    #3 0x7b82cfbd9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #4 0x5ab8950ffeb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #5 0x7b82cf22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7b82cf22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5ab8950254c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+previously allocated by thread T0 here:
+    #0 0x5ab8950c04fd in calloc (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc84fd) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7b82cfbe4d47 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:60:6
+    #2 0x7b82cfbd9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #3 0x5ab8950ffeb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x7b82cf22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7b82cf22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5ab8950254c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13 in gnutls_pkcs7_attrs_deinit
+Shadow bytes around the buggy address:
+  0x503000002780: fd fd fa fa fd fd fd fa fa fa 00 00 07 fa fa fa
+  0x503000002800: 00 00 05 fa fa fa 00 00 01 fa fa fa 00 00 07 fa
+  0x503000002880: fa fa fd fd fd fa fa fa 00 00 05 fa fa fa 00 00
+  0x503000002900: 05 fa fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+  0x503000002980: fd fd fd fd fa fa fd fd fd fa fa fa fd fd fd fd
+=>0x503000002a00: fa fa fd fd fd[fd]fa fa fd fd fd fd fa fa fa fa
+  0x503000002a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1035846==ABORTING
+/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/scan_fail_after.sh: line 8: 1035846 Aborted                 (core dumped) FAIL_AFTER="$i" "$bin"
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7f325b587160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7f325b1aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7f325b25376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7f325b3e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7f325b3e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x5b21f8bb1c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x5b21f8bb1c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7f325aa2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7f325aa2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5b21f8ad74c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+=================================================================
+==1036364==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000002a28 at pc 0x7f325b3e572e bp 0x7fff51cd0280 sp 0x7fff51cd0278
+READ of size 8 at 0x503000002a28 thread T0
+    #0 0x7f325b3e572d in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13
+    #1 0x7f325b3d8135 in gnutls_pkcs7_signature_info_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:476:2
+    #2 0x7f325b3d98db in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:746:2
+    #3 0x5b21f8bb1eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x7f325aa2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7f325aa2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5b21f8ad74c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+0x503000002a28 is located 24 bytes inside of 32-byte region [0x503000002a10,0x503000002a30)
+freed by thread T0 here:
+    #0 0x5b21f8b7207a in free (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc807a) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7f325b3e5455 in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:159:3
+    #2 0x7f325b3e50a1 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:87:2
+    #3 0x7f325b3d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #4 0x5b21f8bb1eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #5 0x7f325aa2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7f325aa2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5b21f8ad74c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+previously allocated by thread T0 here:
+    #0 0x5b21f8b724fd in calloc (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc84fd) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7f325b3e4d47 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:60:6
+    #2 0x7f325b3d9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #3 0x5b21f8bb1eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x7f325aa2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7f325aa2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x5b21f8ad74c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13 in gnutls_pkcs7_attrs_deinit
+Shadow bytes around the buggy address:
+  0x503000002780: fd fd fa fa fd fd fd fa fa fa 00 00 07 fa fa fa
+  0x503000002800: 00 00 05 fa fa fa 00 00 01 fa fa fa 00 00 07 fa
+  0x503000002880: fa fa fd fd fd fa fa fa 00 00 05 fa fa fa 00 00
+  0x503000002900: 05 fa fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+  0x503000002980: fd fd fd fd fa fa fd fd fd fa fa fa fd fd fd fd
+=>0x503000002a00: fa fa fd fd fd[fd]fa fa fd fd fd fd fa fa fa fa
+  0x503000002a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1036364==ABORTING
+/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/scan_fail_after.sh: line 8: 1036364 Aborted                 (core dumped) FAIL_AFTER="$i" "$bin"
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x73b828187160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x73b827daae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x73b827e5376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x73b827fe3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x73b827fe09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x65167ee4bc7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x65167ee4bc7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x73b82762a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x73b82762a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x65167ed714c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=-25 (Internal error in memory allocation.), fail_after=16, alloc_count=16
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x723499187160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x723498daae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x723498e5376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x723498fe3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x723498fe09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x55c9a6515c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x55c9a6515c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x72349862a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x72349862a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x55c9a643b4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+=================================================================
+==1037438==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000002a58 at pc 0x723498fe572e bp 0x7fffbe3af040 sp 0x7fffbe3af038
+READ of size 8 at 0x503000002a58 thread T0
+    #0 0x723498fe572d in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13
+    #1 0x723498fd8135 in gnutls_pkcs7_signature_info_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:476:2
+    #2 0x723498fd98db in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:746:2
+    #3 0x55c9a6515eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x72349862a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x72349862a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x55c9a643b4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+0x503000002a58 is located 24 bytes inside of 32-byte region [0x503000002a40,0x503000002a60)
+freed by thread T0 here:
+    #0 0x55c9a64d607a in free (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc807a) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x723498fe5455 in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:159:3
+    #2 0x723498fe50a1 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:87:2
+    #3 0x723498fd9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #4 0x55c9a6515eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #5 0x72349862a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x72349862a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x55c9a643b4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+previously allocated by thread T0 here:
+    #0 0x55c9a64d64fd in calloc (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc84fd) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x723498fe4d47 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:60:6
+    #2 0x723498fd9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #3 0x55c9a6515eb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x72349862a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x72349862a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x55c9a643b4c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13 in gnutls_pkcs7_attrs_deinit
+Shadow bytes around the buggy address:
+  0x503000002780: fd fd fa fa fd fd fd fa fa fa 00 00 07 fa fa fa
+  0x503000002800: 00 00 05 fa fa fa 00 00 01 fa fa fa 00 00 07 fa
+  0x503000002880: fa fa fd fd fd fa fa fa 00 00 05 fa fa fa 00 00
+  0x503000002900: 05 fa fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+  0x503000002980: fd fd fd fd fa fa fd fd fd fa fa fa fd fd fd fd
+=>0x503000002a00: fa fa fd fd fd fd fa fa fd fd fd[fd]fa fa fd fd
+  0x503000002a80: fd fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1037438==ABORTING
+/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/scan_fail_after.sh: line 8: 1037438 Aborted                 (core dumped) FAIL_AFTER="$i" "$bin"
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7cf89ed87160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7cf89e9aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7cf89ea5376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7cf89ebe3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7cf89ebe09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x64c18091ac7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x64c18091ac7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7cf89e22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7cf89e22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x64c1808404c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+=================================================================
+==1037856==ERROR: AddressSanitizer: heap-use-after-free on address 0x503000002a58 at pc 0x7cf89ebe572e bp 0x7ffe9429dfe0 sp 0x7ffe9429dfd8
+READ of size 8 at 0x503000002a58 thread T0
+    #0 0x7cf89ebe572d in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13
+    #1 0x7cf89ebd8135 in gnutls_pkcs7_signature_info_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:476:2
+    #2 0x7cf89ebd98db in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:746:2
+    #3 0x64c18091aeb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x7cf89e22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7cf89e22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x64c1808404c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+0x503000002a58 is located 24 bytes inside of 32-byte region [0x503000002a40,0x503000002a60)
+freed by thread T0 here:
+    #0 0x64c1808db07a in free (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc807a) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7cf89ebe5455 in gnutls_pkcs7_attrs_deinit /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:159:3
+    #2 0x7cf89ebe50a1 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:87:2
+    #3 0x7cf89ebd9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #4 0x64c18091aeb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #5 0x7cf89e22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7cf89e22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x64c1808404c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+previously allocated by thread T0 here:
+    #0 0x64c1808db4fd in calloc (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0xc84fd) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+    #1 0x7cf89ebe4d47 in gnutls_pkcs7_add_attr /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:60:6
+    #2 0x7cf89ebd9073 in gnutls_pkcs7_get_signature_info /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:697:9
+    #3 0x64c18091aeb2 in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:178:8
+    #4 0x7cf89e22a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7cf89e22a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x64c1808404c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: AddressSanitizer: heap-use-after-free /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7-attrs.c:155:13 in gnutls_pkcs7_attrs_deinit
+Shadow bytes around the buggy address:
+  0x503000002780: fd fd fa fa fd fd fd fa fa fa 00 00 07 fa fa fa
+  0x503000002800: 00 00 05 fa fa fa 00 00 01 fa fa fa 00 00 07 fa
+  0x503000002880: fa fa fd fd fd fa fa fa 00 00 05 fa fa fa 00 00
+  0x503000002900: 05 fa fa fa 00 00 05 fa fa fa fd fd fd fa fa fa
+  0x503000002980: fd fd fd fd fa fa fd fd fd fa fa fa fd fd fd fd
+=>0x503000002a00: fa fa fd fd fd fd fa fa fd fd fd[fd]fa fa fd fd
+  0x503000002a80: fd fa fa fa fd fd fd fd fa fa fa fa fa fa fa fa
+  0x503000002b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x503000002c80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1037856==ABORTING
+/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/scan_fail_after.sh: line 8: 1037856 Aborted                 (core dumped) FAIL_AFTER="$i" "$bin"
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here

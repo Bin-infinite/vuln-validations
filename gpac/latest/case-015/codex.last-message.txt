@@ -1,0 +1,5 @@
+Done. Verdict: `confirmed` (`library-harness`). The PoC triggered ASan in `stbl_RemoveChunk` at `src/isomedia/stbl_write.c:1332` across 2 captured runs, and the final completion gate passed.
+
+Reports are at [case.md](/tmp/gpac-latest-recheck-20260604/cases/case-015/reports/case.md) and [summary.zh.md](/tmp/gpac-latest-recheck-20260604/cases/case-015/summary.zh.md).
+
+`result.json`: [result.json](/tmp/gpac-latest-recheck-20260604/cases/case-015/result.json)

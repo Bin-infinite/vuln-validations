@@ -1,0 +1,8 @@
+/home/kery-qi/yf/gpac/src/bifs/quantize.c:147:29: runtime error: shift exponent 32 is too large for 32-bit type 'int'
+    #0 0x573fb14b2e37 in Q_Quantize /home/kery-qi/yf/gpac/src/bifs/quantize.c:147
+    #1 0x573fb14b2e37 in Q_EncCoordOnUnitSphere /home/kery-qi/yf/gpac/src/bifs/quantize.c:226
+    #2 0x573fb14b1704 in main /home/kery-qi/yf/gpac/row-validation-output/case-056/pocs/q_enc_unit_sphere_harness.c:31
+    #3 0x78cfab62a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x78cfab62a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x573fb14b1384 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-056/build/q_enc_unit_sphere_harness+0x5384) (BuildId: c8f4a67bd445014fc42eefb3c35f8f72682b3518)
+

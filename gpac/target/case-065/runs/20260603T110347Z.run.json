@@ -1,0 +1,39 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-065/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "store to null pointer of type 'u32' (aka 'unsigned int')",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/gpac/row-validation-output/case-065/pocs/run-color-info-null.sh",
+    "null-colour-type"
+  ],
+  "cwd": "/home/kery-qi/yf/gpac/row-validation-output/case-065",
+  "duration_seconds": 2.645647,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T11:03:50.443461+00:00",
+  "id": "case-065",
+  "input_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-065/inputs",
+  "output_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-065",
+  "poc_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-065/pocs",
+  "started_utc": "2026-06-03T11:03:47.797814+00:00",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-065/runs/20260603T110347Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-065/runs/20260603T110347Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 10.0
+}

@@ -1,0 +1,31 @@
+[Parsed_nullsrc_0 @ 0x5110000002c0] size:16x8 rate:25/1 duration:0.100000 sar:1/1
+Input #0, lavfi, from 'nullsrc=s=16x8:d=0.1':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, 1 reference frame, yuv420p, 16x8 [SAR 1:1 DAR 2:1], 25 fps, 25 tbr, 25 tbn
+[out#0/null @ 0x511000000e00] No explicit maps, mapping streams automatically...
+[vost#0:0/wrapped_avframe @ 0x517000000080] Created video stream from input stream 0:0
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> wrapped_avframe (native))
+[vost#0:0/wrapped_avframe @ 0x517000000080] Starting thread...
+[vf#0:0 @ 0x51a000000080] Starting thread...
+[vist#0:0/wrapped_avframe @ 0x514000000a40] [dec:wrapped_avframe @ 0x513000000e40] Starting thread...
+[in#0/lavfi @ 0x512000000040] Starting thread...
+Press [q] to stop, [?] for help
+[in#0/lavfi @ 0x512000000040] EOF while reading input
+[in#0/lavfi @ 0x512000000040] Terminating thread with return code 0 (success)
+[graph -1 input from stream 0:0 @ 0x51100000a180] w:16 h:8 pixfmt:yuv420p tb:1/25 fr:25/1 sar:1/1 csp:unknown range:unknown alpha:unspecified
+src/libavfilter/vf_v360.c:4786:13: runtime error: -8.59003e+19 is outside the range of representable values of type 'int'
+    #0 0x5e4f57e7547f in config_output /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_v360.c:4786:13
+    #1 0x5e4f5713c67c in ff_filter_config_links /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:387:39
+    #2 0x5e4f57155116 in graph_config_links /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfiltergraph.c:257:24
+    #3 0x5e4f57155116 in avfilter_graph_config /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfiltergraph.c:1444:16
+    #4 0x5e4f56eccec4 in configure_filtergraph /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:2133:16
+    #5 0x5e4f56ed318c in send_frame /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:3196:15
+    #6 0x5e4f56ebc539 in filter_thread /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:3353:19
+    #7 0x5e4f56f5dd86 in task_wrapper /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:2776:11
+    #8 0x5e4f56e1b0ac in asan_thread_start(void*) asan_interceptors.cpp.o
+    #9 0x7f3cc449caa3 in start_thread nptl/pthread_create.c:447:8
+    #10 0x7f3cc4529c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_v360.c:4786:13 
+timeout: the monitored command dumped core

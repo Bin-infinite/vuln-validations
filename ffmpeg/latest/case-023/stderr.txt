@@ -1,0 +1,20 @@
+Invalid Parameter Definition with ID 101 referenced by a packet
+ff_iamf_write_parameter_blocks returned -22 as expected
+
+=================================================================
+==1316756==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 1336 byte(s) in 1 object(s) allocated from:
+    #0 0x6044e9df6c9b in posix_memalign (/home/kery-qi/yf/ffmpeg-latest/latest-recheck/case-023/build/iamf_recon_gain_leak_harness+0x16cc9b) (BuildId: 3d8dce9d8e77781b23229f49a39e0eb5fe2c4f96)
+    #1 0x6044e9ec6151 in av_malloc /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/mem.c:107:9
+    #2 0x6044e9ec6151 in av_mallocz /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/mem.c:258:17
+    #3 0x6044e9e490c3 in url_open_dyn_buf_internal /home/kery-qi/yf/ffmpeg-latest/build/src/libavformat/aviobuf.c:1352:11
+    #4 0x6044e9e5cfff in write_parameter_block /home/kery-qi/yf/ffmpeg-latest/build/src/libavformat/iamf_writer.c:1076:11
+    #5 0x6044e9e5cd09 in ff_iamf_write_parameter_blocks /home/kery-qi/yf/ffmpeg-latest/build/src/libavformat/iamf_writer.c:1199:19
+    #6 0x6044e9e34b8f in main /home/kery-qi/yf/ffmpeg/row-validation-output/case-023/pocs/iamf_recon_gain_leak_harness.c:63:11
+    #7 0x7480ca02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7480ca02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x6044e9d5b364 in _start (/home/kery-qi/yf/ffmpeg-latest/latest-recheck/case-023/build/iamf_recon_gain_leak_harness+0xd1364) (BuildId: 3d8dce9d8e77781b23229f49a39e0eb5fe2c4f96)
+
+SUMMARY: AddressSanitizer: 1336 byte(s) leaked in 1 allocation(s).
+timeout: the monitored command dumped core

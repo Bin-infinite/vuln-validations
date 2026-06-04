@@ -1,0 +1,6 @@
+{
+  "file": "libr/util/format.c",
+  "function": "r_print_format_hexpairs",
+  "id": "case-010",
+  "type": "Integer Overflow"
+}

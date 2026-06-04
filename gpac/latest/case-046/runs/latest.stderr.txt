@@ -1,0 +1,1 @@
+usage: /tmp/gpac-latest-recheck-20260604/cases/case-046/build/clone_track_null_dest_track source.mp4 dest.mp4

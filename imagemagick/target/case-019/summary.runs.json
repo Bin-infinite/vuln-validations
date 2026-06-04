@@ -1,0 +1,12 @@
+{
+  "file": "coders/viff.c",
+  "function": "WriteVIFFImage",
+  "id": "case-019",
+  "runs": 8,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

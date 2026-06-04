@@ -1,0 +1,50 @@
+{
+  "case_id": "case-028",
+  "codex_returncode": 0,
+  "duration_seconds": 400.61435,
+  "finished_utc": "2026-06-03T17:32:22.527016+00:00",
+  "last_message": "/home/kery-qi/yf/radare2/row-validation-output/case-028/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-028",
+  "prompt": "/home/kery-qi/yf/radare2/row-validation-output/case-028/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/radare2/build",
+    "complete": true,
+    "file": "libr/util/str.c",
+    "function": "r_str_replace",
+    "harness": {
+      "harness_design_rationale": "The harness allocates a minimal mutable string and calls the exported API. It interposes `strlen` only while the API call is active to model the boundary condition where `slen` is near `INT_MAX` and `vlen - klen` is positive. This drives the exact signed `int` addition in the library without requiring a multi-gigabyte allocation in the validation workspace.",
+      "harness_evidence_role": "confirming evidence for the library-harness validation mode.",
+      "harness_necessity": "The suspected code is a utility-library string API rather than a standalone parser with a single executable input format. A harness is needed to call `r_str_replace` directly with controlled `str`, `key`, and `val` operands.",
+      "harness_used": "yes",
+      "related_library": "`/home/kery-qi/yf/radare2/build/libr/util/libr_util.so.6.0.0`",
+      "related_library_entrypoint": "`r_str_replace(char *str, const char *key, const char *val, int g)`"
+    },
+    "id": "case-028",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/home/kery-qi/yf/radare2/row-validation-output/case-028",
+    "repo": "/home/kery-qi/yf/radare2",
+    "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+    "report": "/home/kery-qi/yf/radare2/row-validation-output/case-028/reports/case.md",
+    "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-028/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-028/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-028/result.json",
+  "row": {
+    "file": "libr/util/str.c",
+    "function": "r_str_replace",
+    "id": "case-028",
+    "type": "Integer Overflow"
+  },
+  "row_number": 28,
+  "started_utc": "2026-06-03T17:25:41.912666+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-028/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-028/codex.stdout.txt"
+}

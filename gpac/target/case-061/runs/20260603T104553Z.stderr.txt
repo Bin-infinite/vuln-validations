@@ -1,0 +1,2 @@
+[case-061] failing gf_list_new allocation
+gf_svg_parse_attribute returned 0

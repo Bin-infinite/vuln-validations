@@ -1,0 +1,7 @@
+Completed `case-025` only.
+
+Verdict: `confirmed` memory leak in `coders/yuv.c:ReadYUVImage`, validated via `executable-poc` against the sanitized `magick` utility. LSan reports the leak from `CloneImage` at `coders/yuv.c:208` when `identify -ping` uses a scene-limited YUV input.
+
+Final gate passed with Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/imagemagick/row-validation-output/case-025/result.json`

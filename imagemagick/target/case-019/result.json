@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+  "complete": true,
+  "file": "coders/viff.c",
+  "function": "WriteVIFFImage",
+  "harness": {
+    "harness_design_rationale": "the harness first reads a valid non-gray `PseudoClass` PNG normally, then installs `SetMagickMemoryMethods()` handlers that return `NULL` only for `3 * image->colors` bytes. For the current input this is 720 bytes, the exact `viff_colormap` allocation size at `coders/viff.c:1146`. This makes the allocation failure deterministic without modifying repository source.",
+    "harness_evidence_role": "confirming evidence.",
+    "harness_necessity": "the defect is in a MagickCore library encoder error path, and the executable CLI could not reliably force the required post-`pixel_info` allocation failure without source changes.",
+    "harness_used": "/home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c",
+    "related_library": "/home/kery-qi/yf/imagemagick/build/MagickCore/.libs/libMagickCore-7.Q16HDRI.so (`libMagickCore`).",
+    "related_library_entrypoint": "public `ReadImage()` loads a PNG palette image, then public `WriteImage()` dispatches to the internal VIFF encoder `WriteVIFFImage`."
+  },
+  "id": "case-019",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-019",
+  "repo": "/home/kery-qi/yf/imagemagick",
+  "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+  "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-019/reports/case.md",
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-019/result.json",
+  "run_count": 8,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Memory Leak",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-019/summary.zh.md"
+}

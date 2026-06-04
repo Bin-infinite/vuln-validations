@@ -1,0 +1,7 @@
+Verdict: `confirmed` memory leak in `coders/png.c::WriteOneJNGImage`.
+
+I validated it with an executable-level PoC against the sanitizer-built `magick` target. LeakSanitizer reports direct leaks from `CloneImageInfo` and `CloneImage` in `WriteOneJNGImage` when the inner temporary JPEG `OpenBlob` fails and the function exits via `ThrowWriterException`.
+
+Final gate passed with Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/imagemagick/row-validation-output/case-028/result.json`

@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/case049_load_bt_harness-35ba40.o: in function `main':
+/home/kery-qi/yf/gpac/row-validation-output/case-049/pocs/case049_load_bt_harness.c:61:(.text+0x127): undefined reference to `gf_sg_set_script_action'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

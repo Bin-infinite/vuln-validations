@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/q_enc_unit_sphere_harness-4729ee.o: in function `main':
+/tmp/gpac-latest-recheck-20260604/cases/case-056/pocs/q_enc_unit_sphere_harness.c:31:(.text+0x195): undefined reference to `Q_EncCoordOnUnitSphere'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

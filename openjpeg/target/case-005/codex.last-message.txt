@@ -1,0 +1,9 @@
+Verdict: `confirmed`.
+
+ASan reproducibly reports a `stack-buffer-overflow` in `parse_cmdline_decoder` via the sanitizer-built `opj_decompress` executable using `-OutFor` with an oversized argument. Validation mode: `executable-poc`.
+
+Reports written:
+- [reports/case.md](/home/kery-qi/yf/openjpeg/row-validation-output/case-005/reports/case.md)
+- [summary.zh.md](/home/kery-qi/yf/openjpeg/row-validation-output/case-005/summary.zh.md)
+
+Final gate passed with `--require-zh-report`. Orchestrator result path: `/home/kery-qi/yf/openjpeg/row-validation-output/case-005/result.json`.

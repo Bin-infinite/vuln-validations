@@ -1,0 +1,10 @@
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "binary_sha256": null,
+  "created_utc": "2026-06-03T11:33:17.730747+00:00",
+  "record_source": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-023/row.json",
+  "record_source_type": "record_file",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "repo_dirty": true
+}

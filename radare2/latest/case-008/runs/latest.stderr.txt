@@ -1,0 +1,2 @@
+../libr/util/libstore.c:80:10: runtime error: call to function r_asm_plugin_add through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2-latest-1c97488/build/../libr/asm/asm.c:18: note: r_asm_plugin_add defined here

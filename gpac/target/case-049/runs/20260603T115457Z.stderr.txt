@@ -1,0 +1,4 @@
+/home/kery-qi/yf/gpac/row-validation-output/case-049/pocs/case049_direct_sfstring_harness.c:10:97: error: unknown type name 'GF_JSField'
+   10 | void gf_sg_script_to_node_field(JSContext *c, JSValue val, GF_FieldInfo *field, GF_Node *owner, GF_JSField *parent);
+      |                                                                                                 ^
+1 error generated.

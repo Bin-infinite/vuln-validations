@@ -1,0 +1,30 @@
+Use $sanitizer-vuln-validator for exactly one CSV-row vulnerability case.
+
+Repository: /home/kery-qi/yf/imagemagick
+Sanitizer binary: /home/kery-qi/yf/imagemagick/build/utilities
+Output directory: /home/kery-qi/yf/imagemagick/row-validation-output/case-056
+CSV source: /home/kery-qi/yf/imagemagick/imagemagick.csv
+CSV row number: 56
+CSV row JSON: {"file": "coders/tiff.c", "function": "WriteGROUP4Image", "id": "case-056", "type": "Memory Leak"}
+Skill helper scripts: /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts
+
+Suggested initialization command:
+
+```bash
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init \
+  --repo /home/kery-qi/yf/imagemagick \
+  --binary /home/kery-qi/yf/imagemagick/build/utilities \
+  --record /home/kery-qi/yf/imagemagick/row-validation-output/case-056/row.json \
+  --out /home/kery-qi/yf/imagemagick/row-validation-output/case-056
+```
+
+Requirements:
+- Use $sanitizer-vuln-validator for exactly one case.
+- Do not process any other CSV rows.
+- Initialize the case workspace from the CSV row JSON.
+- Respect the validation mode constraint: library code may use a harness, but executable-contained code must be confirmed by running the sanitizer-built executable.
+- Write reports/case.md and summary.zh.md.
+- Run: check_completion.py --out OUTPUT --require-zh-report
+- Leave OUTPUT/result.json for the orchestrator.
+- In your final response, state the verdict and the result.json path.
+

@@ -1,0 +1,5 @@
+calling gnutls_hash_fast(SHA256, NULL, 64, digest)
+/usr/bin/llvm-symbolizer-18: symbol lookup error: /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/.libs/libgnutls.so.30: undefined symbol: __asan_option_detect_stack_use_after_return
+==1693949==WARNING: Can't read from symbolizer at fd 3
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:357:2: runtime error: call to function (unknown) through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+(/home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/.libs/libgnutls.so.30+0x7f80a8): note: (unknown) defined here

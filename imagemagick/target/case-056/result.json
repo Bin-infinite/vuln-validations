@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+  "complete": true,
+  "file": "coders/tiff.c",
+  "function": "WriteGROUP4Image",
+  "harness": {
+    "harness_design_rationale": "not applicable",
+    "harness_evidence_role": "not applicable",
+    "harness_necessity": "not applicable; confirmation uses the ImageMagick executable path.",
+    "harness_used": "no",
+    "related_library": "not applicable",
+    "related_library_entrypoint": "not applicable"
+  },
+  "id": "case-056",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-056",
+  "repo": "/home/kery-qi/yf/imagemagick",
+  "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+  "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-056/reports/case.md",
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-056/result.json",
+  "run_count": 5,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Memory Leak",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-056/summary.zh.md"
+}

@@ -1,0 +1,1 @@
+bash -lc cd '/home/kery-qi/yf/ffmpeg-latest/latest-recheck/case-003/run-work' && '/home/kery-qi/yf/ffmpeg-latest/build/ffmpeg' -hide_banner -nostdin -y -f lavfi -i anullsrc=r=8000:cl=mono -t 0.1 -c:a aac -hls_flags append_list -hls_time 1 out.m3u8

@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+  "complete": true,
+  "file": "coders/ps.c",
+  "function": "ReadPSImage",
+  "harness": {
+    "harness_design_rationale": "not used",
+    "harness_evidence_role": "not used",
+    "harness_necessity": "no harness was needed because `magick identify` reaches `ReadPSImage` through the normal PostScript input surface.",
+    "harness_used": "no",
+    "related_library": "not used",
+    "related_library_entrypoint": "not used"
+  },
+  "id": "case-057",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-057",
+  "repo": "/home/kery-qi/yf/imagemagick",
+  "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+  "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-057/reports/case.md",
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-057/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-057/summary.zh.md"
+}

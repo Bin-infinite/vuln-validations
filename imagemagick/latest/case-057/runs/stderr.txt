@@ -1,0 +1,31 @@
+../coders/ps.c:693:28: runtime error: inf is outside the range of representable values of type 'long'
+    #0 0x7bb4fc9ef327 in ReadPSImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/ps.c:693:28
+    #1 0x7bb4fbfcc2e0 in ReadImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:744:15
+    #2 0x7bb4fc5569ea in ReadStream /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/stream.c:1051:9
+    #3 0x7bb4fbfcb2fd in PingImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:316:9
+    #4 0x7bb4fbfcb919 in PingImages /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:417:10
+    #5 0x7bb4faf29175 in IdentifyImageCommand /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/identify.c:309:18
+    #6 0x7bb4fafb5e45 in MagickCommandGenesis /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:177:14
+    #7 0x5f07c33ee003 in MagickMain /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:162:10
+    #8 0x5f07c33ee003 in main /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:193:10
+    #9 0x7bb4f962a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7bb4f962a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5f07c3312424 in _start (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0x2d424) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/ps.c:693:28 
+../coders/ps.c:695:29: runtime error: inf is outside the range of representable values of type 'long'
+    #0 0x7bb4fc9ef345 in ReadPSImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/ps.c:695:29
+    #1 0x7bb4fbfcc2e0 in ReadImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:744:15
+    #2 0x7bb4fc5569ea in ReadStream /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/stream.c:1051:9
+    #3 0x7bb4fbfcb2fd in PingImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:316:9
+    #4 0x7bb4fbfcb919 in PingImages /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:417:10
+    #5 0x7bb4faf29175 in IdentifyImageCommand /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/identify.c:309:18
+    #6 0x7bb4fafb5e45 in MagickCommandGenesis /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:177:14
+    #7 0x5f07c33ee003 in MagickMain /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:162:10
+    #8 0x5f07c33ee003 in main /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:193:10
+    #9 0x7bb4f962a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7bb4f962a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5f07c3312424 in _start (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0x2d424) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/ps.c:695:29 
+identify: UnableToOpenConfigureFile `delegates.xml' @ warning/configure.c/GetConfigureOptions/722.

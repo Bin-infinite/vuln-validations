@@ -1,0 +1,10 @@
+{
+  "file": "src/filters/restamp.c",
+  "function": "restamp_configure_pid",
+  "id": "case-063",
+  "runs": 5,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Divide By Zero"
+}

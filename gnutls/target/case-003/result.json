@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gnutls/build/src",
+  "complete": true,
+  "file": "lib/nettle/mac.c",
+  "function": "wrap_nettle_mac_fast",
+  "harness": {
+    "harness_design_rationale": "The harness initializes GnuTLS, supplies a valid 16-byte key and digest buffer, disables CPU crypto acceleration with `GNUTLS_CPUID_OVERRIDE=0x1`, and passes a null text pointer with nonzero length so execution reaches the plain Nettle backend path under test.",
+    "harness_evidence_role": "confirming evidence",
+    "harness_necessity": "The suspected function is internal library code and is not directly invokable through the provided `build/src` command directory; a library harness is the smallest stable way to reach it through the supported public API.",
+    "harness_used": "yes",
+    "related_library": "`/home/kery-qi/yf/gnutls/build/lib/.libs/libgnutls.so.30.34.5`",
+    "related_library_entrypoint": "`gnutls_hmac_fast(GNUTLS_MAC_SHA256, key, 16, NULL, 1, digest)`"
+  },
+  "id": "case-003",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gnutls/row-validation-output/case-003",
+  "repo": "/home/kery-qi/yf/gnutls",
+  "repo_commit": "e21700cebd9f02c89b760fbc4001761c686b490a",
+  "report": "/home/kery-qi/yf/gnutls/row-validation-output/case-003/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gnutls/row-validation-output/case-003/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gnutls/row-validation-output/case-003/summary.zh.md"
+}

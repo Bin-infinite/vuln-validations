@@ -1,0 +1,52 @@
+../MagickCore/splay-tree.c:372:43: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x786dac71a8c1 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:372:43
+    #1 0x786dac53d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x786dac487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x786dac1c1f8f in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:313:13
+    #4 0x786dac1c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #5 0x786dab12733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #6 0x786dab1b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #7 0x648274c2f003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #8 0x648274c2f003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #9 0x786da982a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x786da982a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x648274b53424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:372:43 
+../MagickCore/splay-tree.c:373:7: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x786dac71a8fc in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:373:7
+    #1 0x786dac53d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x786dac487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x786dac1c1f8f in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:313:13
+    #4 0x786dac1c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #5 0x786dab12733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #6 0x786dab1b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #7 0x648274c2f003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #8 0x648274c2f003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #9 0x786da982a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x786da982a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x648274b53424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:373:7 
+../coders/xcf.c:756:15: runtime error: 9.22337e+18 is outside the range of representable values of type 'long long'
+    #0 0x786dacd14d9f in load_level /home/kery-qi/yf/imagemagick/build/../coders/xcf.c:756:15
+    #1 0x786dacd14d9f in load_hierarchy /home/kery-qi/yf/imagemagick/build/../coders/xcf.c:869:7
+    #2 0x786dacd11456 in ReadOneLayer /home/kery-qi/yf/imagemagick/build/../coders/xcf.c:1072:7
+    #3 0x786dacd0ef9c in ReadXCFImage /home/kery-qi/yf/imagemagick/build/../coders/xcf.c:1484:20
+    #4 0x786dac1c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #5 0x786dac75c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #6 0x786dac1c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #7 0x786dac1c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #8 0x786dab12733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #9 0x786dab1b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #10 0x648274c2f003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #11 0x648274c2f003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #12 0x786da982a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x786da982a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x648274b53424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../coders/xcf.c:756:15 
+identify: InsufficientImageDataInFile `/home/kery-qi/yf/imagemagick/row-validation-output/case-008/inputs/xcf-load-level-offset-overflow.xcf' @ error/xcf.c/load_level/760.
+identify: NotEnoughPixelData `/home/kery-qi/yf/imagemagick/row-validation-output/case-008/inputs/xcf-load-level-offset-overflow.xcf' @ error/xcf.c/ReadXCFImage/1495.

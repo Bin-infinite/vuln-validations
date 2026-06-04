@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/artifacts",
+  "build_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/build",
+  "id": "case-033",
+  "input_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/inputs",
+  "output_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033",
+  "poc_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/pocs",
+  "record": {
+    "file": "MagickCore/feature.c",
+    "function": "RenderHoughLines",
+    "id": "case-033",
+    "type": "Memory Leak"
+  },
+  "report_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/reports",
+  "run_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/runs",
+  "tmp_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/tmp",
+  "workspace_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/workspace"
+}

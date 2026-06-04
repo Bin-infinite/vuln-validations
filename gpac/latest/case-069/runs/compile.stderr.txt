@@ -1,0 +1,3 @@
+/usr/bin/ld: /tmp/mhasmx_overflow_harness-62c391.o: in function `main':
+/tmp/gpac-latest-recheck-20260604/cases/case-069/pocs/mhasmx_overflow_harness.c:151:(.text+0x473): undefined reference to `mhasmx_process'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

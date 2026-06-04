@@ -1,0 +1,14 @@
+/home/kery-qi/yf/gpac/src/utils/bitstream.c:1184:56: runtime error: null pointer passed as argument 2, which is declared to never be null
+/usr/include/string.h:44:28: note: nonnull attribute specified here
+    #0 0x746eab6fb703 in gf_bs_write_data /home/kery-qi/yf/gpac/src/utils/bitstream.c:1184:4
+    #1 0x746eac8f805c in nhmldump_send_frame /home/kery-qi/yf/gpac/src/filters/write_nhml.c:882:3
+    #2 0x746eac8f805c in nhmldump_process /home/kery-qi/yf/gpac/src/filters/write_nhml.c:1028:7
+    #3 0x746eac44ee3a in gf_filter_process_task /home/kery-qi/yf/gpac/src/filter_core/filter.c:3253:7
+    #4 0x746eac422024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #5 0x746eac41fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #6 0x63d23628617b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #7 0x746eaa82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x746eaa82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x63d2361a83c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/utils/bitstream.c:1184:56 

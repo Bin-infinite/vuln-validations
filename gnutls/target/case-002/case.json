@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/artifacts",
+  "build_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/build",
+  "id": "case-002",
+  "input_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/inputs",
+  "output_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002",
+  "poc_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs",
+  "record": {
+    "file": "lib/x509/pkcs7.c",
+    "function": "gnutls_pkcs7_get_signature_info",
+    "id": "case-002",
+    "type": "Double Free"
+  },
+  "report_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/reports",
+  "run_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/runs",
+  "tmp_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/tmp",
+  "workspace_dir": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/workspace"
+}

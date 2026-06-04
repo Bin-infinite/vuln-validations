@@ -1,0 +1,10 @@
+{
+  "case_id": "case-005",
+  "row": {
+    "file": "lib/accelerated/x86/sha-x86-ssse3.c",
+    "function": "wrap_x86_hash_fast",
+    "id": "case-005",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 5
+}

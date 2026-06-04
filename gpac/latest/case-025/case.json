@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025/build",
+  "id": "case-025",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025/pocs",
+  "record": {
+    "file": "src/isomedia/track.c",
+    "function": "MergeTrack",
+    "id": "case-025",
+    "type": "Memory Leak"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025/workspace"
+}

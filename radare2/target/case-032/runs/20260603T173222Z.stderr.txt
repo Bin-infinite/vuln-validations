@@ -1,0 +1,51 @@
+../subprojects/sdb/src/ht.inc.c:20:26: runtime error: call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/include/sdb/sdb.h:336: note: sdb_hash defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:20:26 
+../subprojects/sdb/src/ht.inc.c:136:6: runtime error: call to function sdbkv_fini through pointer to incorrect function type 'void (*)(struct ht_pp_kv *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/src/ht.c:5: note: sdbkv_fini defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:136:6 
+../libr/lang/lang.c:170:16: runtime error: call to function lang_c_init through pointer to incorrect function type 'bool (*)(struct r_lang_session_t *)'
+/home/kery-qi/yf/radare2/build/../libr/lang/p/c.c:94: note: lang_c_init defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/lang/lang.c:170:16 
+../subprojects/sdb/src/ht.inc.c:28:26: runtime error: call to function sdb_strdup through pointer to incorrect function type 'void *(*)(const void *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/src/heap.c:16: note: sdb_strdup defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ht.inc.c:28:26 
+../libr/core/core.c:2659:2: runtime error: call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2/build/../libr/arch/arch_config.c:5: note: _ac_free defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/core/core.c:2659:2 
+../libr/config/config.c:402:9: runtime error: call to function cb_dirpfx through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2/build/../libr/core/cconfig.c:3103: note: cb_dirpfx defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:402:9 
+../libr/config/config.c:410:8: runtime error: call to function cb_anal_cs through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2/build/../libr/core/cconfig.c:3154: note: cb_anal_cs defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:410:8 
+../libr/config/config.c:504:8: runtime error: call to function cb_anal_limits through pointer to incorrect function type 'bool (*)(void *, void *)'
+/home/kery-qi/yf/radare2/build/../libr/core/cconfig.c:3190: note: cb_anal_limits defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/config/config.c:504:8 
+../libr/util/list.c:546:8: runtime error: call to function regcmp through pointer to incorrect function type 'int (*)(const void *, const void *)'
+/home/kery-qi/yf/radare2/build/../libr/reg/reg.c:254: note: regcmp defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:546:8 
+../libr/util/list.c:493:14: runtime error: call to function regcmp through pointer to incorrect function type 'int (*)(const void *, const void *)'
+/home/kery-qi/yf/radare2/build/../libr/reg/reg.c:254: note: regcmp defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:493:14 
+../libr/util/list.c:121:3: runtime error: call to function r_reg_item_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2/build/../libr/reg/reg.c:123: note: r_reg_item_free defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/list.c:121:3 
+../libr/bin/bfile.c:482:27: runtime error: call to function cfgget through pointer to incorrect function type 'const char *(*)(void *, const char *)'
+/home/kery-qi/yf/radare2/build/../libr/core/core.c:277: note: cfgget defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/bin/bfile.c:482:27 
+WARN: truncated dwarf block
+WARN: Relocs has not been applied. Please use `-e bin.relocs.apply=true` or `-e bin.cache=true` next time
+../subprojects/sdb/src/ls.c:159:3: runtime error: call to function sdbkv_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2/build/../subprojects/sdb/src/sdb.c:572: note: sdbkv_free defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../subprojects/sdb/src/ls.c:159:3 
+WARN: truncated dwarf block
+WARN: Relocs has not been applied. Please use `-e bin.relocs.apply=true` or `-e bin.cache=true` next time
+WARN: truncated dwarf block
+WARN: Relocs has not been applied. Please use `-e bin.relocs.apply=true` or `-e bin.cache=true` next time
+../libr/util/vector.c:53:4: runtime error: call to function _fini_bin_section through pointer to incorrect function type 'void (*)(void *, void *)'
+/home/kery-qi/yf/radare2/build/../libr/bin/format/elf/elf.c:4392: note: _fini_bin_section defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/vector.c:53:4 
+../libr/arch/arch.c:288:3: runtime error: call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'
+/home/kery-qi/yf/radare2/build/../libr/arch/arch_config.c:5: note: _ac_free defined here
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/arch/arch.c:288:3 

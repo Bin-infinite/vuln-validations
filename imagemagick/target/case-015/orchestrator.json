@@ -1,0 +1,50 @@
+{
+  "case_id": "case-015",
+  "codex_returncode": 0,
+  "duration_seconds": 502.118773,
+  "finished_utc": "2026-06-03T17:21:42.638426+00:00",
+  "last_message": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015",
+  "prompt": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/imagemagick/build/utilities/magick",
+    "complete": true,
+    "file": "coders/tiff.c",
+    "function": "WriteTIFFImage",
+    "harness": {
+      "harness_design_rationale": "Not applicable.",
+      "harness_evidence_role": "Not applicable.",
+      "harness_necessity": "Not used; the executable exposes the vulnerable code through normal TIFF output conversion.",
+      "harness_used": "no",
+      "related_library": "Not applicable; confirmation did not use a separate library harness.",
+      "related_library_entrypoint": "Not applicable; confirmation used the `magick` CLI."
+    },
+    "id": "case-015",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015",
+    "repo": "/home/kery-qi/yf/imagemagick",
+    "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+    "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015/reports/case.md",
+    "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015/result.json",
+    "run_count": 4,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Memory Leak",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015/result.json",
+  "row": {
+    "file": "coders/tiff.c",
+    "function": "WriteTIFFImage",
+    "id": "case-015",
+    "type": "Memory Leak"
+  },
+  "row_number": 15,
+  "started_utc": "2026-06-03T17:13:20.519653+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/imagemagick/row-validation-output/case-015/codex.stdout.txt"
+}

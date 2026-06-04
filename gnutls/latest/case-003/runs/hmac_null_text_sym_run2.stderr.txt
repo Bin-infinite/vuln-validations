@@ -1,0 +1,18 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1694987==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x7777d10a3019 bp 0x7777cf202100 sp 0x7ffcfa7c5770 T0)
+==1694987==The signal is caused by a READ memory access.
+==1694987==Hint: address points to the zero page.
+    #0 0x7777d10a3019 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29:10
+    #1 0x7777d10a3019 in nettle_sha256_update /home/kery-qi/yf/gnutls-latest-scratch/nettle-3.10.2-nofat/sha256.c:124:3
+    #2 0x7777d1a31c58 in wrap_nettle_mac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/nettle/../../../lib/nettle/mac.c:493:2
+    #3 0x7777d15da2e6 in _gnutls_mac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/hash_int.c:210:8
+    #4 0x7777d168509d in gnutls_hmac_fast /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/../../lib/crypto-api.c:803:8
+    #5 0x5cc0de97e875 in main /home/kery-qi/yf/gnutls-latest-validation/case-003/pocs/hmac_null_text.c:22:8
+    #6 0x7777d0e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x7777d0e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x5cc0de8a5374 in _start (/home/kery-qi/yf/gnutls-latest-validation/case-003/build/hmac_null_text+0x2c374) (BuildId: 3d78d66dcf3c15f70ee3cd5674ba052197fdf7de)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29:10 in memcpy
+==1694987==ABORTING

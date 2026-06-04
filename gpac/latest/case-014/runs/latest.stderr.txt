@@ -1,0 +1,14 @@
+[37mSystem info: 15686 MB RAM - 16 cores - main thread ID -579422272
+[0m[33mUnknown stream type 225
+[0mfilters/reframe_amr.c:424:17: runtime error: null pointer passed as argument 1, which is declared to never be null
+/usr/include/strings.h:121:33: note: nonnull attribute specified here
+    #0 0x7ae5dc83e3e1 in amrdmx_process /tmp/gpac-latest-wt/src/filters/reframe_amr.c:424:8
+    #1 0x7ae5dc44f15a in gf_filter_process_task /tmp/gpac-latest-wt/src/filter_core/filter.c:3253:7
+    #2 0x7ae5dc422344 in gf_fs_thread_proc /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2418:3
+    #3 0x7ae5dc41ff34 in gf_fs_run /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2726:3
+    #4 0x60fdea85517b in gpac_main /tmp/gpac-latest-wt/applications/gpac/gpac.c:1585:7
+    #5 0x7ae5da82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7ae5da82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x60fdea7773c4 in _start (/tmp/gpac-latest-wt/bin/gcc/gpac+0x523c4) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior filters/reframe_amr.c:424:17 

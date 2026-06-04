@@ -1,0 +1,40 @@
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/pocs/adx_parser_overflow_harness.c:33:49: warning: 'priv_data_size' is deprecated [-Wdeprecated-declarations]
+   33 |     parser->priv_data = calloc(1, ff_adx_parser.priv_data_size);
+      |                                                 ^
+/home/kery-qi/yf/ffmpeg-latest/libavcodec/avcodec.h:2777:5: note: 'priv_data_size' has been explicitly marked deprecated here
+ 2777 |     attribute_deprecated
+      |     ^
+/home/kery-qi/yf/ffmpeg-latest/libavutil/attributes.h:131:49: note: expanded from macro 'attribute_deprecated'
+  131 | #    define attribute_deprecated __attribute__((deprecated))
+      |                                                 ^
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/pocs/adx_parser_overflow_harness.c:45:30: warning: 'parser_parse' is deprecated [-Wdeprecated-declarations]
+   45 |     consumed = ff_adx_parser.parser_parse(parser, avctx, &out, &out_size,
+      |                              ^
+/home/kery-qi/yf/ffmpeg-latest/libavcodec/avcodec.h:2783:5: note: 'parser_parse' has been explicitly marked deprecated here
+ 2783 |     attribute_deprecated
+      |     ^
+/home/kery-qi/yf/ffmpeg-latest/libavutil/attributes.h:131:49: note: expanded from macro 'attribute_deprecated'
+  131 | #    define attribute_deprecated __attribute__((deprecated))
+      |                                                 ^
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/pocs/adx_parser_overflow_harness.c:50:23: warning: 'parser_close' is deprecated [-Wdeprecated-declarations]
+   50 |     if (ff_adx_parser.parser_close)
+      |                       ^
+/home/kery-qi/yf/ffmpeg-latest/libavcodec/avcodec.h:2788:5: note: 'parser_close' has been explicitly marked deprecated here
+ 2788 |     attribute_deprecated
+      |     ^
+/home/kery-qi/yf/ffmpeg-latest/libavutil/attributes.h:131:49: note: expanded from macro 'attribute_deprecated'
+  131 | #    define attribute_deprecated __attribute__((deprecated))
+      |                                                 ^
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-028/pocs/adx_parser_overflow_harness.c:51:23: warning: 'parser_close' is deprecated [-Wdeprecated-declarations]
+   51 |         ff_adx_parser.parser_close(parser);
+      |                       ^
+/home/kery-qi/yf/ffmpeg-latest/libavcodec/avcodec.h:2788:5: note: 'parser_close' has been explicitly marked deprecated here
+ 2788 |     attribute_deprecated
+      |     ^
+/home/kery-qi/yf/ffmpeg-latest/libavutil/attributes.h:131:49: note: expanded from macro 'attribute_deprecated'
+  131 | #    define attribute_deprecated __attribute__((deprecated))
+      |                                                 ^
+4 warnings generated.
+/usr/bin/ld: /home/kery-qi/yf/ffmpeg-latest/build/libavcodec/parser.o: in function `av_parser_parse2':
+/home/kery-qi/yf/ffmpeg-latest/build/src/libavcodec/parser.c:144:(.text+0x1a51): undefined reference to `avcodec_descriptor_get'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

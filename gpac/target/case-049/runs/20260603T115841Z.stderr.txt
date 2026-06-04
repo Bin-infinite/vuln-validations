@@ -1,0 +1,12 @@
+[31mCouldn't find any modules in lib path /home/kery-qi/yf/gpac/row-validation-output/case-049/build/gpac
+[0m[33mCouldn't find any modules in HOME path (app path /home/kery-qi/.gpac/modules)
+[0mcase049: before gf_sg_script_to_node_field
+/home/kery-qi/yf/gpac/src/scenegraph/vrml_js.c:2985:28: runtime error: null pointer passed as argument 1, which is declared to never be null
+/usr/include/string.h:157:33: note: nonnull attribute specified here
+    #0 0x59dc9f11a09d in gf_sg_script_to_node_field /home/kery-qi/yf/gpac/src/scenegraph/vrml_js.c:2985:21
+    #1 0x59dc9f09e420 in main /home/kery-qi/yf/gpac/row-validation-output/case-049/pocs/case049_direct_sfstring_harness.c:44:2
+    #2 0x7a8c9ae2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7a8c9ae2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x59dc9efc4df4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-049/build/case049_direct_sfstring_harness+0xaa9df4) (BuildId: 68c4f5e175c99aa5aa2d9616ca31610e0fddb12a)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/scenegraph/vrml_js.c:2985:28 

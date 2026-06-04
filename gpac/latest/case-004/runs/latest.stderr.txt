@@ -1,0 +1,14 @@
+utils/bitstream.c:1184:56: runtime error: null pointer passed as argument 2, which is declared to never be null
+/usr/include/string.h:44:28: note: nonnull attribute specified here
+    #0 0x7533424fb733 in gf_bs_write_data /tmp/gpac-latest-wt/src/utils/bitstream.c:1184:4
+    #1 0x7533436f85ac in nhmldump_send_frame /tmp/gpac-latest-wt/src/filters/write_nhml.c:882:3
+    #2 0x7533436f85ac in nhmldump_process /tmp/gpac-latest-wt/src/filters/write_nhml.c:1028:7
+    #3 0x75334324f15a in gf_filter_process_task /tmp/gpac-latest-wt/src/filter_core/filter.c:3253:7
+    #4 0x753343222344 in gf_fs_thread_proc /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2418:3
+    #5 0x75334321ff34 in gf_fs_run /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2726:3
+    #6 0x5bd133f5b17b in gpac_main /tmp/gpac-latest-wt/applications/gpac/gpac.c:1585:7
+    #7 0x75334162a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x75334162a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5bd133e7d3c4 in _start (/tmp/gpac-latest-wt/bin/gcc/gpac+0x523c4) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior utils/bitstream.c:1184:56 

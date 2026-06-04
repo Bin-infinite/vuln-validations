@@ -1,0 +1,12 @@
+{
+  "file": "coders/yuv.c",
+  "function": "ReadYUVImage",
+  "id": "case-025",
+  "runs": 3,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

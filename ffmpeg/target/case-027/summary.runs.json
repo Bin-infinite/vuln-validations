@@ -1,0 +1,10 @@
+{
+  "file": "libavfilter/vf_convolution.c",
+  "function": "filter_3x3",
+  "id": "case-027",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

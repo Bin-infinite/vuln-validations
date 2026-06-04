@@ -1,0 +1,9 @@
+Verdict: `confirmed`.
+
+The case completed successfully with `library-harness` validation. ASan reproduced a NULL read through `wrap_x86_hash_fast` in two confirming runs, and the final completion gate passed.
+
+Result JSON: [result.json](/home/kery-qi/yf/gnutls/row-validation-output/case-005/result.json)
+
+Reports:
+- [case.md](/home/kery-qi/yf/gnutls/row-validation-output/case-005/reports/case.md)
+- [summary.zh.md](/home/kery-qi/yf/gnutls/row-validation-output/case-005/summary.zh.md)

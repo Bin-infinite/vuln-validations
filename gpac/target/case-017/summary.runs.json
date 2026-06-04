@@ -1,0 +1,10 @@
+{
+  "file": "src/isomedia/track.c",
+  "function": "GetESD",
+  "id": "case-017",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Null Pointer Dereference"
+}

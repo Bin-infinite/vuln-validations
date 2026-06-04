@@ -1,0 +1,1 @@
+readelf: Error: '/tmp/gpac-latest-wt/build/sanitizer/bin/gcc/libgpac.so': No such file

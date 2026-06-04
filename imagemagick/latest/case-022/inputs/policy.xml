@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<policymap>
+  <policy domain="system" name="max-memory-request" value="16MiB"/>
+</policymap>

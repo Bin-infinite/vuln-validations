@@ -1,0 +1,50 @@
+{
+  "case_id": "case-024",
+  "codex_returncode": 0,
+  "duration_seconds": 528.651167,
+  "finished_utc": "2026-06-03T11:45:25.724863+00:00",
+  "last_message": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024",
+  "prompt": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/ffmpeg/build",
+    "complete": true,
+    "file": "libavformat/iamf_writer.c",
+    "function": "iamf_write_mixing_presentation",
+    "harness": {
+      "harness_design_rationale": "Not applicable; no self-written harness was used.",
+      "harness_evidence_role": "Not applicable; all confirming evidence comes from running `build/ffmpeg`.",
+      "harness_necessity": "Not applicable; the sanitizer-built executable reaches the vulnerable muxer path directly.",
+      "harness_used": "No",
+      "related_library": "libavformat IAMF muxer, but validation was performed through the executable target.",
+      "related_library_entrypoint": "`iamf_write_header()` -> `ff_iamf_write_descriptors()` -> `iamf_write_mixing_presentation()`."
+    },
+    "id": "case-024",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024",
+    "repo": "/home/kery-qi/yf/ffmpeg",
+    "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+    "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/reports/case.md",
+    "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Memory Leak",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/result.json",
+  "row": {
+    "file": "libavformat/iamf_writer.c",
+    "function": "iamf_write_mixing_presentation",
+    "id": "case-024",
+    "type": "Memory Leak"
+  },
+  "row_number": 24,
+  "started_utc": "2026-06-03T11:36:37.073696+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-024/codex.stdout.txt"
+}

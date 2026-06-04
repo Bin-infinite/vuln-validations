@@ -1,0 +1,47 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/artifacts",
+  "classification": {
+    "findings": [],
+    "sanitizer_detected": false,
+    "sanitizers": []
+  },
+  "command": [
+    "./build/ffmpeg",
+    "-hide_banner",
+    "-v",
+    "verbose",
+    "-filter_threads",
+    "65534",
+    "-f",
+    "lavfi",
+    "-i",
+    "nullsrc=s=2x32767:d=0.1",
+    "-vf",
+    "v360=input=equirect:output=mercator:interp=line",
+    "-frames:v",
+    "1",
+    "-f",
+    "null",
+    "-"
+  ],
+  "cwd": "/home/kery-qi/yf/ffmpeg",
+  "duration_seconds": 6.403982,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-06-03T11:07:23.567736+00:00",
+  "id": "case-009",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/pocs",
+  "started_utc": "2026-06-03T11:07:17.163754+00:00",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/runs/20260603T110717Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-009/runs/20260603T110717Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 25.0
+}

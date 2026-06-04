@@ -1,0 +1,29 @@
+{
+  "binary": "/tmp/gpac-latest-wt/bin/gcc",
+  "complete": true,
+  "file": "src/utils/xml_bin_custom.c",
+  "function": "gf_xml_parse_bit_sequence_bs",
+  "harness": {
+    "harness_design_rationale": "the harness allocates a valid dynamic write `GF_BitStream` with `gf_bs_new`, passes `NULL` only for `bsroot`, and calls the target entrypoint once. This isolates the suspected null-root dereference from unrelated parser setup.",
+    "harness_evidence_role": "confirming evidence for the library-harness validation mode.",
+    "harness_necessity": "the case targets an exported library parser function rather than a single required CLI-only input surface, so a minimal library harness is appropriate to validate the public API behavior directly.",
+    "harness_used": "yes",
+    "related_library": "/tmp/gpac-latest-wt/bin/gcc/libgpac.so.16.16.0",
+    "related_library_entrypoint": "`GF_Err gf_xml_parse_bit_sequence_bs(GF_XMLNode *bsroot, const char *parent_url, const char *base_media, GF_BitStream *bs)`"
+  },
+  "id": "case-059",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/tmp/gpac-latest-recheck-20260604/cases/case-059",
+  "repo": "/tmp/gpac-latest-wt",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/tmp/gpac-latest-recheck-20260604/cases/case-059/reports/case.md",
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-059/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-059/summary.zh.md"
+}

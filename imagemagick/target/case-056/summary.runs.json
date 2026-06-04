@@ -1,0 +1,12 @@
+{
+  "file": "coders/tiff.c",
+  "function": "WriteGROUP4Image",
+  "id": "case-056",
+  "runs": 5,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

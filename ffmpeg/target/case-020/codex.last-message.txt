@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case was validated with a `library-harness` against `libavfilter`. UBSan reproduced a signed integer overflow in `libavfilter/vf_w3fdif.c:298` during `config_input`, via `FFALIGN(s->linesize[0], 32)`.
+
+Final gate passed with Chinese report required. Orchestrator result is at:
+
+`/home/kery-qi/yf/ffmpeg/row-validation-output/case-020/result.json`

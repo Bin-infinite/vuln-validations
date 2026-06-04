@@ -1,0 +1,50 @@
+{
+  "case_id": "case-024",
+  "codex_returncode": null,
+  "duration_seconds": 0.000442,
+  "finished_utc": "2026-06-03T11:44:48.827216+00:00",
+  "last_message": "/home/kery-qi/yf/gpac/row-validation-output/case-024/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-024",
+  "prompt": "/home/kery-qi/yf/gpac/row-validation-output/case-024/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+    "complete": true,
+    "file": "src/media_tools/isom_tools.c",
+    "function": "gf_media_split_svc",
+    "harness": {
+      "harness_design_rationale": "not applicable",
+      "harness_evidence_role": "no harness evidence was used",
+      "harness_necessity": "not applicable; confirmation came from the real sanitizer-built executable.",
+      "harness_used": "no",
+      "related_library": "`/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0`",
+      "related_library_entrypoint": "`gf_media_split_svc`, reached through MP4Box import handling."
+    },
+    "id": "case-024",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/gpac/row-validation-output/case-024",
+    "repo": "/home/kery-qi/yf/gpac",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/home/kery-qi/yf/gpac/row-validation-output/case-024/reports/case.md",
+    "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-024/result.json",
+    "run_count": 4,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Null Pointer Dereference",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-024/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-024/result.json",
+  "row": {
+    "file": "src/media_tools/isom_tools.c",
+    "function": "gf_media_split_svc",
+    "id": "case-024",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 24,
+  "started_utc": "2026-06-03T11:44:48.826774+00:00",
+  "status": "skipped-existing",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-024/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-024/codex.stdout.txt"
+}

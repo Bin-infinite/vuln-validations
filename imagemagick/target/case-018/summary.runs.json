@@ -1,0 +1,12 @@
+{
+  "file": "coders/icon.c",
+  "function": "WriteICONImage",
+  "id": "case-018",
+  "runs": 2,
+  "sanitizers_detected": [
+    "ASan",
+    "UBSan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

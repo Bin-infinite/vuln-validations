@@ -1,0 +1,23 @@
+src/libavfilter/vf_convolution.c:468:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'
+    #0 0x590d0e85a082 in filter_3x3 /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_convolution.c:468:25
+    #1 0x590d0e84bae6 in filter_slice /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_convolution.c:617:17
+    #2 0x590d0e4cc204 in worker_func /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/pthread.c:48:15
+    #3 0x590d1524d495 in run_jobs /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/slicethread.c:65:9
+    #4 0x590d1524d0a7 in avpriv_slicethread_execute /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/slicethread.c:214:19
+    #5 0x590d0e4cbd1d in thread_execute /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/pthread.c:70:5
+    #6 0x590d0e84a2e9 in filter_frame /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_convolution.c:842:5
+    #7 0x590d0e3e8028 in filter_frame_framed /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:1059:11
+    #8 0x590d0e3e8028 in filter_frame_to_filter /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:1213:11
+    #9 0x590d0e3e8028 in filter_activate_default /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:1275:20
+    #10 0x590d0e3e8028 in ff_filter_activate /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:1457:49
+    #11 0x590d0e428577 in push_frame /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/buffersrc.c:201:15
+    #12 0x590d0e428577 in av_buffersrc_add_frame_flags /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/buffersrc.c:273:15
+    #13 0x590d0e173029 in send_frame /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:3215:11
+    #14 0x590d0e15c539 in filter_thread /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:3353:19
+    #15 0x590d0e1fdd86 in task_wrapper /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:2776:11
+    #16 0x590d0e0bb0ac in asan_thread_start(void*) asan_interceptors.cpp.o
+    #17 0x7f06d129caa3 in start_thread nptl/pthread_create.c:447:8
+    #18 0x7f06d1329c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_convolution.c:468:25 
+timeout: the monitored command dumped core

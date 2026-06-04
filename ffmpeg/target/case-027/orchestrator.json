@@ -1,0 +1,50 @@
+{
+  "case_id": "case-027",
+  "codex_returncode": 0,
+  "duration_seconds": 236.080358,
+  "finished_utc": "2026-06-03T11:45:20.995026+00:00",
+  "last_message": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "prompt": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/ffmpeg/build",
+    "complete": true,
+    "file": "libavfilter/vf_convolution.c",
+    "function": "filter_3x3",
+    "harness": {
+      "harness_design_rationale": "No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.",
+      "harness_evidence_role": "No harness evidence; confirmation is based only on executable runs.",
+      "harness_necessity": "Not used because the executable exposes the target code through the standard video filter graph.",
+      "harness_used": "No",
+      "related_library": "libavfilter, reached through the FFmpeg executable.",
+      "related_library_entrypoint": "FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`."
+    },
+    "id": "case-027",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+    "repo": "/home/kery-qi/yf/ffmpeg",
+    "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+    "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md",
+    "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/result.json",
+    "run_count": 2,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/result.json",
+  "row": {
+    "file": "libavfilter/vf_convolution.c",
+    "function": "filter_3x3",
+    "id": "case-027",
+    "type": "Integer Overflow"
+  },
+  "row_number": 27,
+  "started_utc": "2026-06-03T11:41:24.914668+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/codex.stdout.txt"
+}

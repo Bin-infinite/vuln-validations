@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+UBSan reproducibly reports a null pointer store in `gf_media_get_color_info` at `src/media_tools/isom_tools.c:987` using a `library-harness` validation. Final gate passed with Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/gpac/row-validation-output/case-065/result.json`

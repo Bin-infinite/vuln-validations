@@ -1,0 +1,15 @@
+[31mCouldn't find any modules in lib path /home/kery-qi/yf/gpac/row-validation-output/case-049/build/gpac
+[0m[33mCouldn't find any modules in HOME path (app path /home/kery-qi/.gpac/modules)
+[0mBT Parsing: |=                   | (09/100)
+BT Parsing: |===                 | (15/100)
+BT Parsing: |====                | (21/100)
+BT Parsing: |=====               | (27/100)
+BT Parsing: |======              | (34/100)
+BT Parsing: |=======             | (39/100)
+BT Parsing: |========            | (41/100)
+BT Parsing: |=========           | (45/100)
+BT Parsing: |=========           | (47/100)
+BT Parsing: |==========          | (51/100)
+BT Parsing: |============        | (60/100)
+[31m[BT/WRL Parsing] Invalid value DecoderConfigDescriptor in field decoderConfigDescr (line 12)
+[0mscene load failed: Bad Parameter

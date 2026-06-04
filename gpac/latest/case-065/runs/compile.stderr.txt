@@ -1,0 +1,4 @@
+/usr/bin/ld: /tmp/color_info_null_harness-202b00.o: in function `main':
+/tmp/gpac-latest-recheck-20260604/cases/case-065/pocs/color_info_null_harness.c:84:(.text+0x489): undefined reference to `gf_media_get_color_info'
+/usr/bin/ld: /tmp/gpac-latest-recheck-20260604/cases/case-065/pocs/color_info_null_harness.c:88:(.text+0x6c5): undefined reference to `gf_media_get_color_info'
+clang: error: linker command failed with exit code 1 (use -v to see invocation)

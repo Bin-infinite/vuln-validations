@@ -1,0 +1,12 @@
+{
+  "file": "src/filters/reframe_nalu.c",
+  "function": "naludmx_set_hevc_oinf",
+  "id": "case-029",
+  "runs": 3,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

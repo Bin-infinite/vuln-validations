@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+  "complete": true,
+  "file": "src/bifs/quantize.c",
+  "function": "Q_EncCoordOnUnitSphere",
+  "harness": {
+    "harness_design_rationale": "The harness creates a write bitstream, passes fixed-point unit-sphere coordinates, sets `NbComp=3`, and supplies `NbBits=33` to force the vulnerable `NbBits-1 == 32` path reached from `Q_EncCoordOnUnitSphere` into `Q_Quantize`.",
+    "harness_evidence_role": "confirming evidence.",
+    "harness_necessity": "The suspected function is an internal BIFS quantization routine, not a standalone executable input parser, and the provided target path is a sanitizer build directory rather than a single executable entrypoint for this internal routine.",
+    "harness_used": "yes",
+    "related_library": "GPAC `libgpac`, specifically `/home/kery-qi/yf/gpac/build/sanitizer/src/bifs/quantize.o` and `/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0`.",
+    "related_library_entrypoint": "direct internal entrypoint `Q_EncCoordOnUnitSphere(GF_BifsEncoder *, GF_BitStream *, u32, u32, Fixed *)`, using public `gf_bs_new`/`gf_bs_del` bitstream setup."
+  },
+  "id": "case-056",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gpac/row-validation-output/case-056",
+  "repo": "/home/kery-qi/yf/gpac",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/home/kery-qi/yf/gpac/row-validation-output/case-056/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-056/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-056/summary.zh.md"
+}

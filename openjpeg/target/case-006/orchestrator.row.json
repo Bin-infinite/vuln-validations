@@ -1,0 +1,10 @@
+{
+  "case_id": "case-006",
+  "row": {
+    "file": "src/bin/jp2/opj_compress.c",
+    "function": "parse_cmdline_encoder",
+    "id": "case-006",
+    "type": "Buffer Overflow"
+  },
+  "row_number": 6
+}

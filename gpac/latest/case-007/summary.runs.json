@@ -1,0 +1,10 @@
+{
+  "file": "src/filters/encrypt_cenc_isma.c",
+  "function": "cenc_encrypt_packet",
+  "id": "case-007",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Null Pointer Dereference"
+}

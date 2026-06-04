@@ -1,0 +1,5 @@
+[37mIsoMedia import case024_svc_bad_pps.mp4 - track ID 1 - Video (size 16 x 16)
+[0mImporting ISO File: |====================| (100/100)
+                                                          
+[37mSaving /home/kery-qi/yf/gpac/row-validation-output/case-024/tmp/case024_out.mp4: [0m[37m0.500 secs Interleaving
+[0m

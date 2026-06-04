@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/core/cfile.c",
+  "function": "r_core_bin_load",
+  "harness": {
+    "harness_design_rationale": "Not applicable; the PoC is an executable-level CLI run.",
+    "harness_evidence_role": "None; all confirming evidence comes from the sanitizer-built executable.",
+    "harness_necessity": "No harness was needed because the shipped CLI reaches `r_core_bin_load`.",
+    "harness_used": "No",
+    "related_library": "/home/kery-qi/yf/radare2/build/libr/core/libr_core.so.6.0.0",
+    "related_library_entrypoint": "`r_core_bin_load(RCore *r, const char *filenameuri, ut64 baddr)`"
+  },
+  "id": "case-032",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-032",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-032/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-032/result.json",
+  "run_count": 4,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Use After Free",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-032/summary.zh.md"
+}

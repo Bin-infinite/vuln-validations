@@ -1,0 +1,8 @@
+isomedia/isom_read.c:3473:20: runtime error: member access within null pointer of type 'struct __tag_media_box'
+    #0 0x729b79c6501f in gf_isom_release_segment /tmp/gpac-latest-wt/src/isomedia/isom_read.c:3473:20
+    #1 0x595bac2097cf in main /tmp/gpac-latest-recheck-20260604/cases/case-045/pocs/release_segment_null.c:13:9
+    #2 0x729b7802a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x729b7802a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x595bac130374 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-045/build/release_segment_null+0x2b374) (BuildId: 6f5b5d846b2b5ad2634d2175e11e467e011262c1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior isomedia/isom_read.c:3473:20 

@@ -1,0 +1,10 @@
+{
+  "case_id": "case-003",
+  "row": {
+    "file": "lib/nettle/mac.c",
+    "function": "wrap_nettle_mac_fast",
+    "id": "case-003",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 3
+}

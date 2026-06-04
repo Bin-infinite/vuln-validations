@@ -1,0 +1,6 @@
+{
+  "file": "MagickCore/feature.c",
+  "function": "RenderHoughLines",
+  "id": "case-033",
+  "type": "Memory Leak"
+}

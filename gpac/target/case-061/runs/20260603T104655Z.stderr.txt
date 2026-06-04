@@ -1,0 +1,10 @@
+[case-061] failing indexed gf_malloc allocation
+/home/kery-qi/yf/gpac/src/scenegraph/svg_attributes.c:2968:4: runtime error: store to null pointer of type 'Fixed' (aka 'float')
+    #0 0x7ae526e18e6f in svg_parse_strokedasharray /home/kery-qi/yf/gpac/src/scenegraph/svg_attributes.c:2968:18
+    #1 0x7ae526e0c73e in gf_svg_parse_attribute /home/kery-qi/yf/gpac/src/scenegraph/svg_attributes.c:3465:3
+    #2 0x56359ef569e2 in main /home/kery-qi/yf/gpac/row-validation-output/case-061/pocs/strokedasharray_harness.c:23:6
+    #3 0x7ae525c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x7ae525c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x56359ee7d364 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-061/build/strokedasharray_harness+0x2c364) (BuildId: de9c51ebb9549c138c4379442850f79e3ea6dcb7)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/scenegraph/svg_attributes.c:2968:4 

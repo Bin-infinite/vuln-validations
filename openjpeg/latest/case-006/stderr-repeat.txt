@@ -1,0 +1,86 @@
+=================================================================
+==1537411==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7451e0a05052 at pc 0x7451e3cced69 bp 0x7ffc8e792670 sp 0x7ffc8e791e00
+WRITE of size 66 at 0x7451e0a05052 thread T0
+    #0 0x7451e3cced68 in vsprintf ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1671
+    #1 0x7451e3cd0643 in __sprintf_chk ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1719
+    #2 0x63279c450350 in sprintf /usr/include/x86_64-linux-gnu/bits/stdio2.h:30
+    #3 0x63279c450350 in parse_cmdline_encoder /tmp/openjpeg-latest-master/src/bin/jp2/opj_compress.c:712
+    #4 0x63279c450350 in main /tmp/openjpeg-latest-master/src/bin/jp2/opj_compress.c:1970
+    #5 0x7451e262a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #6 0x7451e262a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #7 0x63279c44a184 in _start (/tmp/openjpeg-latest-master/build-asan/bin/opj_compress+0xa0184) (BuildId: b88543b7a20caf09347abe86105aa48e3a8a6559)
+
+Address 0x7451e0a05052 is located in stack of thread T0 at offset 20562 in frame
+    #0 0x63279c44f5c7 in main /tmp/openjpeg-latest-master/src/bin/jp2/opj_compress.c:1920
+
+  This frame has 35 object(s):
+    [48, 49) 'signo' (line 757)
+    [64, 65) 'sep' (line 957)
+    [80, 84) 'framerate' (line 1941)
+    [96, 100) 'PLT' (line 1944)
+    [112, 116) 'TLM' (line 1945)
+    [128, 132) 'num_threads' (line 1946)
+    [144, 148) 'guard_bits' (line 1947)
+    [160, 164) 'target_bitdepth' (line 1950)
+    [176, 180) 'width' (line 758)
+    [192, 196) 'height' (line 758)
+    [208, 212) 'bitdepth' (line 758)
+    [224, 228) 'ncomp' (line 758)
+    [240, 244) 'dx' (line 806)
+    [256, 260) 'dy' (line 806)
+    [272, 276) 'numlayers' (line 871)
+    [288, 292) 'cblockw_init' (line 983)
+    [304, 308) 'cblockh_init' (line 983)
+    [320, 324) 'value' (line 1101)
+    [336, 340) 'fps' (line 1176)
+    [352, 356) 'mainlevel' (line 1208)
+    [368, 372) 'sublevel' (line 1209)
+    [384, 388) 'framerate' (line 1211)
+    [400, 404) 'mct_mode' (line 1300)
+    [416, 440) 'img_fol' (line 1933)
+    [480, 512) 'raw_cp' (line 1927)
+    [544, 576) 'options' (line 2218)
+    [608, 648) 'limitMBitsSec' (line 1277)
+    [688, 736) 'limitMSamplesSec' (line 2145)
+    [768, 1312) 'long_option' (line 624)
+    [1440, 20160) 'parameters' (line 1922)
+    [20416, 20421) 'progression' (line 1015)
+    [20448, 20480) 'szGuardBits' (line 2220)
+    [20512, 20562) 'outformat' (line 710)
+    [20608, 20660) 'optlist' (line 645) <== Memory access at offset 20562 partially underflows this variable
+    [20704, 24800) 'indexfilename' (line 1930)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:1671 in vsprintf
+Shadow bytes around the buggy address:
+  0x7451e0a04d80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7451e0a04e00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7451e0a04e80: 00 00 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2
+  0x7451e0a04f00: f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2 f2
+  0x7451e0a04f80: f2 f2 f2 f2 f2 f2 f2 f2 05 f2 f2 f2 00 00 00 00
+=>0x7451e0a05000: f2 f2 f2 f2 00 00 00 00 00 00[02]f2 f2 f2 f2 f2
+  0x7451e0a05080: 00 00 00 00 00 00 04 f2 f2 f2 f2 f2 00 00 00 00
+  0x7451e0a05100: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7451e0a05180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7451e0a05200: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7451e0a05280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1537411==ABORTING

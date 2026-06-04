@@ -1,0 +1,68 @@
+configure_stream=0 dsi_len=7 au1_len=20 au2_len=18
+decode_au1=0
+=================================================================
+==354891==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5020000010f2 at pc 0x5622dffe5f59 bp 0x7ffcb77e80b0 sp 0x7ffcb77e7870
+READ of size 1 at 0x5020000010f2 thread T0
+    #0 0x5622dffe5f58 in StrtolFixAndCheck(void*, char const*, char**, char*, int) asan_interceptors.cpp.o
+    #1 0x5622dffd1a52 in strtol (/home/kery-qi/yf/gpac/row-validation-output/case-001/build/lsr_read_id_poc+0xafa52) (BuildId: 1f98377555b690d732b667f3325e71bb2d72a44e)
+    #2 0x7f12c990d783 in atoi /usr/include/stdlib.h:483:16
+    #3 0x7f12c990d783 in lsr_read_id /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:796:24
+    #4 0x7f12c990a948 in lsr_read_rect /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:4051:3
+    #5 0x7f12c9903b65 in lsr_read_update_content_model /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:4824:8
+    #6 0x7f12c9900054 in lsr_read_add_replace_insert /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:5748:26
+    #7 0x7f12c98fc4e8 in lsr_read_command_list /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:5993:4
+    #8 0x7f12c98face8 in lsr_decode_laser_unit /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:6261:6
+    #9 0x7f12c98f9573 in gf_laser_decode_au /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:196:6
+    #10 0x5622e0028407 in main /home/kery-qi/yf/gpac/row-validation-output/case-001/pocs/lsr_read_id_poc.c:301:6
+    #11 0x7f12c742a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #12 0x7f12c742a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #13 0x5622dff4e434 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-001/build/lsr_read_id_poc+0x2c434) (BuildId: 1f98377555b690d732b667f3325e71bb2d72a44e)
+
+0x5020000010f2 is located 0 bytes after 2-byte region [0x5020000010f0,0x5020000010f2)
+allocated by thread T0 here:
+    #0 0x5622dffe9283 in malloc (/home/kery-qi/yf/gpac/row-validation-output/case-001/build/lsr_read_id_poc+0xc7283) (BuildId: 1f98377555b690d732b667f3325e71bb2d72a44e)
+    #1 0x7f12c9902d29 in lsr_read_byte_align_string /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:520:18
+    #2 0x7f12c991875f in lsr_read_any_uri /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:645:3
+    #3 0x7f12c9903ff1 in lsr_read_update_value /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:5203:4
+    #4 0x7f12c98ff9ff in lsr_read_add_replace_insert /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:5564:6
+    #5 0x7f12c98fc4e8 in lsr_read_command_list /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:5993:4
+    #6 0x7f12c98face8 in lsr_decode_laser_unit /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:6261:6
+    #7 0x7f12c98f9573 in gf_laser_decode_au /home/kery-qi/yf/gpac/src/laser/lsr_dec.c:196:6
+    #8 0x5622e0028407 in main /home/kery-qi/yf/gpac/row-validation-output/case-001/pocs/lsr_read_id_poc.c:301:6
+    #9 0x7f12c742a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7f12c742a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x5622dff4e434 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-001/build/lsr_read_id_poc+0x2c434) (BuildId: 1f98377555b690d732b667f3325e71bb2d72a44e)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow asan_interceptors.cpp.o in StrtolFixAndCheck(void*, char const*, char**, char*, int)
+Shadow bytes around the buggy address:
+  0x502000000e00: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 01
+  0x502000000e80: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000000f00: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000000f80: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000001000: fa fa 00 00 fa fa 00 00 fa fa 00 fa fa fa 00 fa
+=>0x502000001080: fa fa fd fa fa fa 00 00 fa fa 00 00 fa fa[02]fa
+  0x502000001100: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001180: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000001300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==354891==ABORTING

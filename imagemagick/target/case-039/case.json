@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039/artifacts",
+  "build_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039/build",
+  "id": "case-039",
+  "input_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039/inputs",
+  "output_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039",
+  "poc_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039/pocs",
+  "record": {
+    "file": "coders/ps.c",
+    "function": "ReadPSImage",
+    "id": "case-039",
+    "type": "Integer Overflow"
+  },
+  "report_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039/reports",
+  "run_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039/runs",
+  "tmp_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039/tmp",
+  "workspace_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-039/workspace"
+}

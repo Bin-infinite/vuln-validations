@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049/artifacts",
+  "build_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049/build",
+  "id": "case-049",
+  "input_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049/inputs",
+  "output_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049",
+  "poc_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049/pocs",
+  "record": {
+    "file": "src/scenegraph/vrml_js.c",
+    "function": "gf_sg_script_to_node_field",
+    "id": "case-049",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049/reports",
+  "run_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049/runs",
+  "tmp_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049/tmp",
+  "workspace_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-049/workspace"
+}

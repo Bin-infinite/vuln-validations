@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+Validated case-009 as a `library-harness` case. UBSan reproduced the integer overflow tied to `libr/util/format2.c` via `r_print_format2` / `r_print_format_hexpairs`, and the final completion gate passed with the Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/radare2/row-validation-output/case-009/result.json`

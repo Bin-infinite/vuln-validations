@@ -1,0 +1,10 @@
+{
+  "case_id": "case-065",
+  "row": {
+    "file": "src/media_tools/isom_tools.c",
+    "function": "gf_media_get_color_info",
+    "id": "case-065",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 65
+}

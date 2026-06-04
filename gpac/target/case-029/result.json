@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+  "complete": true,
+  "file": "src/filters/reframe_nalu.c",
+  "function": "naludmx_set_hevc_oinf",
+  "harness": {
+    "harness_design_rationale": "The harness builds a minimal `GF_NALUDmxCtx` with one HEVC VPS entry whose extension is present, sets `max_layers = 2` and `num_profile_tier_level = 1`, then interposes `gf_malloc` only for the compiled allocation call returning from offset `0x1c710f1`. This forces line 943 to fail after line 931 has allocated the OINF container and its lists.",
+    "harness_evidence_role": "Confirming evidence. It executes the sanitizer-built `libgpac` code, not a recompiled copy of the target function.",
+    "harness_necessity": "The leak is on an out-of-memory branch after OINF allocation. There is no practical CLI input that deterministically makes only the `LHEVC_ProfileTierLevel` allocation fail while preserving prior allocations, so a local harness injects that allocator failure.",
+    "harness_used": "yes",
+    "related_library": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0",
+    "related_library_entrypoint": "Local function `naludmx_set_hevc_oinf` in `src/filters/reframe_nalu.c`, reached by computing `libgpac` base plus symbol offset `0x1c70b28`."
+  },
+  "id": "case-029",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gpac/row-validation-output/case-029",
+  "repo": "/home/kery-qi/yf/gpac",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/home/kery-qi/yf/gpac/row-validation-output/case-029/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-029/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Memory Leak",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-029/summary.zh.md"
+}

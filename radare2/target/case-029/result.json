@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/util/str.c",
+  "function": "r_str_word_get0set",
+  "harness": {
+    "harness_design_rationale": "The harness allocates a two-byte tokenized string containing two NUL bytes, passes index 0 so `p` resolves to `stra`, sets `stralen` to `INT_MAX`, and uses `\"AA\"` as `newstr`. This makes `blen` become `INT_MAX - 1` and makes `nlen` wrap through the `int` assignment before `malloc(nlen + 2)`.",
+    "harness_evidence_role": "confirming evidence.",
+    "harness_necessity": "The vulnerable function is a library routine rather than a standalone executable input parser. A direct harness is the smallest reliable way to exercise the exported `libr_util` API with boundary-sized `stralen` operands.",
+    "harness_used": "yes",
+    "related_library": "`libr_util` shared library at `/home/kery-qi/yf/radare2/build/libr/util/libr_util.so.6.0.0`",
+    "related_library_entrypoint": "`r_str_word_get0set(char *stra, int stralen, int idx, const char *newstr, int *newlen)`"
+  },
+  "id": "case-029",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-029",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-029/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-029/result.json",
+  "run_count": 4,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-029/summary.zh.md"
+}

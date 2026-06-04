@@ -1,0 +1,13 @@
+=================================================================
+==1644243==ERROR: AddressSanitizer: requested allocation size 0xffffffff80000002 (0xffffffff80001008 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)
+    #0 0x64e9f0f851a3 in malloc (/home/kery-qi/yf/radare2/latest-validation-output/case-029/build/r_str_word_get0set_overflow.latest-rerun+0xc61a3) (BuildId: affe626d790f56f3f4138ab716b917c8f2e79719)
+    #1 0x714b8f83ada1 in r_str_word_get0set /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/str.c:490:8
+    #2 0x64e9f0fc3867 in main /home/kery-qi/yf/radare2/latest-validation-output/case-029/pocs/r_str_word_get0set_overflow.c:18:14
+    #3 0x714b8f02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x714b8f02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x64e9f0eea354 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-029/build/r_str_word_get0set_overflow.latest-rerun+0x2b354) (BuildId: affe626d790f56f3f4138ab716b917c8f2e79719)
+
+==1644243==HINT: if you don't care about these errors you may set allocator_may_return_null=1
+SUMMARY: AddressSanitizer: allocation-size-too-big (/home/kery-qi/yf/radare2/latest-validation-output/case-029/build/r_str_word_get0set_overflow.latest-rerun+0xc61a3) (BuildId: affe626d790f56f3f4138ab716b917c8f2e79719) in malloc
+==1644243==ABORTING
+timeout: the monitored command dumped core

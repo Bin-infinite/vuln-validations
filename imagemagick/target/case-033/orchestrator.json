@@ -1,0 +1,50 @@
+{
+  "case_id": "case-033",
+  "codex_returncode": null,
+  "duration_seconds": 0.000144,
+  "finished_utc": "2026-06-03T17:46:58.636844+00:00",
+  "last_message": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033",
+  "prompt": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+    "complete": true,
+    "file": "MagickCore/feature.c",
+    "function": "RenderHoughLines",
+    "harness": {
+      "harness_design_rationale": "Not applicable; the PoC is a shell script that invokes the sanitized executable.",
+      "harness_evidence_role": "No harness evidence was used.",
+      "harness_necessity": "Not applicable; the executable directly reaches the target path.",
+      "harness_used": "No",
+      "related_library": "Not applicable for confirmation; the executed path dynamically links MagickCore.",
+      "related_library_entrypoint": "`HoughLineImage` is the MagickCore API called by the CLI before `RenderHoughLines`."
+    },
+    "id": "case-033",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033",
+    "repo": "/home/kery-qi/yf/imagemagick",
+    "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+    "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/reports/case.md",
+    "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/result.json",
+    "run_count": 5,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Memory Leak",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/result.json",
+  "row": {
+    "file": "MagickCore/feature.c",
+    "function": "RenderHoughLines",
+    "id": "case-033",
+    "type": "Memory Leak"
+  },
+  "row_number": 33,
+  "started_utc": "2026-06-03T17:46:58.636700+00:00",
+  "status": "skipped-existing",
+  "stderr": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/imagemagick/row-validation-output/case-033/codex.stdout.txt"
+}

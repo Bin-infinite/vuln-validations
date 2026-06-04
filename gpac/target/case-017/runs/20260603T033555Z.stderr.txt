@@ -1,0 +1,9 @@
+/home/kery-qi/yf/gpac/src/isomedia/track.c:81:2: runtime error: store to null pointer of type 'GF_ESD *'
+    #0 0x612e40ff4408 in GetESD /home/kery-qi/yf/gpac/src/isomedia/track.c:81:10
+    #1 0x612e40ff02ed in main /home/kery-qi/yf/gpac/row-validation-output/case-017/pocs/getesd_null_out_harness.c:16:9
+    #2 0x73de0d82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x73de0d82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x612e40f16df4 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-017/build/getesd_null_out_harness+0xaa9df4) (BuildId: 50b30922a869ffee4ac342b63a52f95ceedd99a0)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/isomedia/track.c:81:2 
+/home/kery-qi/yf/gpac/row-validation-output/case-017/pocs/run_getesd_null_out.sh: line 23: 380944 Aborted                 (core dumped) "$harness_bin"

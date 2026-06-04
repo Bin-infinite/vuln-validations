@@ -1,0 +1,10 @@
+{
+  "case_id": "case-044",
+  "row": {
+    "file": "src/isomedia/hint_track.c",
+    "function": "gf_isom_setup_hint_track",
+    "id": "case-044",
+    "type": "Null Pointer Dereference"
+  },
+  "row_number": 44
+}

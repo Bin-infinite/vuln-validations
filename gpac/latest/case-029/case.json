@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029/build",
+  "id": "case-029",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029/pocs",
+  "record": {
+    "file": "src/filters/reframe_nalu.c",
+    "function": "naludmx_set_hevc_oinf",
+    "id": "case-029",
+    "type": "Memory Leak"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-029/workspace"
+}

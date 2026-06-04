@@ -1,0 +1,29 @@
+{
+  "binary": "/tmp/gpac-latest-wt/bin/gcc",
+  "complete": true,
+  "file": "src/utils/bitstream.c",
+  "function": "gf_bs_write_data",
+  "harness": {
+    "harness_design_rationale": "The harness uses only public bitstream APIs, chooses `declared_size = 2^32 + 1` to trigger the `u64` to `u32` allocation-size truncation in `gf_bs_new`, then writes 16 bytes so `gf_bs_write_data` reaches the aligned dynamic-buffer `memcpy` without reallocating.",
+    "harness_evidence_role": "confirming evidence",
+    "harness_necessity": "The vulnerable code is a library routine that requires a caller-created `GF_BitStream`; no executable-level input surface was identified for directly controlling this exact oversized `BufferSize` boundary.",
+    "harness_used": "yes",
+    "related_library": "/tmp/gpac-latest-wt/bin/gcc/libgpac.so.16.16.0",
+    "related_library_entrypoint": "`gf_bs_new(NULL, declared_size, GF_BITSTREAM_WRITE)` followed by `gf_bs_write_data(bs, payload, sizeof(payload))`"
+  },
+  "id": "case-052",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/tmp/gpac-latest-recheck-20260604/cases/case-052",
+  "repo": "/tmp/gpac-latest-wt",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/tmp/gpac-latest-recheck-20260604/cases/case-052/reports/case.md",
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-052/result.json",
+  "run_count": 4,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-052/summary.zh.md"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "src/isomedia/box_code_base.c",
+  "function": "extl_box_read",
+  "id": "case-023",
+  "type": "Integer Overflow"
+}

@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+  "complete": true,
+  "file": "src/media_tools/isom_tools.c",
+  "function": "gf_media_get_color_info",
+  "harness": {
+    "harness_design_rationale": "the harness initializes GPAC, creates a temporary ISO file object, adds a visual track, installs a minimal AVC configuration containing an SPS with VUI color fields, and then calls `gf_media_get_color_info`. In `ok` mode all output pointers are valid and the function returns color data. In `null-colour-type` mode only `colour_type` is null, isolating the suspected defect.",
+    "harness_evidence_role": "confirming evidence.",
+    "harness_necessity": "the vulnerable condition is a null output pointer supplied by a library caller. The packaged executables do not expose a command-line surface to make their built-in call sites pass null pointers.",
+    "harness_used": "`/home/kery-qi/yf/gpac/row-validation-output/case-065/pocs/color_info_null_harness.c`",
+    "related_library": "GPAC media/isomedia code in `/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac_static.a`",
+    "related_library_entrypoint": "`gf_media_get_color_info(GF_ISOFile *, u32, u32, u32 *, u16 *, u16 *, u16 *, Bool *)`"
+  },
+  "id": "case-065",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gpac/row-validation-output/case-065",
+  "repo": "/home/kery-qi/yf/gpac",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/home/kery-qi/yf/gpac/row-validation-output/case-065/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-065/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-065/summary.zh.md"
+}

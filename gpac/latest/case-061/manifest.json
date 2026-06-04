@@ -1,0 +1,10 @@
+{
+  "binary": "/tmp/gpac-latest-wt/bin/gcc",
+  "binary_sha256": null,
+  "created_utc": "2026-06-03T10:38:15.905013+00:00",
+  "record_source": "/tmp/gpac-latest-recheck-20260604/cases/case-061/row.json",
+  "record_source_type": "record_file",
+  "repo": "/tmp/gpac-latest-wt",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "repo_dirty": true
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case-025",
+  "codex_returncode": null,
+  "duration_seconds": 0.000856,
+  "finished_utc": "2026-06-03T11:44:48.827886+00:00",
+  "last_message": "/tmp/gpac-latest-recheck-20260604/cases/case-025/codex.last-message.txt",
+  "out_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-025",
+  "prompt": "/tmp/gpac-latest-recheck-20260604/cases/case-025/prompt.txt",
+  "result": {
+    "binary": "/tmp/gpac-latest-wt/bin/gcc",
+    "complete": true,
+    "file": "src/isomedia/track.c",
+    "function": "MergeTrack",
+    "harness": {
+      "harness_design_rationale": "Not applicable; no custom harness was used.",
+      "harness_evidence_role": "Not applicable.",
+      "harness_necessity": "Not applicable; the case is confirmed by running the sanitizer-built executable.",
+      "harness_used": "No",
+      "related_library": "`libgpac.so.16.16.0`, ISOBMFF reader code.",
+      "related_library_entrypoint": "`gf_isom_open_progressive` through the `mp4dmx` filter, then `MergeFragment` to `MergeTrack`."
+    },
+    "id": "case-025",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/tmp/gpac-latest-recheck-20260604/cases/case-025",
+    "repo": "/tmp/gpac-latest-wt",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/tmp/gpac-latest-recheck-20260604/cases/case-025/reports/case.md",
+    "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-025/result.json",
+    "run_count": 5,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Memory Leak",
+    "warnings": [],
+    "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-025/summary.zh.md"
+  },
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-025/result.json",
+  "row": {
+    "file": "src/isomedia/track.c",
+    "function": "MergeTrack",
+    "id": "case-025",
+    "type": "Memory Leak"
+  },
+  "row_number": 25,
+  "started_utc": "2026-06-03T11:44:48.827030+00:00",
+  "status": "skipped-existing",
+  "stderr": "/tmp/gpac-latest-recheck-20260604/cases/case-025/codex.stderr.txt",
+  "stdout": "/tmp/gpac-latest-recheck-20260604/cases/case-025/codex.stdout.txt"
+}

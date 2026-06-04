@@ -1,0 +1,1 @@
+yuv:/home/kery-qi/yf/imagemagick/row-validation-output/case-025/inputs/tiny_2x2.yuv[0]=>/home/kery-qi/yf/imagemagick/row-validation-output/case-025/inputs/tiny_2x2.yuv YUV 2x2 2x2+0+0 16-bit sRGB 6B 0.000u 0:00.000

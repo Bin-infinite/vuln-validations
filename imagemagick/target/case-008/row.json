@@ -1,0 +1,6 @@
+{
+  "file": "coders/xcf.c",
+  "function": "load_level",
+  "id": "case-008",
+  "type": "Integer Overflow"
+}

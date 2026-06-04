@@ -1,0 +1,30 @@
+Use $sanitizer-vuln-validator for exactly one CSV-row vulnerability case.
+
+Repository: /home/kery-qi/yf/imagemagick
+Sanitizer binary: /home/kery-qi/yf/imagemagick/build/utilities
+Output directory: /home/kery-qi/yf/imagemagick/row-validation-output/case-008
+CSV source: /home/kery-qi/yf/imagemagick/imagemagick.csv
+CSV row number: 8
+CSV row JSON: {"file": "coders/xcf.c", "function": "load_level", "id": "case-008", "type": "Integer Overflow"}
+Skill helper scripts: /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts
+
+Suggested initialization command:
+
+```bash
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init \
+  --repo /home/kery-qi/yf/imagemagick \
+  --binary /home/kery-qi/yf/imagemagick/build/utilities \
+  --record /home/kery-qi/yf/imagemagick/row-validation-output/case-008/row.json \
+  --out /home/kery-qi/yf/imagemagick/row-validation-output/case-008
+```
+
+Requirements:
+- Use $sanitizer-vuln-validator for exactly one case.
+- Do not process any other CSV rows.
+- Initialize the case workspace from the CSV row JSON.
+- Respect the validation mode constraint: library code may use a harness, but executable-contained code must be confirmed by running the sanitizer-built executable.
+- Write reports/case.md and summary.zh.md.
+- Run: check_completion.py --out OUTPUT --require-zh-report
+- Leave OUTPUT/result.json for the orchestrator.
+- In your final response, state the verdict and the result.json path.
+

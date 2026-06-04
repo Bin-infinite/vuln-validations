@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059/build",
+  "id": "case-059",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059/pocs",
+  "record": {
+    "file": "src/utils/xml_bin_custom.c",
+    "function": "gf_xml_parse_bit_sequence_bs",
+    "id": "case-059",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-059/workspace"
+}

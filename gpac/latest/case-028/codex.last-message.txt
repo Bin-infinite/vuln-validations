@@ -1,0 +1,9 @@
+Verdict: `confirmed`.
+
+The final gate passed with `--require-zh-report`. Machine-readable result is at:
+
+`/tmp/gpac-latest-recheck-20260604/cases/case-028/result.json`
+
+Reports written:
+`/tmp/gpac-latest-recheck-20260604/cases/case-028/reports/case.md`
+`/tmp/gpac-latest-recheck-20260604/cases/case-028/summary.zh.md`

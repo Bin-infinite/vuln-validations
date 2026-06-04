@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+`case-004` was validated with `library-harness` mode. The PoC reaches `wrap_x86_hmac_fast` through `gnutls_hmac_fast()` with the x86 SSSE3 provider forced, and ASan reports a null read with the stack tied to `lib/accelerated/x86/hmac-x86-ssse3.c:297`.
+
+Final gate passed with `--require-zh-report`.
+
+Result JSON: `/home/kery-qi/yf/gnutls/row-validation-output/case-004/result.json`

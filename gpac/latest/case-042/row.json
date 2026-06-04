@@ -1,0 +1,6 @@
+{
+  "file": "src/filters/mux_gsf.c",
+  "function": "gsfmx_send_packets",
+  "id": "case-042",
+  "type": "Integer Overflow"
+}

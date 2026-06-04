@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+  "complete": true,
+  "file": "src/isomedia/isom_write.c",
+  "function": "gf_isom_clone_track",
+  "harness": {
+    "harness_design_rationale": "the harness initializes GPAC, opens a valid MP4 from this case's `inputs/`, opens a writable destination MP4, and calls `gf_isom_clone_track(src, 1, dst, 0, NULL)`. This avoids malformed-file setup crashes and reaches the end of the real clone path before testing the null output parameter.",
+    "harness_evidence_role": "confirming evidence.",
+    "harness_necessity": "the suspected defect is an exported library API contract issue in an output pointer, and the command-line tools do not expose a natural option to pass a null `dest_track` pointer. A harness is required to exercise that caller-controlled API argument.",
+    "harness_used": "yes, /home/kery-qi/yf/gpac/row-validation-output/case-046/pocs/clone_track_null_dest_track.c",
+    "related_library": "sanitizer-built libgpac at /home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0",
+    "related_library_entrypoint": "`gf_isom_clone_track(GF_ISOFile *orig_file, u32 orig_track, GF_ISOFile *dest_file, GF_ISOTrackCloneFlags flags, u32 *dest_track)`"
+  },
+  "id": "case-046",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gpac/row-validation-output/case-046",
+  "repo": "/home/kery-qi/yf/gpac",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/home/kery-qi/yf/gpac/row-validation-output/case-046/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-046/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-046/summary.zh.md"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "coders/png.c",
+  "function": "WriteOneJNGImage",
+  "id": "case-028",
+  "type": "Memory Leak"
+}

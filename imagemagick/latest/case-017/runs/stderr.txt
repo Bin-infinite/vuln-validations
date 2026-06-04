@@ -1,0 +1,87 @@
+magick: UnableToOpenConfigureFile `colors.xml' @ warning/configure.c/GetConfigureOptions/722.
+magick: MemoryAllocationFailed `/home/kery-qi/yf/imagemagick-latest-verify/latest-validation-output/case-017/tmp/poc-wide-row.miff' @ error/miff.c/WriteMIFFImage/2211.
+
+=================================================================
+==1592612==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 160 byte(s) in 1 object(s) allocated from:
+    #0 0x5aa7cad63273 in malloc (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0xc8273) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+    #1 0x7bf9110eed01 in AcquireMagickMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:536:10
+    #2 0x7bf9110eed01 in AcquireCriticalMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:622:10
+    #3 0x7bf911223935 in AcquireQuantumInfo /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:119:32
+    #4 0x7bf9116a733d in WriteMIFFImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/miff.c:2140:18
+    #5 0x7bf910dd1002 in WriteImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1353:16
+    #6 0x7bf910dd2983 in WriteImages /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1574:32
+    #7 0x7bf910001ded in CLINoImageOperator /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:4993:16
+    #8 0x7bf90fff1922 in CLIOption /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:5473:7
+    #9 0x7bf90fdb8f11 in ProcessCommandOptions /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:758:3
+    #10 0x7bf90fdba504 in MagickImageCommand /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:1392:5
+    #11 0x7bf90fdb5e45 in MagickCommandGenesis /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:177:14
+    #12 0x5aa7cada4003 in MagickMain /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:162:10
+    #13 0x5aa7cada4003 in main /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:193:10
+    #14 0x7bf90e42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #15 0x7bf90e42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #16 0x5aa7cacc8424 in _start (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0x2d424) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+
+Indirect leak of 4128 byte(s) in 1 object(s) allocated from:
+    #0 0x5aa7cad63d5b in posix_memalign (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0xc8d5b) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+    #1 0x7bf9110ef404 in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:277:7
+    #2 0x7bf9110ef404 in AcquireAlignedMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:355:10
+    #3 0x7bf9110ef404 in AcquireVirtualMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/memory.c:728:30
+    #4 0x7bf911224f1f in AcquireQuantumPixels /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:177:29
+    #5 0x7bf911224f1f in SetQuantumDepth /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:714:10
+    #6 0x7bf9112239d6 in AcquireQuantumInfo /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:124:10
+    #7 0x7bf9116a733d in WriteMIFFImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/miff.c:2140:18
+    #8 0x7bf910dd1002 in WriteImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1353:16
+    #9 0x7bf910dd2983 in WriteImages /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1574:32
+    #10 0x7bf910001ded in CLINoImageOperator /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:4993:16
+    #11 0x7bf90fff1922 in CLIOption /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:5473:7
+    #12 0x7bf90fdb8f11 in ProcessCommandOptions /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:758:3
+    #13 0x7bf90fdba504 in MagickImageCommand /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:1392:5
+    #14 0x7bf90fdb5e45 in MagickCommandGenesis /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:177:14
+    #15 0x5aa7cada4003 in MagickMain /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:162:10
+    #16 0x5aa7cada4003 in main /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:193:10
+    #17 0x7bf90e42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #18 0x7bf90e42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #19 0x5aa7cacc8424 in _start (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0x2d424) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5aa7cad63d5b in posix_memalign (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0xc8d5b) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+    #1 0x7bf9112f597e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/semaphore.c:154:7
+    #2 0x7bf9112f597e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/semaphore.c:200:36
+    #3 0x7bf911223c6e in GetQuantumInfo /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:435:27
+    #4 0x7bf911223992 in AcquireQuantumInfo /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:121:3
+    #5 0x7bf9116a733d in WriteMIFFImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/miff.c:2140:18
+    #6 0x7bf910dd1002 in WriteImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1353:16
+    #7 0x7bf910dd2983 in WriteImages /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1574:32
+    #8 0x7bf910001ded in CLINoImageOperator /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:4993:16
+    #9 0x7bf90fff1922 in CLIOption /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:5473:7
+    #10 0x7bf90fdb8f11 in ProcessCommandOptions /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:758:3
+    #11 0x7bf90fdba504 in MagickImageCommand /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:1392:5
+    #12 0x7bf90fdb5e45 in MagickCommandGenesis /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:177:14
+    #13 0x5aa7cada4003 in MagickMain /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:162:10
+    #14 0x5aa7cada4003 in main /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:193:10
+    #15 0x7bf90e42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7bf90e42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x5aa7cacc8424 in _start (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0x2d424) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+
+Indirect leak of 8 byte(s) in 1 object(s) allocated from:
+    #0 0x5aa7cad63273 in malloc (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0xc8273) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+    #1 0x7bf911224dd3 in AcquireQuantumPixels /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:165:40
+    #2 0x7bf911224dd3 in SetQuantumDepth /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:714:10
+    #3 0x7bf9112239d6 in AcquireQuantumInfo /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/quantum.c:124:10
+    #4 0x7bf9116a733d in WriteMIFFImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../coders/miff.c:2140:18
+    #5 0x7bf910dd1002 in WriteImage /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1353:16
+    #6 0x7bf910dd2983 in WriteImages /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickCore/constitute.c:1574:32
+    #7 0x7bf910001ded in CLINoImageOperator /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:4993:16
+    #8 0x7bf90fff1922 in CLIOption /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/operation.c:5473:7
+    #9 0x7bf90fdb8f11 in ProcessCommandOptions /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:758:3
+    #10 0x7bf90fdba504 in MagickImageCommand /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:1392:5
+    #11 0x7bf90fdb5e45 in MagickCommandGenesis /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../MagickWand/magick-cli.c:177:14
+    #12 0x5aa7cada4003 in MagickMain /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:162:10
+    #13 0x5aa7cada4003 in main /home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/../utilities/magick.c:193:10
+    #14 0x7bf90e42a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #15 0x7bf90e42a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #16 0x5aa7cacc8424 in _start (/home/kery-qi/yf/imagemagick-latest-verify/ImageMagick-7.1.2-24/build/utilities/.libs/magick+0x2d424) (BuildId: 2f73d5eca70d38e6595febd8ce1267b1f2c25500)
+
+SUMMARY: AddressSanitizer: 4360 byte(s) leaked in 4 allocation(s).

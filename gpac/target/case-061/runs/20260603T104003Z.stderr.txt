@@ -1,0 +1,22 @@
+/home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11: runtime error: call to function gf_audio_fmt_parse through pointer to incorrect function type 'unsigned int (*)(const char *)'
+/home/kery-qi/yf/gpac/src/utils/constants.c:656: note: gf_audio_fmt_parse defined here
+    #0 0x7beca3607adc in gf_props_parse_enum /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11
+    #1 0x7beca3607adc in gf_props_parse_value /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:753:19
+    #2 0x7beca36423d2 in gf_filter_parse_prop_solve_env_var /home/kery-qi/yf/gpac/src/filter_core/filter.c:1216:9
+    #3 0x7beca363de76 in gf_filter_parse_args /home/kery-qi/yf/gpac/src/filter_core/filter.c:2430:10
+    #4 0x7beca363b638 in gf_filter_new_finalize /home/kery-qi/yf/gpac/src/filter_core/filter.c:552:2
+    #5 0x7beca3639d91 in gf_filter_new /home/kery-qi/yf/gpac/src/filter_core/filter.c:465:7
+    #6 0x7beca35c45a0 in gf_filter_pid_resolve_link_internal /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:4074:9
+    #7 0x7beca35d4959 in gf_filter_pid_resolve_link_check_loaded /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:4180:9
+    #8 0x7beca35d4959 in gf_filter_pid_init_task /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:5599:12
+    #9 0x7beca3622024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #10 0x7beca361fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #11 0x7beca30975ff in gf_media_import /home/kery-qi/yf/gpac/src/media_tools/media_import.c:1634:2
+    #12 0x639a8a960f60 in import_file /home/kery-qi/yf/gpac/applications/mp4box/fileimport.c:1715:7
+    #13 0x639a8a9240de in do_add_cat /home/kery-qi/yf/gpac/applications/mp4box/mp4box.c:4633:11
+    #14 0x639a8a920165 in mp4box_main /home/kery-qi/yf/gpac/applications/mp4box/mp4box.c:6377:13
+    #15 0x7beca1a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7beca1a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639a8a832e54 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/MP4Box+0x8ee54) (BuildId: 8dc490d1bcd7f7e7aaf1e9fa21c16d09f1f6da45)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11 

@@ -1,0 +1,10 @@
+Verdict: `confirmed`.
+
+The case is validated as `library-harness`: ASan reports a heap-buffer-overflow in `mhasmx_process` at `src/filters/rewrite_mhas.c:199`, caused by the wrapped `u32` size calculation before allocation at line 167.
+
+Final gate passed with `--require-zh-report`.
+
+Artifacts:
+- Result JSON: `/home/kery-qi/yf/gpac/row-validation-output/case-069/result.json`
+- English report: `/home/kery-qi/yf/gpac/row-validation-output/case-069/reports/case.md`
+- Chinese summary: `/home/kery-qi/yf/gpac/row-validation-output/case-069/summary.zh.md`

@@ -1,0 +1,6 @@
+Version: ImageMagick 7.1.2-24 Q16-HDRI x86_64 3c45ab0bf:20260525 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC HDRI 
+Delegates (built-in): bzlib fontconfig freetype jbig jng jpeg lzma pangocairo png tiff webp x xml zlib zstd
+Compiler: clang (18.1.3)

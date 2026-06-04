@@ -1,0 +1,96 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-007/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "call to function sdb_hash through pointer to incorrect function type 'unsigned int (*)(const void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function sdbkv_fini through pointer to incorrect function type 'void (*)(struct ht_pp_kv *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function lang_c_init through pointer to incorrect function type 'bool (*)(struct r_lang_session_t *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function sdb_strdup through pointer to incorrect function type 'void *(*)(const void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function cb_dirpfx through pointer to incorrect function type 'bool (*)(void *, void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function cb_anal_cs through pointer to incorrect function type 'bool (*)(void *, void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function cb_anal_limits through pointer to incorrect function type 'bool (*)(void *, void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function regcmp through pointer to incorrect function type 'int (*)(const void *, const void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function regcmp through pointer to incorrect function type 'int (*)(const void *, const void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function r_reg_item_free through pointer to incorrect function type 'void (*)(void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function cb_color_getter through pointer to incorrect function type 'bool (*)(void *, void *)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function archbits through pointer to incorrect function type 'void (*)(void *, unsigned long)'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "left shift of 1342177280 by 1 places cannot be represented in type 'int'",
+        "sanitizer": "UBSan"
+      },
+      {
+        "detail": "call to function _ac_free through pointer to incorrect function type 'void (*)(void *)'",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "bash",
+    "-lc",
+    "ASAN_OPTIONS=detect_leaks=0 UBSAN_OPTIONS=halt_on_error=0:print_stacktrace=1 build/binr/radare2/radare2 -q -n -e scr.color=0 -e asm.arch=x86 -e asm.bits=64 -c aobj -c q row-validation-output/case-007/inputs/x86_mov_rip.bin"
+  ],
+  "cwd": "/home/kery-qi/yf/radare2",
+  "duration_seconds": 14.224865,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-06-03T17:01:09.029502+00:00",
+  "id": "case-007",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-007/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-007",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-007/pocs",
+  "started_utc": "2026-06-03T17:00:54.804637+00:00",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-007/runs/20260603T170054Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-007/runs/20260603T170054Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 20.0
+}

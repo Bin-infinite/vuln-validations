@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/artifacts",
+  "build_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/build",
+  "id": "case-018",
+  "input_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/inputs",
+  "output_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018",
+  "poc_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/pocs",
+  "record": {
+    "file": "coders/icon.c",
+    "function": "WriteICONImage",
+    "id": "case-018",
+    "type": "Memory Leak"
+  },
+  "report_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/reports",
+  "run_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/runs",
+  "tmp_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/tmp",
+  "workspace_dir": "/home/kery-qi/yf/imagemagick/row-validation-output/case-018/workspace"
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "case-006",
+  "codex_returncode": 0,
+  "duration_seconds": 265.046792,
+  "finished_utc": "2026-06-03T17:37:14.045717+00:00",
+  "last_message": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006",
+  "prompt": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/openjpeg/build/bin",
+    "complete": true,
+    "file": "src/bin/jp2/opj_compress.c",
+    "function": "parse_cmdline_encoder",
+    "harness": {
+      "harness_design_rationale": "Not used",
+      "harness_evidence_role": "Not used",
+      "harness_necessity": "Not used; executable-contained code was validated through the sanitizer-built executable.",
+      "harness_used": "No",
+      "related_library": "Not used",
+      "related_library_entrypoint": "Not used"
+    },
+    "id": "case-006",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006",
+    "repo": "/home/kery-qi/yf/openjpeg",
+    "repo_commit": "6c4a29b00211eb0430fa0e5e890f1ce5c80f409f",
+    "report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/reports/case.md",
+    "result_json": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/result.json",
+    "run_count": 4,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Buffer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/result.json",
+  "row": {
+    "file": "src/bin/jp2/opj_compress.c",
+    "function": "parse_cmdline_encoder",
+    "id": "case-006",
+    "type": "Buffer Overflow"
+  },
+  "row_number": 6,
+  "started_utc": "2026-06-03T17:32:48.998925+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/codex.stdout.txt"
+}

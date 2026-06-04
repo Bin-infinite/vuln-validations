@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023/build",
+  "id": "case-023",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023/pocs",
+  "record": {
+    "file": "src/isomedia/box_code_base.c",
+    "function": "extl_box_read",
+    "id": "case-023",
+    "type": "Integer Overflow"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-023/workspace"
+}

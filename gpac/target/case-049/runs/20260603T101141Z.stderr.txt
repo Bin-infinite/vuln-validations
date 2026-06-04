@@ -1,0 +1,15 @@
+/home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11: runtime error: call to function gf_audio_fmt_parse through pointer to incorrect function type 'unsigned int (*)(const char *)'
+/home/kery-qi/yf/gpac/src/utils/constants.c:656: note: gf_audio_fmt_parse defined here
+    #0 0x7ddcb4007adc in gf_props_parse_enum /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11
+    #1 0x7ddcb4007adc in gf_props_parse_value /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:753:19
+    #2 0x7ddcb40423d2 in gf_filter_parse_prop_solve_env_var /home/kery-qi/yf/gpac/src/filter_core/filter.c:1216:9
+    #3 0x7ddcb403de76 in gf_filter_parse_args /home/kery-qi/yf/gpac/src/filter_core/filter.c:2430:10
+    #4 0x7ddcb403b638 in gf_filter_new_finalize /home/kery-qi/yf/gpac/src/filter_core/filter.c:552:2
+    #5 0x7ddcb4039cc6 in gf_filter_new /home/kery-qi/yf/gpac/src/filter_core/filter.c:483:7
+    #6 0x7ddcb401aa58 in gf_fs_load_filter_internal /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:1393:13
+    #7 0x60781cedfd3d in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1426:15
+    #8 0x7ddcb242a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #9 0x7ddcb242a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #10 0x60781ce023c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11 

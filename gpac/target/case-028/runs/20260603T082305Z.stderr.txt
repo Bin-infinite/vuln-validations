@@ -1,0 +1,43 @@
+[case-028] forced gf_malloc failure in Media_ParseODFrame
+gf_isom_add_sample returned -2
+gf_isom_close returned 0
+
+=================================================================
+==547243==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 128 byte(s) in 5 object(s) allocated from:
+    #0 0x7a83b82fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7a83b8a4e242 in gf_malloc /home/kery-qi/yf/gpac/row-validation-output/case-028/pocs/fail_gf_malloc.c:45
+
+Indirect leak of 256 byte(s) in 13 object(s) allocated from:
+    #0 0x7a83b82fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7a83b8a4e242 in gf_malloc /home/kery-qi/yf/gpac/row-validation-output/case-028/pocs/fail_gf_malloc.c:45
+
+Indirect leak of 80 byte(s) in 1 object(s) allocated from:
+    #0 0x7a83b82fc778 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7a83b60f2c30 in realloc_chain /home/kery-qi/yf/gpac/src/utils/list.c:643
+    #2 0x7a83b60f2c30 in gf_list_add /home/kery-qi/yf/gpac/src/utils/list.c:652
+    #3 0x7a83b67be785 in gf_odf_codec_decode /home/kery-qi/yf/gpac/src/odf/odf_codec.c:169
+    #4 0x7a83b66f6d5f in Media_ParseODFrame /home/kery-qi/yf/gpac/src/isomedia/media_odf.c:282
+    #5 0x7a83b669f4ab in gf_isom_add_sample /home/kery-qi/yf/gpac/src/isomedia/isom_write.c:1173
+    #6 0x5e219edcc9c5 in main /home/kery-qi/yf/gpac/row-validation-output/case-028/pocs/media_odf_harness.c:130
+    #7 0x7a83b442a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #8 0x7a83b442a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #9 0x5e219edcb604 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-028/build/media_odf_harness+0x4604) (BuildId: c8254b21e2941bfa3c54d8a733a898bd672c0104)
+
+Indirect leak of 80 byte(s) in 1 object(s) allocated from:
+    #0 0x7a83b82fc778 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7a83b60f2c30 in realloc_chain /home/kery-qi/yf/gpac/src/utils/list.c:643
+    #2 0x7a83b60f2c30 in gf_list_add /home/kery-qi/yf/gpac/src/utils/list.c:652
+    #3 0x7a83b67c21c5 in AddToODUpdate /home/kery-qi/yf/gpac/src/odf/odf_command.c:233
+    #4 0x7a83b67c21c5 in gf_odf_read_od_update /home/kery-qi/yf/gpac/src/odf/odf_command.c:251
+    #5 0x7a83b67c1691 in gf_odf_parse_command /home/kery-qi/yf/gpac/src/odf/odf_command.c:62
+    #6 0x7a83b67be75c in gf_odf_codec_decode /home/kery-qi/yf/gpac/src/odf/odf_codec.c:167
+    #7 0x7a83b66f6d5f in Media_ParseODFrame /home/kery-qi/yf/gpac/src/isomedia/media_odf.c:282
+    #8 0x7a83b669f4ab in gf_isom_add_sample /home/kery-qi/yf/gpac/src/isomedia/isom_write.c:1173
+    #9 0x5e219edcc9c5 in main /home/kery-qi/yf/gpac/row-validation-output/case-028/pocs/media_odf_harness.c:130
+    #10 0x7a83b442a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #11 0x7a83b442a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #12 0x5e219edcb604 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-028/build/media_odf_harness+0x4604) (BuildId: c8254b21e2941bfa3c54d8a733a898bd672c0104)
+
+SUMMARY: AddressSanitizer: 544 byte(s) leaked in 20 allocation(s).

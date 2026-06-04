@@ -1,0 +1,10 @@
+{
+  "file": "coders/xcf.c",
+  "function": "load_level",
+  "id": "case-008",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

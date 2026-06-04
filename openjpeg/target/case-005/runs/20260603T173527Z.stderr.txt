@@ -1,0 +1,56 @@
+=================================================================
+==1260158==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7d5585300202 at pc 0x641034e31600 bp 0x7ffe4cf1d060 sp 0x7ffe4cf1c800
+WRITE of size 130 at 0x7d5585300202 thread T0
+    #0 0x641034e315ff in vsprintf (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x9b5ff) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+    #1 0x641034e326fe in sprintf (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x9c6fe) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+    #2 0x641034ee6882 in parse_cmdline_decoder /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c:699:13
+    #3 0x641034eea375 in main /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c:1365:9
+    #4 0x7d558762a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #5 0x7d558762a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #6 0x641034e0b7c4 in _start (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x757c4) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e)
+
+Address 0x7d5585300202 is located in stack of thread T0 at offset 514 in frame
+    #0 0x641034ee6387 in parse_cmdline_decoder /home/kery-qi/yf/openjpeg/src/bin/jp2/opj_decompress.c:597
+
+  This frame has 6 object(s):
+    [32, 36) 'prec.i' (line 285)
+    [48, 49) 'mode.i' (line 286)
+    [64, 65) 'comma.i' (line 287)
+    [80, 336) 'long_option' (line 600)
+    [400, 420) 'optlist' (line 611)
+    [464, 514) 'outformat' (line 697) <== Memory access at offset 514 overflows this variable
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow (/home/kery-qi/yf/openjpeg/build/bin/opj_decompress+0x9b5ff) (BuildId: 7523bdf9edc9cb4f835ff6ec9fff45f314e1f67e) in vsprintf
+Shadow bytes around the buggy address:
+  0x7d55852fff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7d5585300000: f1 f1 f1 f1 f8 f2 f8 f2 f8 f2 00 00 00 00 00 00
+  0x7d5585300080: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7d5585300100: 00 00 00 00 00 00 00 00 00 00 f2 f2 f2 f2 f2 f2
+  0x7d5585300180: f2 f2 00 00 04 f2 f2 f2 f2 f2 00 00 00 00 00 00
+=>0x7d5585300200:[02]f3 f3 f3 f3 f3 f3 f3 00 00 00 00 00 00 00 00
+  0x7d5585300280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7d5585300300: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7d5585300380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7d5585300400: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7d5585300480: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1260158==ABORTING

@@ -1,0 +1,11 @@
+/home/kery-qi/yf/gpac/src/filters/reframe_mpgvid.c:1037:28: runtime error: inf is outside the range of representable values of type 'unsigned long'
+    #0 0x7f5ddbe6868e in mpgviddmx_process /home/kery-qi/yf/gpac/src/filters/reframe_mpgvid.c:1037:28
+    #1 0x7f5ddba4ee3a in gf_filter_process_task /home/kery-qi/yf/gpac/src/filter_core/filter.c:3253:7
+    #2 0x7f5ddba22024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #3 0x7f5ddba1fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #4 0x57bd9c33f17b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #5 0x7f5dd9e2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7f5dd9e2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x57bd9c2613c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/filters/reframe_mpgvid.c:1037:28 

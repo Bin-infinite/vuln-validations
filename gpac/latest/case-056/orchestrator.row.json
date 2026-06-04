@@ -1,0 +1,10 @@
+{
+  "case_id": "case-056",
+  "row": {
+    "file": "src/bifs/quantize.c",
+    "function": "Q_EncCoordOnUnitSphere",
+    "id": "case-056",
+    "type": "Integer Overflow"
+  },
+  "row_number": 56
+}

@@ -1,0 +1,12 @@
+=================================================================
+==1245412==ERROR: AddressSanitizer: requested allocation size 0xffffffff80000002 (0xffffffff80001008 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)
+    #0 0x7747696fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x77476920fc13 in r_str_word_get0set /home/kery-qi/yf/radare2/build/../libr/util/str.c:452
+    #2 0x5a7938f9944b in main row-validation-output/case-029/pocs/r_str_word_get0set_overflow.c:18
+    #3 0x77476822a1c9 in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #4 0x77476822a28a in __libc_start_main_impl ../csu/libc-start.c:360
+    #5 0x5a7938f99244 in _start (/home/kery-qi/yf/radare2/row-validation-output/case-029/build/r_str_word_get0set_overflow+0x1244) (BuildId: c306079e21971cdb77e537b6e82bf62a294f83af)
+
+==1245412==HINT: if you don't care about these errors you may set allocator_may_return_null=1
+SUMMARY: AddressSanitizer: allocation-size-too-big ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69 in malloc
+==1245412==ABORTING

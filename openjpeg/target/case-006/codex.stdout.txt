@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+Validated `case-006` with `executable-poc` mode. The sanitizer-built `opj_compress` triggers ASan `stack-buffer-overflow` in `parse_cmdline_encoder` at `src/bin/jp2/opj_compress.c:712` via oversized `-OutFor`.
+
+Final gate passed with Chinese report generated.
+
+`result.json`: `/home/kery-qi/yf/openjpeg/row-validation-output/case-006/result.json`

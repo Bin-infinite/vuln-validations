@@ -1,0 +1,23 @@
+src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'
+    #0 0x63d9c5b813e2 in filter_3x3 /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:467:25
+    #1 0x63d9c5b72dae in filter_slice /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:624:17
+    #2 0x63d9c57cacf4 in worker_func /home/kery-qi/yf/ffmpeg/build/src/libavfilter/pthread.c:48:15
+    #3 0x63d9cbfee275 in run_jobs /home/kery-qi/yf/ffmpeg/build/src/libavutil/slicethread.c:65:9
+    #4 0x63d9cbfede87 in avpriv_slicethread_execute /home/kery-qi/yf/ffmpeg/build/src/libavutil/slicethread.c:214:19
+    #5 0x63d9c57ca80d in thread_execute /home/kery-qi/yf/ffmpeg/build/src/libavfilter/pthread.c:70:5
+    #6 0x63d9c5b715a2 in ff_filter_execute /home/kery-qi/yf/ffmpeg/build/src/libavfilter/internal.h:137:12
+    #7 0x63d9c5b715a2 in filter_frame /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:847:5
+    #8 0x63d9c56f6ab5 in ff_filter_frame_framed /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1009:11
+    #9 0x63d9c56f6ab5 in ff_filter_frame_to_filter /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1161:11
+    #10 0x63d9c56f6ab5 in ff_filter_activate_default /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1223:20
+    #11 0x63d9c56f6ab5 in ff_filter_activate /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1384:11
+    #12 0x63d9c572cf67 in push_frame /home/kery-qi/yf/ffmpeg/build/src/libavfilter/buffersrc.c:184:15
+    #13 0x63d9c572cf67 in av_buffersrc_add_frame_flags /home/kery-qi/yf/ffmpeg/build/src/libavfilter/buffersrc.c:270:15
+    #14 0x63d9c5491d3c in send_frame /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2689:11
+    #15 0x63d9c5491d3c in filter_thread /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2829:19
+    #16 0x63d9c55459e6 in task_wrapper /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_sched.c:2447:11
+    #17 0x63d9c53ebb0c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #18 0x72746829caa3 in start_thread nptl/pthread_create.c:447:8
+    #19 0x727468329c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_convolution.c:467:25 

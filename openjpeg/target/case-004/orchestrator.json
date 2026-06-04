@@ -1,0 +1,50 @@
+{
+  "case_id": "case-004",
+  "codex_returncode": 0,
+  "duration_seconds": 380.141913,
+  "finished_utc": "2026-06-03T17:39:09.140117+00:00",
+  "last_message": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004/codex.last-message.txt",
+  "out_dir": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004",
+  "prompt": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004/prompt.txt",
+  "result": {
+    "binary": "/home/kery-qi/yf/openjpeg/build/bin",
+    "complete": true,
+    "file": "tests/pdf2jp2.c",
+    "function": "main",
+    "harness": {
+      "harness_design_rationale": "Not used.",
+      "harness_evidence_role": "Not used.",
+      "harness_necessity": "Not used; the proof runs the standalone `pdf2jp2` executable source directly.",
+      "harness_used": "no",
+      "related_library": "Not applicable; this case targets executable-contained code in `tests/pdf2jp2.c`.",
+      "related_library_entrypoint": "Not applicable; the entrypoint is `main`."
+    },
+    "id": "case-004",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004",
+    "repo": "/home/kery-qi/yf/openjpeg",
+    "repo_commit": "6c4a29b00211eb0430fa0e5e890f1ce5c80f409f",
+    "report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004/reports/case.md",
+    "result_json": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004/result.json",
+    "run_count": 3,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Buffer Overflow",
+    "warnings": [],
+    "zh_report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004/summary.zh.md"
+  },
+  "result_json": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004/result.json",
+  "row": {
+    "file": "tests/pdf2jp2.c",
+    "function": "main",
+    "id": "case-004",
+    "type": "Buffer Overflow"
+  },
+  "row_number": 4,
+  "started_utc": "2026-06-03T17:32:48.998204+00:00",
+  "status": "completed",
+  "stderr": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004/codex.stderr.txt",
+  "stdout": "/home/kery-qi/yf/openjpeg/row-validation-output/case-004/codex.stdout.txt"
+}

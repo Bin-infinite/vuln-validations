@@ -1,0 +1,8 @@
+Verdict: `confirmed`.
+
+UBSan reproduced the integer overflow twice in `libavcodec/g723_1_parser.c:g723_1_parse` via a `library-harness` validation. Final completion gate passed with Chinese report required.
+
+Artifacts:
+- Result JSON: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/result.json`
+- English report: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/reports/case.md`
+- Chinese summary: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-029/summary.zh.md`

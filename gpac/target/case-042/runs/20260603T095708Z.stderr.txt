@@ -1,0 +1,66 @@
+=================================================================
+==624740==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x515000012980 at pc 0x5e15d46a00c6 bp 0x7fff1efca9d0 sp 0x7fff1efca190
+READ of size 4294967289 at 0x515000012980 thread T0
+    #0 0x5e15d46a00c5 in __asan_memcpy (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0xeb0c5) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+    #1 0x7575fdb220fc in gsfmx_send_packets /home/kery-qi/yf/gpac/src/filters/mux_gsf.c:264:3
+    #2 0x7575fdb204e1 in gsfmx_send_header /home/kery-qi/yf/gpac/src/filters/mux_gsf.c:701:2
+    #3 0x7575fdb1d1da in gsfmx_send_pid_config /home/kery-qi/yf/gpac/src/filters/mux_gsf.c:708:3
+    #4 0x7575fdb1cba7 in gsfmx_configure_pid /home/kery-qi/yf/gpac/src/filters/mux_gsf.c:1074:2
+    #5 0x7575fd7ab5e9 in gf_filter_pid_configure /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:977:6
+    #6 0x7575fd7cf5cb in gf_filter_pid_connect_task /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:1417:3
+    #7 0x7575fd822024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #8 0x7575fd81fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #9 0x5e15d46e517b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #10 0x7575fbc2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x7575fbc2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x5e15d46073c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+0x515000012980 is located 0 bytes after 512-byte region [0x515000012780,0x515000012980)
+allocated by thread T0 here:
+    #0 0x5e15d46a2213 in malloc (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0xed213) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+    #1 0x7575fcaf4820 in gf_bs_new /home/kery-qi/yf/gpac/src/utils/bitstream.c:164:29
+    #2 0x7575fdb202bd in gsfmx_send_header /home/kery-qi/yf/gpac/src/filters/mux_gsf.c:671:16
+    #3 0x7575fdb1d1da in gsfmx_send_pid_config /home/kery-qi/yf/gpac/src/filters/mux_gsf.c:708:3
+    #4 0x7575fdb1cba7 in gsfmx_configure_pid /home/kery-qi/yf/gpac/src/filters/mux_gsf.c:1074:2
+    #5 0x7575fd7ab5e9 in gf_filter_pid_configure /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:977:6
+    #6 0x7575fd7cf5cb in gf_filter_pid_connect_task /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:1417:3
+    #7 0x7575fd822024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #8 0x7575fd81fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #9 0x5e15d46e517b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #10 0x7575fbc2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x7575fbc2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x5e15d46073c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0xeb0c5) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x515000012700: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x515000012780: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x515000012800: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x515000012880: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x515000012900: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x515000012980:[fa]fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x515000012a00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x515000012a80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x515000012b00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x515000012b80: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x515000012c00: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==624740==ABORTING

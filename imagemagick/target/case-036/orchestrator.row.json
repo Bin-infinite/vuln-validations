@@ -1,0 +1,10 @@
+{
+  "case_id": "case-036",
+  "row": {
+    "file": "MagickCore/colorspace.c",
+    "function": "TransformsRGBImage",
+    "id": "case-036",
+    "type": "Memory Leak"
+  },
+  "row_number": 36
+}

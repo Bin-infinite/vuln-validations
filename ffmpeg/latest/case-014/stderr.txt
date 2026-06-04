@@ -1,0 +1,28 @@
+Input #0, lavfi, from 'color=white:s=3x3:r=1:d=1':
+  Duration: N/A, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: wrapped_avframe, yuv420p, 3x3 [SAR 1:1 DAR 1:1], 1 fps, 1 tbr, 1 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> wrapped_avframe (native))
+src/libavfilter/vf_convolution.c:468:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'
+    #0 0x6423df55d082 in filter_3x3 /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_convolution.c:468:25
+    #1 0x6423df54eae6 in filter_slice /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_convolution.c:617:17
+    #2 0x6423df1cf204 in worker_func /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/pthread.c:48:15
+    #3 0x6423e5f50495 in run_jobs /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/slicethread.c:65:9
+    #4 0x6423e5f500a7 in avpriv_slicethread_execute /home/kery-qi/yf/ffmpeg-latest/build/src/libavutil/slicethread.c:214:19
+    #5 0x6423df1ced1d in thread_execute /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/pthread.c:70:5
+    #6 0x6423df54d2e9 in filter_frame /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/vf_convolution.c:842:5
+    #7 0x6423df0eb028 in filter_frame_framed /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:1059:11
+    #8 0x6423df0eb028 in filter_frame_to_filter /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:1213:11
+    #9 0x6423df0eb028 in filter_activate_default /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:1275:20
+    #10 0x6423df0eb028 in ff_filter_activate /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/avfilter.c:1457:49
+    #11 0x6423df12b577 in push_frame /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/buffersrc.c:201:15
+    #12 0x6423df12b577 in av_buffersrc_add_frame_flags /home/kery-qi/yf/ffmpeg-latest/build/src/libavfilter/buffersrc.c:273:15
+    #13 0x6423dee76029 in send_frame /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:3215:11
+    #14 0x6423dee5f539 in filter_thread /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_filter.c:3353:19
+    #15 0x6423def00d86 in task_wrapper /home/kery-qi/yf/ffmpeg-latest/build/src/fftools/ffmpeg_sched.c:2776:11
+    #16 0x6423dedbe0ac in asan_thread_start(void*) asan_interceptors.cpp.o
+    #17 0x7b2bf7e9caa3 in start_thread nptl/pthread_create.c:447:8
+    #18 0x7b2bf7f29c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_convolution.c:468:25 
+timeout: the monitored command dumped core

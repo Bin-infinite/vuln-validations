@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/imagemagick/build/utilities",
+  "complete": true,
+  "file": "coders/miff.c",
+  "function": "WriteMIFFImage",
+  "harness": {
+    "harness_design_rationale": "Not used",
+    "harness_evidence_role": "Not used",
+    "harness_necessity": "Not used; the real sanitizer-built executable can drive the MIFF writer directly.",
+    "harness_used": "No",
+    "related_library": "Not used",
+    "related_library_entrypoint": "Not used"
+  },
+  "id": "case-017",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/imagemagick/row-validation-output/case-017",
+  "repo": "/home/kery-qi/yf/imagemagick",
+  "repo_commit": "3fcd081c0278427fc0e8ac40ef75c0a1537792f7",
+  "report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-017/reports/case.md",
+  "result_json": "/home/kery-qi/yf/imagemagick/row-validation-output/case-017/result.json",
+  "run_count": 6,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Memory Leak",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/imagemagick/row-validation-output/case-017/summary.zh.md"
+}

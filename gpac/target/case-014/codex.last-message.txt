@@ -1,0 +1,9 @@
+Verdict: `confirmed`.
+
+The sanitizer-built `gpac` executable reproduced a UBSan null-pointer diagnostic in `amrdmx_process` at `src/filters/reframe_amr.c:424`. The final completion gate passed with `--require-zh-report`.
+
+Result JSON: [result.json](/home/kery-qi/yf/gpac/row-validation-output/case-014/result.json)
+
+Reports:
+- [case.md](/home/kery-qi/yf/gpac/row-validation-output/case-014/reports/case.md)
+- [summary.zh.md](/home/kery-qi/yf/gpac/row-validation-output/case-014/summary.zh.md)

@@ -1,0 +1,8 @@
+Verdict: `confirmed`.
+
+`case-036` reproduces a LeakSanitizer-reported memory leak in `TransformsRGBImage` at `MagickCore/colorspace.c:2427` using the sanitizer-built `magick` executable. The final completion gate passed with Chinese report required.
+
+Artifacts:
+- [English report](/home/kery-qi/yf/imagemagick/row-validation-output/case-036/reports/case.md)
+- [Chinese summary](/home/kery-qi/yf/imagemagick/row-validation-output/case-036/summary.zh.md)
+- [result.json](/home/kery-qi/yf/imagemagick/row-validation-output/case-036/result.json)

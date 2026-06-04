@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056/build",
+  "id": "case-056",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056/pocs",
+  "record": {
+    "file": "src/bifs/quantize.c",
+    "function": "Q_EncCoordOnUnitSphere",
+    "id": "case-056",
+    "type": "Integer Overflow"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-056/workspace"
+}

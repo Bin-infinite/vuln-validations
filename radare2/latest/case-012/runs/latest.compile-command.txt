@@ -1,0 +1,1 @@
+bash -lc $'clang -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer \t\t$(pkg-config --cflags r_io) \t\t-o \'/home/kery-qi/yf/radare2/latest-validation-output/case-012/build/harness_rebase_v2\' \t\t\'/home/kery-qi/yf/radare2/latest-validation-output/case-012/build/harness_rebase_v2_latest.c\' \t\t$(pkg-config --libs r_io)' 

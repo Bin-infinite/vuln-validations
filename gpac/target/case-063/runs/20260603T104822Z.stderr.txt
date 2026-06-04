@@ -1,0 +1,19 @@
+/home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11: runtime error: call to function gf_pixel_fmt_parse through pointer to incorrect function type 'unsigned int (*)(const char *)'
+/home/kery-qi/yf/gpac/src/utils/constants.c:1227: note: gf_pixel_fmt_parse defined here
+    #0 0x7ec6d9807adc in gf_props_parse_enum /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11
+    #1 0x7ec6d9807adc in gf_props_parse_value /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:753:19
+    #2 0x7ec6d98423d2 in gf_filter_parse_prop_solve_env_var /home/kery-qi/yf/gpac/src/filter_core/filter.c:1216:9
+    #3 0x7ec6d983de76 in gf_filter_parse_args /home/kery-qi/yf/gpac/src/filter_core/filter.c:2430:10
+    #4 0x7ec6d983b638 in gf_filter_new_finalize /home/kery-qi/yf/gpac/src/filter_core/filter.c:552:2
+    #5 0x7ec6d9839c0d in gf_filter_new /home/kery-qi/yf/gpac/src/filter_core/filter.c:478:7
+    #6 0x7ec6d97c45a0 in gf_filter_pid_resolve_link_internal /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:4074:9
+    #7 0x7ec6d97d4959 in gf_filter_pid_resolve_link_check_loaded /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:4180:9
+    #8 0x7ec6d97d4959 in gf_filter_pid_init_task /home/kery-qi/yf/gpac/src/filter_core/filter_pid.c:5599:12
+    #9 0x7ec6d9822024 in gf_fs_thread_proc /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2418:3
+    #10 0x7ec6d981fc14 in gf_fs_run /home/kery-qi/yf/gpac/src/filter_core/filter_session.c:2726:3
+    #11 0x5bc765c3e17b in gpac_main /home/kery-qi/yf/gpac/applications/gpac/gpac.c:1585:7
+    #12 0x7ec6d7c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7ec6d7c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x5bc765b603c4 in _start (/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/gpac+0x523c4) (BuildId: a7d10bc3c7b0039909915eec16916d1f65ac74ed)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/gpac/src/filter_core/filter_props.c:56:11 

@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+UBSan reproduced a signed integer overflow in `libavformat/mov.c:mov_build_index` via the sanitizer-built `ffprobe` executable, using the crafted `elst-overflow` MOV/MP4 input. Final gate passed with Chinese report required.
+
+`result.json`: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-030/result.json`

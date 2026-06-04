@@ -1,0 +1,5 @@
+LD_LIBRARY_PATH=/tmp/gpac-latest-wt/bin/gcc \
+/tmp/gpac-latest-wt/bin/gcc/gpac \
+'fin:src=null:pck=10@0:ptime=1/1000:#CodecID=stpp:#StreamType=text' \
+'nhmlw:nhmlonly' \
+-o /tmp/gpac-latest-recheck-20260604/cases/case-004/inputs/stpp-null-packet.nhml

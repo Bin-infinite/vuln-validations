@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+UBSan reproduced the null pointer dereference in `GetESD` at `src/isomedia/track.c:81` in 2 captured runs. Validation mode was `library-harness`, and the final completion gate passed with the Chinese report required.
+
+`result.json`: `/tmp/gpac-latest-recheck-20260604/cases/case-017/result.json`

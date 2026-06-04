@@ -1,0 +1,11 @@
+{
+  "file": "src/filters/reframe_amr.c",
+  "function": "amrdmx_process",
+  "id": "case-014",
+  "runs": 8,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan"
+  ],
+  "type": "Null Pointer Dereference"
+}

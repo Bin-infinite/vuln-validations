@@ -1,0 +1,10 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "binary_sha256": null,
+  "created_utc": "2026-06-03T17:13:36.437935+00:00",
+  "record_source": "/home/kery-qi/yf/radare2/row-validation-output/case-018/row.json",
+  "record_source_type": "record_file",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "repo_dirty": true
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "case-019",
+  "row": {
+    "file": "coders/viff.c",
+    "function": "WriteVIFFImage",
+    "id": "case-019",
+    "type": "Memory Leak"
+  },
+  "row_number": 19
+}

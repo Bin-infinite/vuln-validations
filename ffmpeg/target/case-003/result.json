@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavformat/hlsenc.c",
+  "function": "parse_playlist",
+  "harness": {
+    "harness_design_rationale": "No self-written harness was compiled or used; the PoC script only prepares local input files and runs the sanitizer-built executable.",
+    "harness_evidence_role": "None; confirmation is based solely on captured runs of /home/kery-qi/yf/ffmpeg/build/ffmpeg.",
+    "harness_necessity": "No harness was needed because the vulnerable muxer path is reachable through the real `ffmpeg` command-line interface.",
+    "harness_used": "No",
+    "related_library": "libavformat, linked into /home/kery-qi/yf/ffmpeg/build/ffmpeg",
+    "related_library_entrypoint": "HLS muxer initialization through `avformat_write_header`, reached from the `ffmpeg` executable."
+  },
+  "id": "case-003",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-003",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-003/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-003/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-003/summary.zh.md"
+}

@@ -1,0 +1,2818 @@
+OpenAI Codex v0.136.0
+--------
+workdir: /home/kery-qi/yf/ffmpeg
+model: gpt-5.5
+provider: popcornapi
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 019e8d49-d08f-7ca0-8580-4e72ae92f972
+--------
+user
+Use $sanitizer-vuln-validator for exactly one CSV-row vulnerability case.
+
+Repository: /home/kery-qi/yf/ffmpeg
+Sanitizer binary: /home/kery-qi/yf/ffmpeg/build
+Output directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+CSV source: /home/kery-qi/yf/ffmpeg/FFmpeg.csv
+CSV row number: 27
+CSV row JSON: {"file": "libavfilter/vf_convolution.c", "function": "filter_3x3", "id": "case-027", "type": "Integer Overflow"}
+Skill helper scripts: /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts
+
+Suggested initialization command:
+
+```bash
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init \
+  --repo /home/kery-qi/yf/ffmpeg \
+  --binary /home/kery-qi/yf/ffmpeg/build \
+  --record /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/row.json \
+  --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+```
+
+Requirements:
+- Use $sanitizer-vuln-validator for exactly one case.
+- Do not process any other CSV rows.
+- Initialize the case workspace from the CSV row JSON.
+- Respect the validation mode constraint: library code may use a harness, but executable-contained code must be confirmed by running the sanitizer-built executable.
+- Write reports/case.md and summary.zh.md.
+- Run: check_completion.py --out OUTPUT --require-zh-report
+- Leave OUTPUT/result.json for the orchestrator.
+- In your final response, state the verdict and the result.json path.
+
+
+codex
+I’ll use `sanitizer-vuln-validator` for this single row only. I’m going to initialize the case workspace, inspect `vf_convolution.c::filter_3x3`, then decide whether an FFmpeg executable input or a library harness is the valid proof path.
+exec
+/bin/bash -lc 'rg -n "filter_3x3|typedef.*ConvolutionContext|convolution|query_formats|config_input|filter_frame" libavfilter/vf_convolution.c' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+31:#include "convolution.h"
+38:static const AVOption convolution_options[] = {
+61:AVFILTER_DEFINE_CLASS(convolution);
+456:static void filter_3x3(uint8_t *dst, int width,
+668:    if (!strcmp(ctx->filter->name, "convolution")) {
+711:                    s->filter[i] = filter_3x3;
+785:    if (!strcmp(ctx->filter->name, "convolution")) {
+801:        ff_convolution_init_x86(s);
+824:static int config_input(AVFilterLink *inlink)
+830:static int filter_frame(AVFilterLink *inlink, AVFrame *in)
+851:    return ff_filter_frame(outlink, out);
+866:static const AVFilterPad convolution_inputs[] = {
+870:        .config_props = config_input,
+871:        .filter_frame = filter_frame,
+877:const AVFilter ff_vf_convolution = {
+878:    .name          = "convolution",
+879:    .description   = NULL_IF_CONFIG_SMALL("Apply convolution filter."),
+881:    .priv_class    = &convolution_class,
+882:    FILTER_INPUTS(convolution_inputs),
+908:    FILTER_INPUTS(convolution_inputs),
+924:    FILTER_INPUTS(convolution_inputs),
+940:    FILTER_INPUTS(convolution_inputs),
+956:    FILTER_INPUTS(convolution_inputs),
+972:    FILTER_INPUTS(convolution_inputs),
+
+exec
+/bin/bash -lc "find build -maxdepth 2 -type f \\( -perm -111 -o -name 'ffmpeg*' -o -name '*.a' -o -name '*.so*' \\) | head -80" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+build/libswscale/libswscale.a
+build/doc/ffmpeg.1
+build/doc/ffmpeg-codecs.pod
+build/doc/ffmpeg-formats.pod
+build/doc/ffmpeg-bitstream-filters.pod.d
+build/doc/ffmpeg-utils.pod
+build/doc/ffmpeg-utils.pod.d
+build/doc/ffmpeg-resampler.pod
+build/doc/ffmpeg-scaler.pod.d
+build/doc/ffmpeg-filters.pod.d
+build/doc/ffmpeg.pod
+build/doc/ffmpeg-resampler.1
+build/doc/ffmpeg-resampler.pod.d
+build/doc/ffmpeg-all.pod
+build/doc/ffmpeg-all.1
+build/doc/ffmpeg-scaler.pod
+build/doc/ffmpeg-formats.1
+build/doc/ffmpeg-devices.pod
+build/doc/ffmpeg-devices.pod.d
+build/doc/ffmpeg-bitstream-filters.1
+build/doc/ffmpeg-codecs.pod.d
+build/doc/ffmpeg-protocols.pod
+build/doc/ffmpeg-codecs.1
+build/doc/ffmpeg.pod.d
+build/doc/print_options
+build/doc/ffmpeg-formats.pod.d
+build/doc/ffmpeg-protocols.pod.d
+build/doc/ffmpeg-filters.pod
+build/doc/ffmpeg-devices.1
+build/doc/ffmpeg-protocols.1
+build/doc/ffmpeg-utils.1
+build/doc/ffmpeg-bitstream-filters.pod
+build/doc/ffmpeg-scaler.1
+build/doc/ffmpeg-filters.1
+build/doc/ffmpeg-all.pod.d
+build/libavutil/libavutil.a
+build/ffprobe
+build/libavcodec/libavcodec.a
+build/libswresample/libswresample.a
+build/libavdevice/libavdevice.a
+build/ffprobe_g
+build/ffmpeg_g
+build/fftools/ffmpeg_hw.o
+build/fftools/ffmpeg_mux.o
+build/fftools/ffmpeg_sched.o
+build/fftools/ffmpeg_mux.d
+build/fftools/ffmpeg_sched.d
+build/fftools/ffmpeg.d
+build/fftools/ffmpeg_enc.d
+build/fftools/ffmpeg_dec.o
+build/fftools/ffmpeg_filter.o
+build/fftools/ffmpeg_hw.d
+build/fftools/ffmpeg_demux.o
+build/fftools/ffmpeg_enc.o
+build/fftools/ffmpeg_filter.d
+build/fftools/ffmpeg_dec.d
+build/fftools/ffmpeg_opt.o
+build/fftools/ffmpeg.o
+build/fftools/ffmpeg_opt.d
+build/fftools/ffmpeg_mux_init.d
+build/fftools/ffmpeg_demux.d
+build/fftools/ffmpeg_mux_init.o
+build/libavformat/libavformat.a
+build/ffmpeg
+build/libavfilter/libavfilter.a
+
+exec
+/bin/bash -lc 'git status --short' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+?? FFmpeg.csv
+?? build/
+?? row-validation-output/
+?? validation-output/
+
+exec
+/bin/bash -lc "printf '%s
+' '{\"file\":\"libavfilter/vf_convolution.c\",\"function\":\"filter_3x3\",\"id\":\"case-027\",\"type\":\"Integer Overflow\"}' > /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/row.json
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py init \\
+  --repo /home/kery-qi/yf/ffmpeg \\
+  --binary /home/kery-qi/yf/ffmpeg/build \\
+  --record /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/row.json \\
+  --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+initialized /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+case: case-027
+
+codex
+The workspace is initialized. The target code is a libavfilter video filter and there is a sanitizer-built `build/ffmpeg`, so I’m treating the confirming path as an `executable-poc`: the final evidence has to come from running FFmpeg itself through `-vf convolution`, not from a standalone harness.
+exec
+/bin/bash -lc "sed -n '640,860p' libavfilter/vf_convolution.c" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+            }
+            if (mode != MATRIX_COLUMN)
+                dst += dstride;
+        }
+    }
+
+    return 0;
+}
+
+static int param_init(AVFilterContext *ctx)
+{
+    ConvolutionContext *s = ctx->priv;
+    AVFilterLink *inlink = ctx->inputs[0];
+    const AVPixFmtDescriptor *desc = av_pix_fmt_desc_get(inlink->format);
+    int p, i;
+
+    s->depth = desc->comp[0].depth;
+    s->max = (1 << s->depth) - 1;
+
+    s->planewidth[1] = s->planewidth[2] = AV_CEIL_RSHIFT(inlink->w, desc->log2_chroma_w);
+    s->planewidth[0] = s->planewidth[3] = inlink->w;
+    s->planeheight[1] = s->planeheight[2] = AV_CEIL_RSHIFT(inlink->h, desc->log2_chroma_h);
+    s->planeheight[0] = s->planeheight[3] = inlink->h;
+
+    s->nb_planes = av_pix_fmt_count_planes(inlink->format);
+    s->nb_threads = ff_filter_get_nb_threads(ctx);
+    s->bpc = (s->depth + 7) / 8;
+
+    if (!strcmp(ctx->filter->name, "convolution")) {
+        for (i = 0; i < 4; i++) {
+            int *matrix = (int *)s->matrix[i];
+            char *orig, *p, *arg, *saveptr = NULL;
+            float sum = 1.f;
+
+            p = orig = av_strdup(s->matrix_str[i]);
+            if (p) {
+                s->matrix_length[i] = 0;
+                s->rdiv[i] = s->user_rdiv[i];
+                sum = 0.f;
+
+                while (s->matrix_length[i] < 49) {
+                    if (!(arg = av_strtok(p, " |", &saveptr)))
+                        break;
+
+                    p = NULL;
+                    sscanf(arg, "%d", &matrix[s->matrix_length[i]]);
+                    sum += matrix[s->matrix_length[i]];
+                    s->matrix_length[i]++;
+                }
+
+                av_freep(&orig);
+                if (!(s->matrix_length[i] & 1)) {
+                    av_log(ctx, AV_LOG_ERROR, "number of matrix elements must be odd\n");
+                    return AVERROR(EINVAL);
+                }
+            }
+
+            if (s->mode[i] == MATRIX_ROW) {
+                s->filter[i] = filter_row;
+                s->setup[i] = setup_row;
+                s->size[i] = s->matrix_length[i];
+            } else if (s->mode[i] == MATRIX_COLUMN) {
+                s->filter[i] = filter_column;
+                s->setup[i] = setup_column;
+                s->size[i] = s->matrix_length[i];
+            } else if (s->matrix_length[i] == 9) {
+                s->size[i] = 3;
+
+                if (!memcmp(matrix, same3x3, sizeof(same3x3))) {
+                    s->copy[i] = 1;
+                } else {
+                    s->filter[i] = filter_3x3;
+                    s->copy[i] = 0;
+                }
+                s->setup[i] = setup_3x3;
+            } else if (s->matrix_length[i] == 25) {
+                s->size[i] = 5;
+                if (!memcmp(matrix, same5x5, sizeof(same5x5))) {
+                    s->copy[i] = 1;
+                } else {
+                    s->filter[i] = filter_5x5;
+                    s->copy[i] = 0;
+                }
+                s->setup[i] = setup_5x5;
+            } else if (s->matrix_length[i] == 49) {
+                s->size[i] = 7;
+                if (!memcmp(matrix, same7x7, sizeof(same7x7))) {
+                    s->copy[i] = 1;
+                } else {
+                    s->filter[i] = filter_7x7;
+                    s->copy[i] = 0;
+                }
+                s->setup[i] = setup_7x7;
+            } else {
+                return AVERROR(EINVAL);
+            }
+
+            if (sum == 0)
+                sum = 1;
+            if (s->rdiv[i] == 0)
+                s->rdiv[i] = 1. / sum;
+
+            if (s->copy[i] && (s->rdiv[i] != 1. || s->bias[i] != 0.))
+                s->copy[i] = 0;
+        }
+    } else if (!strcmp(ctx->filter->name, "prewitt")) {
+        for (i = 0; i < 4; i++) {
+            s->filter[i] = filter_prewitt;
+            s->copy[i] = !((1 << i) & s->planes);
+            s->size[i] = 3;
+            s->setup[i] = setup_3x3;
+            s->rdiv[i] = s->scale;
+            s->bias[i] = s->delta;
+        }
+    } else if (!strcmp(ctx->filter->name, "roberts")) {
+        for (i = 0; i < 4; i++) {
+            s->filter[i] = filter_roberts;
+            s->copy[i] = !((1 << i) & s->planes);
+            s->size[i] = 3;
+            s->setup[i] = setup_3x3;
+            s->rdiv[i] = s->scale;
+            s->bias[i] = s->delta;
+        }
+    } else if (!strcmp(ctx->filter->name, "sobel")) {
+        ff_sobel_init(s, s->depth, s->nb_planes);
+    } else if (!strcmp(ctx->filter->name, "kirsch")) {
+        for (i = 0; i < 4; i++) {
+            s->filter[i] = filter_kirsch;
+            s->copy[i] = !((1 << i) & s->planes);
+            s->size[i] = 3;
+            s->setup[i] = setup_3x3;
+            s->rdiv[i] = s->scale;
+            s->bias[i] = s->delta;
+        }
+    } else if (!strcmp(ctx->filter->name, "scharr")) {
+        for (i = 0; i < 4; i++) {
+            s->filter[i] = filter_scharr;
+            s->copy[i] = !((1 << i) & s->planes);
+            s->size[i] = 3;
+            s->setup[i] = setup_3x3;
+            s->rdiv[i] = s->scale;
+            s->bias[i] = s->delta;
+        }
+    }
+
+    if (!strcmp(ctx->filter->name, "convolution")) {
+        if (s->depth > 8) {
+            for (p = 0; p < s->nb_planes; p++) {
+                if (s->mode[p] == MATRIX_ROW)
+                    s->filter[p] = filter16_row;
+                else if (s->mode[p] == MATRIX_COLUMN)
+                    s->filter[p] = filter16_column;
+                else if (s->size[p] == 3)
+                    s->filter[p] = filter16_3x3;
+                else if (s->size[p] == 5)
+                    s->filter[p] = filter16_5x5;
+                else if (s->size[p] == 7)
+                    s->filter[p] = filter16_7x7;
+            }
+        }
+#if CONFIG_CONVOLUTION_FILTER && ARCH_X86_64
+        ff_convolution_init_x86(s);
+#endif
+    } else if (!strcmp(ctx->filter->name, "prewitt")) {
+        if (s->depth > 8)
+            for (p = 0; p < s->nb_planes; p++)
+                s->filter[p] = filter16_prewitt;
+    } else if (!strcmp(ctx->filter->name, "roberts")) {
+        if (s->depth > 8)
+            for (p = 0; p < s->nb_planes; p++)
+                s->filter[p] = filter16_roberts;
+    } else if (!strcmp(ctx->filter->name, "kirsch")) {
+        if (s->depth > 8)
+            for (p = 0; p < s->nb_planes; p++)
+                s->filter[p] = filter16_kirsch;
+    } else if (!strcmp(ctx->filter->name, "scharr")) {
+        if (s->depth > 8)
+            for (p = 0; p < s->nb_planes; p++)
+                s->filter[p] = filter16_scharr;
+    }
+
+    return 0;
+}
+
+static int config_input(AVFilterLink *inlink)
+{
+    AVFilterContext *ctx = inlink->dst;
+    return param_init(ctx);
+}
+
+static int filter_frame(AVFilterLink *inlink, AVFrame *in)
+{
+    AVFilterContext *ctx = inlink->dst;
+    ConvolutionContext *s = ctx->priv;
+    AVFilterLink *outlink = ctx->outputs[0];
+    AVFrame *out;
+    ThreadData td;
+
+    out = ff_get_video_buffer(outlink, outlink->w, outlink->h);
+    if (!out) {
+        av_frame_free(&in);
+        return AVERROR(ENOMEM);
+    }
+    av_frame_copy_props(out, in);
+
+    td.in = in;
+    td.out = out;
+    ff_filter_execute(ctx, filter_slice, &td, NULL,
+                      FFMIN3(s->planeheight[1], s->planewidth[1], s->nb_threads));
+
+    av_frame_free(&in);
+    return ff_filter_frame(outlink, out);
+}
+
+static int process_command(AVFilterContext *ctx, const char *cmd, const char *args,
+                           char *res, int res_len, int flags)
+{
+    int ret;
+
+    ret = ff_filter_process_command(ctx, cmd, args, res, res_len, flags);
+    if (ret < 0)
+
+exec
+/bin/bash -lc "sed -n '1,120p' libavfilter/vf_convolution.c" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/*
+ * Copyright (c) 2012-2013 Oka Motofumi (chikuzen.mo at gmail dot com)
+ * Copyright (c) 2015 Paul B Mahol
+ *
+ * This file is part of FFmpeg.
+ *
+ * FFmpeg is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 2.1 of the License, or (at your option) any later version.
+ *
+ * FFmpeg is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+ * Lesser General Public License for more details.
+ *
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with FFmpeg; if not, write to the Free Software
+ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
+ */
+
+#include "config_components.h"
+
+#include "libavutil/avstring.h"
+#include "libavutil/imgutils.h"
+#include "libavutil/intreadwrite.h"
+#include "libavutil/mem_internal.h"
+#include "libavutil/opt.h"
+#include "libavutil/pixdesc.h"
+#include "avfilter.h"
+#include "convolution.h"
+#include "internal.h"
+#include "video.h"
+
+#define OFFSET(x) offsetof(ConvolutionContext, x)
+#define FLAGS AV_OPT_FLAG_VIDEO_PARAM|AV_OPT_FLAG_FILTERING_PARAM|AV_OPT_FLAG_RUNTIME_PARAM
+
+static const AVOption convolution_options[] = {
+    { "0m", "set matrix for 1st plane", OFFSET(matrix_str[0]), AV_OPT_TYPE_STRING, {.str="0 0 0 0 1 0 0 0 0"}, 0, 0, FLAGS },
+    { "1m", "set matrix for 2nd plane", OFFSET(matrix_str[1]), AV_OPT_TYPE_STRING, {.str="0 0 0 0 1 0 0 0 0"}, 0, 0, FLAGS },
+    { "2m", "set matrix for 3rd plane", OFFSET(matrix_str[2]), AV_OPT_TYPE_STRING, {.str="0 0 0 0 1 0 0 0 0"}, 0, 0, FLAGS },
+    { "3m", "set matrix for 4th plane", OFFSET(matrix_str[3]), AV_OPT_TYPE_STRING, {.str="0 0 0 0 1 0 0 0 0"}, 0, 0, FLAGS },
+    { "0rdiv", "set rdiv for 1st plane", OFFSET(user_rdiv[0]), AV_OPT_TYPE_FLOAT, {.dbl=0.0}, 0.0, INT_MAX, FLAGS},
+    { "1rdiv", "set rdiv for 2nd plane", OFFSET(user_rdiv[1]), AV_OPT_TYPE_FLOAT, {.dbl=0.0}, 0.0, INT_MAX, FLAGS},
+    { "2rdiv", "set rdiv for 3rd plane", OFFSET(user_rdiv[2]), AV_OPT_TYPE_FLOAT, {.dbl=0.0}, 0.0, INT_MAX, FLAGS},
+    { "3rdiv", "set rdiv for 4th plane", OFFSET(user_rdiv[3]), AV_OPT_TYPE_FLOAT, {.dbl=0.0}, 0.0, INT_MAX, FLAGS},
+    { "0bias", "set bias for 1st plane", OFFSET(bias[0]), AV_OPT_TYPE_FLOAT, {.dbl=0.0}, 0.0, INT_MAX, FLAGS},
+    { "1bias", "set bias for 2nd plane", OFFSET(bias[1]), AV_OPT_TYPE_FLOAT, {.dbl=0.0}, 0.0, INT_MAX, FLAGS},
+    { "2bias", "set bias for 3rd plane", OFFSET(bias[2]), AV_OPT_TYPE_FLOAT, {.dbl=0.0}, 0.0, INT_MAX, FLAGS},
+    { "3bias", "set bias for 4th plane", OFFSET(bias[3]), AV_OPT_TYPE_FLOAT, {.dbl=0.0}, 0.0, INT_MAX, FLAGS},
+    { "0mode", "set matrix mode for 1st plane", OFFSET(mode[0]), AV_OPT_TYPE_INT, {.i64=MATRIX_SQUARE}, 0, MATRIX_NBMODES-1, FLAGS, .unit = "mode" },
+    { "1mode", "set matrix mode for 2nd plane", OFFSET(mode[1]), AV_OPT_TYPE_INT, {.i64=MATRIX_SQUARE}, 0, MATRIX_NBMODES-1, FLAGS, .unit = "mode" },
+    { "2mode", "set matrix mode for 3rd plane", OFFSET(mode[2]), AV_OPT_TYPE_INT, {.i64=MATRIX_SQUARE}, 0, MATRIX_NBMODES-1, FLAGS, .unit = "mode" },
+    { "3mode", "set matrix mode for 4th plane", OFFSET(mode[3]), AV_OPT_TYPE_INT, {.i64=MATRIX_SQUARE}, 0, MATRIX_NBMODES-1, FLAGS, .unit = "mode" },
+    { "square", "square matrix",     0, AV_OPT_TYPE_CONST, {.i64=MATRIX_SQUARE}, 0, 0, FLAGS, .unit = "mode" },
+    { "row",    "single row matrix", 0, AV_OPT_TYPE_CONST, {.i64=MATRIX_ROW}   , 0, 0, FLAGS, .unit = "mode" },
+    { "column", "single column matrix", 0, AV_OPT_TYPE_CONST, {.i64=MATRIX_COLUMN}, 0, 0, FLAGS, .unit = "mode" },
+    { NULL }
+};
+
+AVFILTER_DEFINE_CLASS(convolution);
+
+static const int same3x3[9] = {0, 0, 0,
+                               0, 1, 0,
+                               0, 0, 0};
+
+static const int same5x5[25] = {0, 0, 0, 0, 0,
+                                0, 0, 0, 0, 0,
+                                0, 0, 1, 0, 0,
+                                0, 0, 0, 0, 0,
+                                0, 0, 0, 0, 0};
+
+static const int same7x7[49] = {0, 0, 0, 0, 0, 0, 0,
+                                0, 0, 0, 0, 0, 0, 0,
+                                0, 0, 0, 0, 0, 0, 0,
+                                0, 0, 0, 1, 0, 0, 0,
+                                0, 0, 0, 0, 0, 0, 0,
+                                0, 0, 0, 0, 0, 0, 0,
+                                0, 0, 0, 0, 0, 0, 0};
+
+static const enum AVPixelFormat pix_fmts[] = {
+    AV_PIX_FMT_YUVA444P, AV_PIX_FMT_YUV444P, AV_PIX_FMT_YUV440P,
+    AV_PIX_FMT_YUVJ444P, AV_PIX_FMT_YUVJ440P,
+    AV_PIX_FMT_YUVA422P, AV_PIX_FMT_YUV422P, AV_PIX_FMT_YUVA420P, AV_PIX_FMT_YUV420P,
+    AV_PIX_FMT_YUVJ422P, AV_PIX_FMT_YUVJ420P,
+    AV_PIX_FMT_YUVJ411P, AV_PIX_FMT_YUV411P, AV_PIX_FMT_YUV410P,
+    AV_PIX_FMT_YUV420P9, AV_PIX_FMT_YUV422P9, AV_PIX_FMT_YUV444P9,
+    AV_PIX_FMT_YUV420P10, AV_PIX_FMT_YUV422P10, AV_PIX_FMT_YUV444P10,
+    AV_PIX_FMT_YUV420P12, AV_PIX_FMT_YUV422P12, AV_PIX_FMT_YUV444P12, AV_PIX_FMT_YUV440P12,
+    AV_PIX_FMT_YUV420P14, AV_PIX_FMT_YUV422P14, AV_PIX_FMT_YUV444P14,
+    AV_PIX_FMT_YUV420P16, AV_PIX_FMT_YUV422P16, AV_PIX_FMT_YUV444P16,
+    AV_PIX_FMT_YUVA420P9, AV_PIX_FMT_YUVA422P9, AV_PIX_FMT_YUVA444P9,
+    AV_PIX_FMT_YUVA420P10, AV_PIX_FMT_YUVA422P10, AV_PIX_FMT_YUVA444P10,
+    AV_PIX_FMT_YUVA422P12, AV_PIX_FMT_YUVA444P12,
+    AV_PIX_FMT_YUVA420P16, AV_PIX_FMT_YUVA422P16, AV_PIX_FMT_YUVA444P16,
+    AV_PIX_FMT_GBRP, AV_PIX_FMT_GBRP9, AV_PIX_FMT_GBRP10,
+    AV_PIX_FMT_GBRP12, AV_PIX_FMT_GBRP14, AV_PIX_FMT_GBRP16,
+    AV_PIX_FMT_GBRAP, AV_PIX_FMT_GBRAP10, AV_PIX_FMT_GBRAP12, AV_PIX_FMT_GBRAP16,
+    AV_PIX_FMT_GRAY8, AV_PIX_FMT_GRAY9, AV_PIX_FMT_GRAY10, AV_PIX_FMT_GRAY12, AV_PIX_FMT_GRAY14, AV_PIX_FMT_GRAY16,
+    AV_PIX_FMT_NONE
+};
+
+typedef struct ThreadData {
+    AVFrame *in, *out;
+} ThreadData;
+
+static void filter16_prewitt(uint8_t *dstp, int width,
+                             float scale, float delta, const int *const matrix,
+                             const uint8_t *c[], int peak, int radius,
+                             int dstride, int stride, int size)
+{
+    uint16_t *dst = (uint16_t *)dstp;
+    int x;
+
+    for (x = 0; x < width; x++) {
+        float suma = AV_RN16A(&c[0][2 * x]) * -1 + AV_RN16A(&c[1][2 * x]) * -1 + AV_RN16A(&c[2][2 * x]) * -1 +
+                     AV_RN16A(&c[6][2 * x]) *  1 + AV_RN16A(&c[7][2 * x]) *  1 + AV_RN16A(&c[8][2 * x]) *  1;
+        float sumb = AV_RN16A(&c[0][2 * x]) * -1 + AV_RN16A(&c[2][2 * x]) *  1 + AV_RN16A(&c[3][2 * x]) * -1 +
+                     AV_RN16A(&c[5][2 * x]) *  1 + AV_RN16A(&c[6][2 * x]) * -1 + AV_RN16A(&c[8][2 * x]) *  1;
+
+
+exec
+/bin/bash -lc "sed -n '430,535p' libavfilter/vf_convolution.c" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+        for (i = 0; i < 49; i++)
+            sum += c[i][x] * matrix[i];
+
+        sum = (int)(sum * rdiv + bias + 0.5f);
+        dst[x] = av_clip_uint8(sum);
+    }
+}
+
+static void filter_5x5(uint8_t *dst, int width,
+                       float rdiv, float bias, const int *const matrix,
+                       const uint8_t *c[], int peak, int radius,
+                       int dstride, int stride, int size)
+{
+    int x;
+
+    for (x = 0; x < width; x++) {
+        int i, sum = 0;
+
+        for (i = 0; i < 25; i++)
+            sum += c[i][x] * matrix[i];
+
+        sum = (int)(sum * rdiv + bias + 0.5f);
+        dst[x] = av_clip_uint8(sum);
+    }
+}
+
+static void filter_3x3(uint8_t *dst, int width,
+                       float rdiv, float bias, const int *const matrix,
+                       const uint8_t *c[], int peak, int radius,
+                       int dstride, int stride, int size)
+{
+    const uint8_t *c0 = c[0], *c1 = c[1], *c2 = c[2];
+    const uint8_t *c3 = c[3], *c4 = c[4], *c5 = c[5];
+    const uint8_t *c6 = c[6], *c7 = c[7], *c8 = c[8];
+    int x;
+
+    for (x = 0; x < width; x++) {
+        int sum = c0[x] * matrix[0] + c1[x] * matrix[1] + c2[x] * matrix[2] +
+                  c3[x] * matrix[3] + c4[x] * matrix[4] + c5[x] * matrix[5] +
+                  c6[x] * matrix[6] + c7[x] * matrix[7] + c8[x] * matrix[8];
+        sum = (int)(sum * rdiv + bias + 0.5f);
+        dst[x] = av_clip_uint8(sum);
+    }
+}
+
+static void filter_row(uint8_t *dst, int width,
+                       float rdiv, float bias, const int *const matrix,
+                       const uint8_t *c[], int peak, int radius,
+                       int dstride, int stride, int size)
+{
+    int x;
+
+    for (x = 0; x < width; x++) {
+        int i, sum = 0;
+
+        for (i = 0; i < 2 * radius + 1; i++)
+            sum += c[i][x] * matrix[i];
+
+        sum = (int)(sum * rdiv + bias + 0.5f);
+        dst[x] = av_clip_uint8(sum);
+    }
+}
+
+static void filter_column(uint8_t *dst, int height,
+                          float rdiv, float bias, const int *const matrix,
+                          const uint8_t *c[], int peak, int radius,
+                          int dstride, int stride, int size)
+{
+    DECLARE_ALIGNED(64, int, sum)[16];
+
+    for (int y = 0; y < height; y++) {
+        memset(sum, 0, sizeof(sum));
+
+        for (int i = 0; i < 2 * radius + 1; i++) {
+            for (int off16 = 0; off16 < 16; off16++)
+                sum[off16] += c[i][0 + y * stride + off16] * matrix[i];
+        }
+
+        for (int off16 = 0; off16 < 16; off16++) {
+            sum[off16] = (int)(sum[off16] * rdiv + bias + 0.5f);
+            dst[off16] = av_clip_uint8(sum[off16]);
+        }
+        dst += dstride;
+    }
+}
+
+static void setup_5x5(int radius, const uint8_t *c[], const uint8_t *src, int stride,
+                      int x, int w, int y, int h, int bpc)
+{
+    int i;
+
+    for (i = 0; i < 25; i++) {
+        int xoff = FFABS(x + ((i % 5) - 2));
+        int yoff = FFABS(y + (i / 5) - 2);
+
+        xoff = xoff >= w ? 2 * w - 1 - xoff : xoff;
+        yoff = yoff >= h ? 2 * h - 1 - yoff : yoff;
+
+        c[i] = src + xoff * bpc + yoff * stride;
+    }
+}
+
+static void setup_7x7(int radius, const uint8_t *c[], const uint8_t *src, int stride,
+                      int x, int w, int y, int h, int bpc)
+{
+    int i;
+
+exec
+/bin/bash -lc "file build/ffmpeg build/ffmpeg_g && ldd build/ffmpeg | sed -n '1,40p'" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+build/ffmpeg:   ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=07081bc6bd21457d2bbcc130ba19ccb3025866a2, for GNU/Linux 3.2.0, with debug_info, not stripped
+build/ffmpeg_g: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=07081bc6bd21457d2bbcc130ba19ccb3025866a2, for GNU/Linux 3.2.0, with debug_info, not stripped
+	linux-vdso.so.1 (0x000077856a365000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000077855ab17000)
+	libdrm.so.2 => /lib/x86_64-linux-gnu/libdrm.so.2 (0x000077856a32d000)
+	libxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x000077856a304000)
+	libxcb-shm.so.0 => /lib/x86_64-linux-gnu/libxcb-shm.so.0 (0x000077856a2ff000)
+	libxcb-shape.so.0 => /lib/x86_64-linux-gnu/libxcb-shape.so.0 (0x000077856a2fa000)
+	libxcb-xfixes.so.0 => /lib/x86_64-linux-gnu/libxcb-xfixes.so.0 (0x000077856a2ee000)
+	libasound.so.2 => /lib/x86_64-linux-gnu/libasound.so.2 (0x000077855aa0d000)
+	libbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x000077856a2da000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000077855a9f1000)
+	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x000077855a9bf000)
+	libresolv.so.2 => /lib/x86_64-linux-gnu/libresolv.so.2 (0x000077856a2c7000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000077855a991000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000077855a600000)
+	/lib64/ld-linux-x86-64.so.2 (0x000077856a367000)
+	libXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x000077855a98b000)
+	libXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x000077855a983000)
+	libbsd.so.0 => /lib/x86_64-linux-gnu/libbsd.so.0 (0x000077855a96d000)
+	libmd.so.0 => /lib/x86_64-linux-gnu/libmd.so.0 (0x000077855a95e000)
+
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py summarize --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 && find /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 -maxdepth 2 -type f | sort' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.runs.md
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/case.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/manifest.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/orchestrator.row.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/prompt.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/row.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.runs.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.runs.md
+
+exec
+/bin/bash -lc "build/ffmpeg -version | sed -n '1,12p'" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+ffmpeg version n7.0.3 Copyright (c) 2000-2025 the FFmpeg developers
+built with Ubuntu clang version 18.1.3 (1ubuntu1)
+configuration: --cc=clang --enable-debug --disable-stripping --disable-optimizations --disable-asm --disable-inline-asm --disable-x86asm --extra-cflags='-g -O1 -fno-omit-frame-pointer -fsanitize=address,undefined' --extra-ldflags='-fsanitize=address,undefined'
+libavutil      59.  8.100 / 59.  8.100
+libavcodec     61.  3.100 / 61.  3.100
+libavformat    61.  1.100 / 61.  1.100
+libavdevice    61.  1.100 / 61.  1.100
+libavfilter    10.  1.100 / 10.  1.100
+libswscale      8.  1.100 /  8.  1.100
+libswresample   5.  1.100 /  5.  1.100
+
+codex
+The build has ASan and UBSan enabled, with assembly disabled, which is useful here because the C `filter_3x3` path is reachable. The suspected overflow is in the `int` arithmetic that multiplies 8-bit pixels by user-controlled matrix coefficients.
+apply patch
+patch: completed
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+
+codex
+I’ve added a minimal FFmpeg-run PoC script under this case’s `pocs/` directory. Next I’m running it through the validator wrapper so the sanitizer environment and logs are captured in the case workspace.
+exec
+/bin/bash -lc "nl -ba libavfilter/vf_convolution.c | sed -n '456,475p'" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+   456	static void filter_3x3(uint8_t *dst, int width,
+   457	                       float rdiv, float bias, const int *const matrix,
+   458	                       const uint8_t *c[], int peak, int radius,
+   459	                       int dstride, int stride, int size)
+   460	{
+   461	    const uint8_t *c0 = c[0], *c1 = c[1], *c2 = c[2];
+   462	    const uint8_t *c3 = c[3], *c4 = c[4], *c5 = c[5];
+   463	    const uint8_t *c6 = c[6], *c7 = c[7], *c8 = c[8];
+   464	    int x;
+   465	
+   466	    for (x = 0; x < width; x++) {
+   467	        int sum = c0[x] * matrix[0] + c1[x] * matrix[1] + c2[x] * matrix[2] +
+   468	                  c3[x] * matrix[3] + c4[x] * matrix[4] + c5[x] * matrix[5] +
+   469	                  c6[x] * matrix[6] + c7[x] * matrix[7] + c8[x] * matrix[8];
+   470	        sum = (int)(sum * rdiv + bias + 0.5f);
+   471	        dst[x] = av_clip_uint8(sum);
+   472	    }
+   473	}
+   474	
+   475	static void filter_row(uint8_t *dst, int width,
+
+exec
+/bin/bash -lc 'git rev-parse HEAD && git describe --always --dirty --tags' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+n7.0.3
+
+exec
+/bin/bash -lc "chmod +x /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run \\
+  --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 \\
+  --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 \\
+  --timeout 20 \\
+  -- /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh" in /home/kery-qi/yf/ffmpeg
+exec
+/bin/bash -lc 'sha256sum build/ffmpeg build/libavfilter/libavfilter.a row-validation-output/case-027/pocs/run-poc.sh' in /home/kery-qi/yf/ffmpeg
+ succeeded in 268ms:
+ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6  build/ffmpeg
+eebc45c1b5bb2e3895ec0d9c6a2248d095282ab625ccac7edaa0b0e9c105012d  build/libavfilter/libavfilter.a
+a0e06569bd70e13314eff0802493e7732778e2d6549d2c6b802fe4902efb565b  row-validation-output/case-027/pocs/run-poc.sh
+
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+
+ succeeded in 2979ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh"
+  ],
+  "cwd": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "duration_seconds": 2.957517,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T11:42:42.692963+00:00",
+  "id": "case-027",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs",
+  "started_utc": "2026-06-03T11:42:39.735446+00:00",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 20.0
+}
+
+codex
+The first confirming run produced a UBSan signed-integer-overflow diagnostic in `filter_3x3`. I’m rerunning once more for reproducibility and then I’ll write the reports against the captured logs.
+exec
+/bin/bash -lc "sed -n '1,80p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'
+    #0 0x63d9c5b813e2 in filter_3x3 /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:467:25
+    #1 0x63d9c5b72dae in filter_slice /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:624:17
+    #2 0x63d9c57cacf4 in worker_func /home/kery-qi/yf/ffmpeg/build/src/libavfilter/pthread.c:48:15
+    #3 0x63d9cbfee275 in run_jobs /home/kery-qi/yf/ffmpeg/build/src/libavutil/slicethread.c:65:9
+    #4 0x63d9cbfede87 in avpriv_slicethread_execute /home/kery-qi/yf/ffmpeg/build/src/libavutil/slicethread.c:214:19
+    #5 0x63d9c57ca80d in thread_execute /home/kery-qi/yf/ffmpeg/build/src/libavfilter/pthread.c:70:5
+    #6 0x63d9c5b715a2 in ff_filter_execute /home/kery-qi/yf/ffmpeg/build/src/libavfilter/internal.h:137:12
+    #7 0x63d9c5b715a2 in filter_frame /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:847:5
+    #8 0x63d9c56f6ab5 in ff_filter_frame_framed /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1009:11
+    #9 0x63d9c56f6ab5 in ff_filter_frame_to_filter /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1161:11
+    #10 0x63d9c56f6ab5 in ff_filter_activate_default /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1223:20
+    #11 0x63d9c56f6ab5 in ff_filter_activate /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1384:11
+    #12 0x63d9c572cf67 in push_frame /home/kery-qi/yf/ffmpeg/build/src/libavfilter/buffersrc.c:184:15
+    #13 0x63d9c572cf67 in av_buffersrc_add_frame_flags /home/kery-qi/yf/ffmpeg/build/src/libavfilter/buffersrc.c:270:15
+    #14 0x63d9c5491d3c in send_frame /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2689:11
+    #15 0x63d9c5491d3c in filter_thread /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2829:19
+    #16 0x63d9c55459e6 in task_wrapper /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_sched.c:2447:11
+    #17 0x63d9c53ebb0c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #18 0x72746829caa3 in start_thread nptl/pthread_create.c:447:8
+    #19 0x727468329c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_convolution.c:467:25 
+
+exec
+/bin/bash -lc "sed -n '1,220p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+# case-027 - sanitizer validation report
+
+## Verdict
+
+- Status: pending
+- Sanitizer evidence: pending
+- Reason: pending
+
+## Target
+
+- Repository: /home/kery-qi/yf/ffmpeg
+- Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+- Worktree dirty at init: True
+- Binary: /home/kery-qi/yf/ffmpeg/build
+- Binary SHA-256: None
+- Sanitizer family: 
+
+## Validation Mode
+
+- Mode: pending
+- Mode reason: pending
+- Confirming target: pending
+- Auxiliary harness used: pending
+
+## Harness Details
+
+- Harness used: pending
+- Harness necessity: pending
+- Related library: pending
+- Related library API/entrypoint: pending
+- Harness design rationale: pending
+- Harness evidence role: pending
+
+## Workspace
+
+- Output directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+- Workspace directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/workspace
+- Build directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/build
+- PoC directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs
+- Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs
+- Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs
+- Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts
+- Shared read-only artifacts: pending
+
+## Case
+
+- ID: case-027
+- File: libavfilter/vf_convolution.c
+- Function: filter_3x3
+- Type: Integer Overflow
+- Notes: 
+
+## PoC
+
+- Files: pending
+- Command: pending
+- Working directory: pending
+- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+- Timeout: pending
+
+## Evidence
+
+- Run log: pending
+- Exit code: pending
+- Sanitizer kind: pending
+- Relevant excerpt: pending
+- Relevant stack/source frames: pending
+
+## Reasoning
+
+pending
+
+## Limitations
+
+pending
+
+## Remediation Hint
+
+pending
+
+exec
+/bin/bash -lc 'find /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs -maxdepth 1 -type f | sort' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.run.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stdout.txt
+
+exec
+/bin/bash -lc "python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py run \\
+  --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 \\
+  --cwd /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 \\
+  --timeout 20 \\
+  -- /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh" in /home/kery-qi/yf/ffmpeg
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+
+ succeeded in 2664ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh"
+  ],
+  "cwd": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "duration_seconds": 2.646174,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T11:43:00.170029+00:00",
+  "id": "case-027",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs",
+  "started_utc": "2026-06-03T11:42:57.523855+00:00",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 20.0
+}
+
+codex
+The second run also reproduced the same UBSan finding. I’m checking the report gate’s expected fields now so the English and Chinese reports satisfy the orchestrator contract without hand-editing `result.json`.
+exec
+/bin/bash -lc "sed -n '1,220p' /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/generate_zh_report.py" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+#!/usr/bin/env python3
+"""Generate a Chinese report for one sanitizer validation case."""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+import check_completion
+
+
+STATUS_LABELS = {
+    "confirmed": "成功验证",
+    "unconfirmed": "未成功验证",
+    "ambiguous": "证据不明确",
+    "skipped": "已跳过",
+    "blocked": "阻塞",
+    None: "未完成",
+}
+
+
+def die(message: str) -> None:
+    print(f"error: {message}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+def read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        die(f"{path}: invalid JSON: {exc}")
+
+
+def md_cell(value: Any) -> str:
+    text = "" if value is None else str(value)
+    text = text.replace("\n", " ").replace("\r", " ").replace("|", "\\|")
+    return text.strip() or "-"
+
+
+def relative_link(base: Path, target: Path) -> str:
+    try:
+        return target.resolve().relative_to(base.resolve()).as_posix()
+    except ValueError:
+        return str(target)
+
+
+def first_matching_line(text: str, labels: list[str]) -> str:
+    label_pattern = "|".join(re.escape(label) for label in labels)
+    pattern = re.compile(rf"^\s*(?:[-*]\s*)?(?:{label_pattern})\s*[:：]\s*(.+?)\s*$", re.I | re.M)
+    match = pattern.search(text)
+    return match.group(1).strip() if match else ""
+
+
+def field_value(text: str, label: str) -> str:
+    return first_matching_line(text, [label]).strip()
+
+
+def present_or_unknown(value: str) -> str:
+    value = value.strip()
+    if not value or value.lower().strip("`*_:.") in {"pending", "none", "n/a", "na"}:
+        return "未填写"
+    return value
+
+
+def yes_like(value: str) -> bool:
+    return value.strip().strip("`*_:.").lower() in {"yes", "true", "y", "1", "used", "使用", "是", "有"}
+
+
+def section_excerpt(text: str, heading: str, max_chars: int = 220) -> str:
+    pattern = re.compile(rf"^##\s+{re.escape(heading)}\s*$", re.I | re.M)
+    match = pattern.search(text)
+    if not match:
+        return ""
+    rest = text[match.end() :]
+    next_heading = re.search(r"^##\s+", rest, re.M)
+    section = rest[: next_heading.start()] if next_heading else rest
+    lines = [line.strip("-* \t") for line in section.splitlines() if line.strip()]
+    return "；".join(lines)[:max_chars]
+
+
+def report_reason(report_text: str) -> str:
+    return (
+        first_matching_line(report_text, ["Reason", "原因"])
+        or section_excerpt(report_text, "Reasoning")
+        or section_excerpt(report_text, "Limitations")
+        or "未填写原因"
+    )
+
+
+def load_runs(out: Path) -> list[dict[str, Any]]:
+    runs: list[dict[str, Any]] = []
+    for path in sorted((out / "runs").glob("*.run.json")):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        if isinstance(data, dict):
+            data["_path"] = str(path)
+            runs.append(data)
+    return runs
+
+
+def sanitizer_evidence(runs: list[dict[str, Any]]) -> str:
+    found: list[str] = []
+    for run in runs:
+        classification = run.get("classification", {})
+        if not isinstance(classification, dict):
+            continue
+        for item in classification.get("findings", []):
+            if not isinstance(item, dict):
+                continue
+            sanitizer = item.get("sanitizer", "")
+            detail = item.get("detail", "")
+            if not detail or detail == sanitizer:
+                continue
+            text = f"{sanitizer}: {detail}".strip(": ")
+            if text and text not in found:
+                found.append(text)
+        if not found:
+            for sanitizer in classification.get("sanitizers", []):
+                if sanitizer and sanitizer not in found:
+                    found.append(str(sanitizer))
+    return "；".join(found[:4]) or "无"
+
+
+def generate_report(out: Path, output: Path, allow_incomplete: bool) -> str:
+    manifest_path = out / "manifest.json"
+    case_path = out / "case.json"
+    report_path = out / "reports" / "case.md"
+    if not manifest_path.is_file():
+        die(f"missing manifest: {manifest_path}")
+    if not case_path.is_file():
+        die(f"missing case metadata: {case_path}")
+
+    check_args = argparse.Namespace(
+        allow_pending_text=False,
+        allow_external_evidence=False,
+        require_runs_for_all=False,
+    )
+    result = check_completion.check_case(out, check_args)
+    if not result.get("complete") and not allow_incomplete:
+        issues = "；".join(str(issue) for issue in result.get("issues", []))
+        die(f"completion gate failed; finish the English report first or pass --allow-incomplete: {issues}")
+
+    manifest = read_json(manifest_path)
+    case_data = read_json(case_path)
+    record = case_data.get("record", {})
+    report_text = report_path.read_text(encoding="utf-8", errors="replace") if report_path.is_file() else ""
+    runs = load_runs(out)
+    status = result.get("status")
+    mode = result.get("mode")
+    status_label = STATUS_LABELS.get(status, status or "未完成")
+    success_line = "成功验证" if status == "confirmed" else "未成功验证"
+    generated = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+
+    lines = [
+        "# Sanitizer 漏洞验证报告",
+        "",
+        f"- 生成时间: {generated}",
+        f"- 输出目录: `{out}`",
+        "",
+        "## 验证结论",
+        "",
+        f"- 结论: **{success_line}**",
+        f"- 状态: `{status_label}`",
+        f"- 验证模式: `{mode or '未填写'}`",
+        f"- Sanitizer 证据: {sanitizer_evidence(runs)}",
+        f"- 运行次数: {len(runs)}",
+        f"- 原因: {report_reason(report_text)}",
+        "",
+        "## 目标信息",
+        "",
+        f"- 仓库: `{manifest.get('repo', '')}`",
+        f"- Commit: `{manifest.get('repo_commit', '')}`",
+        f"- 初始化时工作区有未提交变更: `{manifest.get('repo_dirty', '')}`",
+        f"- Sanitizer 二进制: `{manifest.get('binary', '')}`",
+        f"- 二进制 SHA-256: `{manifest.get('binary_sha256', '')}`",
+        f"- 记录来源: `{manifest.get('record_source', '')}`",
+        f"- 记录来源类型: `{manifest.get('record_source_type', '')}`",
+        "",
+        "## Case 信息",
+        "",
+        f"- ID: `{record.get('id', '')}`",
+        f"- 文件: `{record.get('file', '')}`",
+        f"- 函数: `{record.get('function', '')}`",
+        f"- 类型: `{record.get('type', '')}`",
+        f"- 说明: {record.get('description') or record.get('notes') or '无'}",
+        "",
+    ]
+
+    harness_used = field_value(report_text, "Harness used")
+    if mode == "library-harness" or yes_like(harness_used):
+        lines.extend(
+            [
+                "## Harness 说明",
+                "",
+                f"- 是否使用自编 harness: {present_or_unknown(harness_used)}",
+                f"- 为什么必须使用 harness: {present_or_unknown(field_value(report_text, 'Harness necessity'))}",
+                f"- 关联 lib/library: {present_or_unknown(field_value(report_text, 'Related library'))}",
+                f"- 关联 API/入口点: {present_or_unknown(field_value(report_text, 'Related library API/entrypoint'))}",
+                f"- 为什么这样写 harness: {present_or_unknown(field_value(report_text, 'Harness design rationale'))}",
+                f"- Harness 证据角色: {present_or_unknown(field_value(report_text, 'Harness evidence role'))}",
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
+            "## 运行与证据",
+            "",
+            "| 序号 | Exit code | Sanitizer | stdout | stderr | run JSON |",
+            "| ---: | ---: | --- | --- | --- | --- |",
+        ]
+    )
+
+
+exec
+/bin/bash -lc 'find /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs -maxdepth 1 -type f | sort' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.run.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stdout.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.run.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stdout.txt
+
+exec
+/bin/bash -lc "sed -n '1,240p' /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+#!/usr/bin/env python3
+"""Check that a single sanitizer validation case has a final verdict."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+
+CASE_SUBDIRS = ["workspace", "build", "pocs", "inputs", "runs", "reports", "artifacts", "tmp"]
+FINAL_STATUSES = {"confirmed", "unconfirmed", "ambiguous", "skipped", "blocked"}
+RUN_REQUIRED_STATUSES = {"confirmed", "unconfirmed", "ambiguous"}
+VALIDATION_MODES = {"library-harness", "executable-poc"}
+STATUS_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\*\*)?(?:status|verdict)(?:\*\*)?\s*:\s*`?([A-Za-z0-9_.-]+)`?",
+    re.IGNORECASE | re.MULTILINE,
+)
+MODE_RE = re.compile(
+    r"^\s*(?:[-*]\s*)?(?:\*\*)?mode(?:\*\*)?\s*:\s*`?([A-Za-z0-9_.-]+)`?",
+    re.IGNORECASE | re.MULTILINE,
+)
+FIELD_RE_TEMPLATE = r"^\s*(?:[-*]\s*)?(?:\*\*)?{label}(?:\*\*)?\s*:\s*(.+?)\s*$"
+
+
+def die(message: str) -> None:
+    print(f"error: {message}", file=sys.stderr)
+    raise SystemExit(2)
+
+
+def read_json(path: Path) -> Any:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        die(f"{path}: invalid JSON: {exc}")
+
+
+def normalize_token(value: str) -> str:
+    return value.strip().strip("`*_:.").lower()
+
+
+def extract(pattern: re.Pattern[str], text: str) -> str | None:
+    match = pattern.search(text)
+    return normalize_token(match.group(1)) if match else None
+
+
+def extract_field(report_text: str, label: str) -> str:
+    pattern = re.compile(FIELD_RE_TEMPLATE.format(label=re.escape(label)), re.IGNORECASE | re.MULTILINE)
+    match = pattern.search(report_text)
+    return match.group(1).strip() if match else ""
+
+
+def is_empty_field(value: str) -> bool:
+    normalized = value.strip().strip("`*_:.").lower()
+    return normalized in {"", "pending", "none", "n/a", "na", "not applicable", "无", "不适用"}
+
+
+def is_yes_field(value: str) -> bool:
+    normalized = value.strip().strip("`*_:.").lower()
+    return normalized in {"yes", "true", "y", "1", "used", "使用", "是", "有"}
+
+
+def pending_hits(report_text: str) -> list[dict[str, Any]]:
+    hits: list[dict[str, Any]] = []
+    for line_no, line in enumerate(report_text.splitlines(), 1):
+        if "pending" in line.lower():
+            hits.append({"line": line_no, "text": line[:240]})
+    return hits
+
+
+def run_jsons_for(out: Path) -> list[Path]:
+    return sorted((out / "runs").glob("*.run.json"))
+
+
+def load_run_jsons(paths: list[Path]) -> tuple[list[dict[str, Any]], list[str]]:
+    runs: list[dict[str, Any]] = []
+    errors: list[str] = []
+    for path in paths:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            errors.append(f"{path}: cannot read run JSON: {exc}")
+            continue
+        if not isinstance(data, dict):
+            errors.append(f"{path}: run JSON is not an object")
+            continue
+        runs.append(data)
+    return runs, errors
+
+
+def has_sanitizer_detection(runs: list[dict[str, Any]]) -> bool:
+    for run in runs:
+        classification = run.get("classification", {})
+        if isinstance(classification, dict) and classification.get("sanitizer_detected"):
+            return True
+    return False
+
+
+def check_case(out: Path, args: argparse.Namespace) -> dict[str, Any]:
+    issues: list[str] = []
+    warnings: list[str] = []
+
+    if not out.is_dir():
+        return {"id": "", "status": None, "mode": None, "complete": False, "issues": [f"missing output directory: {out}"], "warnings": []}
+
+    for subdir in CASE_SUBDIRS:
+        path = out / subdir
+        if not path.is_dir():
+            issues.append(f"missing workspace subdirectory: {path}")
+
+    manifest_path = out / "manifest.json"
+    case_path = out / "case.json"
+    if not manifest_path.is_file():
+        issues.append(f"missing manifest: {manifest_path}")
+        manifest = {}
+    else:
+        manifest = read_json(manifest_path)
+
+    if not case_path.is_file():
+        issues.append(f"missing case metadata: {case_path}")
+        case_data = {}
+    else:
+        case_data = read_json(case_path)
+    record = case_data.get("record", {}) if isinstance(case_data, dict) else {}
+
+    report = out / "reports" / "case.md"
+    status: str | None = None
+    mode: str | None = None
+    harness_fields: dict[str, str] = {}
+    if not report.is_file():
+        issues.append(f"missing report: {report}")
+        report_text = ""
+    else:
+        report_text = report.read_text(encoding="utf-8", errors="replace")
+        status = extract(STATUS_RE, report_text)
+        mode = extract(MODE_RE, report_text)
+        harness_fields = {
+            "harness_used": extract_field(report_text, "Harness used"),
+            "harness_necessity": extract_field(report_text, "Harness necessity"),
+            "related_library": extract_field(report_text, "Related library"),
+            "related_library_entrypoint": extract_field(report_text, "Related library API/entrypoint"),
+            "harness_design_rationale": extract_field(report_text, "Harness design rationale"),
+            "harness_evidence_role": extract_field(report_text, "Harness evidence role"),
+        }
+
+        if not status:
+            issues.append(f"missing final Status/Verdict line in report: {report}")
+        elif status == "pending":
+            issues.append(f"report status is still pending: {report}")
+        elif status not in FINAL_STATUSES:
+            issues.append(f"report status {status!r} is not one of: {', '.join(sorted(FINAL_STATUSES))}")
+
+        if not mode:
+            issues.append(f"missing validation Mode line in report: {report}")
+        elif mode == "pending":
+            issues.append(f"validation mode is still pending: {report}")
+        elif mode not in VALIDATION_MODES:
+            issues.append(f"validation mode {mode!r} is not one of: {', '.join(sorted(VALIDATION_MODES))}")
+
+        harness_required = mode == "library-harness" or is_yes_field(harness_fields.get("harness_used", ""))
+        if harness_required:
+            required_harness_fields = [
+                "harness_necessity",
+                "related_library",
+                "related_library_entrypoint",
+                "harness_design_rationale",
+                "harness_evidence_role",
+            ]
+            for field in required_harness_fields:
+                if is_empty_field(harness_fields.get(field, "")):
+                    issues.append(f"harness report is missing required detail: {field}")
+
+        if not args.allow_pending_text:
+            hits = pending_hits(report_text)
+            if hits:
+                shown = "; ".join(f"line {hit['line']}: {hit['text']}" for hit in hits[:5])
+                suffix = "" if len(hits) <= 5 else f"; plus {len(hits) - 5} more"
+                issues.append(f"report still contains pending placeholder text: {shown}{suffix}")
+
+    run_paths = run_jsons_for(out)
+    runs, run_errors = load_run_jsons(run_paths)
+    issues.extend(run_errors)
+
+    if status in RUN_REQUIRED_STATUSES and not run_paths and not args.allow_external_evidence:
+        issues.append(f"status {status!r} requires at least one captured run JSON under {out / 'runs'}")
+
+    if status == "confirmed" and not args.allow_external_evidence and not has_sanitizer_detection(runs):
+        issues.append("confirmed report has no captured sanitizer-detected run JSON")
+
+    if args.require_runs_for_all and not run_paths:
+        issues.append(f"no captured run JSON under {out / 'runs'}")
+
+    if status in {"skipped", "blocked"} and not run_paths:
+        warnings.append(f"status {status!r} has no captured run; acceptable if the report explains why")
+
+    return {
+        "id": case_data.get("id", ""),
+        "file": record.get("file", ""),
+        "function": record.get("function", ""),
+        "type": record.get("type", ""),
+        "status": status,
+        "mode": mode,
+        "harness": harness_fields,
+        "complete": not issues,
+        "ok": not issues,
+        "issues": issues,
+        "warnings": warnings,
+        "out": str(out),
+        "report": str(report),
+        "zh_report": str(out / "summary.zh.md"),
+        "result_json": str(out / "result.json"),
+        "run_count": len(run_paths),
+        "sanitizer_detected": has_sanitizer_detection(runs),
+        "binary": manifest.get("binary", ""),
+        "repo": manifest.get("repo", ""),
+        "repo_commit": manifest.get("repo_commit", ""),
+    }
+
+
+def print_text(result: dict[str, Any]) -> None:
+    marker = "PASS" if result["complete"] else "FAIL"
+    print(f"Completion check: {marker}")
+    print(f"Case: {result.get('id') or '<unknown>'}")
+    print(f"Status: {result.get('status') or 'missing'}")
+    print(f"Validation mode: {result.get('mode') or 'missing'}")
+    print(f"Runs: {result.get('run_count', 0)}")
+    print()
+    for issue in result.get("issues", []):
+        print(f"- {issue}")
+    for warning in result.get("warnings", []):
+        print(f"- warning: {warning}")
+
+
+def check_zh_report(out: Path, args: argparse.Namespace, result: dict[str, Any]) -> None:
+    summary_path = Path(args.zh_report).resolve() if args.zh_report else out / "summary.zh.md"
+    issues: list[str] = []
+    if not summary_path.is_file():
+
+exec
+/bin/bash -lc 'cat /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.run.json' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts",
+  "classification": {
+    "findings": [
+      {
+        "detail": "signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'",
+        "sanitizer": "UBSan"
+      }
+    ],
+    "sanitizer_detected": true,
+    "sanitizers": [
+      "UBSan"
+    ]
+  },
+  "command": [
+    "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh"
+  ],
+  "cwd": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "duration_seconds": 2.646174,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T11:43:00.170029+00:00",
+  "id": "case-027",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs",
+  "started_utc": "2026-06-03T11:42:57.523855+00:00",
+  "stderr": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 20.0
+}
+
+exec
+/bin/bash -lc "sed -n '1,160p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'
+    #0 0x55ad7c11b3e2 in filter_3x3 /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:467:25
+    #1 0x55ad7c10cdae in filter_slice /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:624:17
+    #2 0x55ad7bd64cf4 in worker_func /home/kery-qi/yf/ffmpeg/build/src/libavfilter/pthread.c:48:15
+    #3 0x55ad82588275 in run_jobs /home/kery-qi/yf/ffmpeg/build/src/libavutil/slicethread.c:65:9
+    #4 0x55ad82587e87 in avpriv_slicethread_execute /home/kery-qi/yf/ffmpeg/build/src/libavutil/slicethread.c:214:19
+    #5 0x55ad7bd6480d in thread_execute /home/kery-qi/yf/ffmpeg/build/src/libavfilter/pthread.c:70:5
+    #6 0x55ad7c10b5a2 in ff_filter_execute /home/kery-qi/yf/ffmpeg/build/src/libavfilter/internal.h:137:12
+    #7 0x55ad7c10b5a2 in filter_frame /home/kery-qi/yf/ffmpeg/build/src/libavfilter/vf_convolution.c:847:5
+    #8 0x55ad7bc90ab5 in ff_filter_frame_framed /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1009:11
+    #9 0x55ad7bc90ab5 in ff_filter_frame_to_filter /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1161:11
+    #10 0x55ad7bc90ab5 in ff_filter_activate_default /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1223:20
+    #11 0x55ad7bc90ab5 in ff_filter_activate /home/kery-qi/yf/ffmpeg/build/src/libavfilter/avfilter.c:1384:11
+    #12 0x55ad7bcc6f67 in push_frame /home/kery-qi/yf/ffmpeg/build/src/libavfilter/buffersrc.c:184:15
+    #13 0x55ad7bcc6f67 in av_buffersrc_add_frame_flags /home/kery-qi/yf/ffmpeg/build/src/libavfilter/buffersrc.c:270:15
+    #14 0x55ad7ba2bd3c in send_frame /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2689:11
+    #15 0x55ad7ba2bd3c in filter_thread /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_filter.c:2829:19
+    #16 0x55ad7badf9e6 in task_wrapper /home/kery-qi/yf/ffmpeg/build/src/fftools/ffmpeg_sched.c:2447:11
+    #17 0x55ad7b985b0c in asan_thread_start(void*) asan_interceptors.cpp.o
+    #18 0x7883cdc9caa3 in start_thread nptl/pthread_create.c:447:8
+    #19 0x7883cdd29c6b in clone3 misc/../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior src/libavfilter/vf_convolution.c:467:25 
+
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+
+codex
+The report checker requires a final status and mode, no remaining `pending` placeholders, and sanitizer-detected run JSON for `confirmed`. I have the needed evidence, so I’m replacing the template with a concise evidence-backed report.
+exec
+/bin/bash -lc "sed -n '240,420p' /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+    if not summary_path.is_file():
+        issues.append(f"missing Chinese report: {summary_path}")
+    elif summary_path.stat().st_size == 0:
+        issues.append(f"Chinese report is empty: {summary_path}")
+    else:
+        summary_text = summary_path.read_text(encoding="utf-8", errors="replace")
+        for term in ["验证结论", "成功验证", "未成功验证"]:
+            if term not in summary_text:
+                issues.append(f"Chinese report missing required term: {term}")
+        harness = result.get("harness", {})
+        harness_used = harness.get("harness_used", "") if isinstance(harness, dict) else ""
+        if result.get("mode") == "library-harness" or is_yes_field(str(harness_used)):
+            for term in ["Harness 说明", "为什么必须使用 harness", "关联 lib/library", "为什么这样写 harness"]:
+                if term not in summary_text:
+                    issues.append(f"Chinese report missing required harness term: {term}")
+    if issues:
+        result["complete"] = False
+        result["ok"] = False
+        result.setdefault("issues", []).extend(issues)
+
+
+def cmd_check(args: argparse.Namespace) -> int:
+    out = Path(args.out).resolve()
+    result = check_case(out, args)
+    if args.require_zh_report:
+        check_zh_report(out, args, result)
+
+    if not result.get("complete"):
+        result["ok"] = False
+
+    result_path = Path(args.result_json).resolve() if args.result_json else out / "result.json"
+    result_path.parent.mkdir(parents=True, exist_ok=True)
+    result["result_json"] = str(result_path)
+    result_path.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+    if args.json:
+        print(json.dumps(result, indent=2, sort_keys=True))
+    else:
+        print_text(result)
+    return 0 if result["complete"] else 1
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, help="single-case output directory created by validate_case.py init")
+    parser.add_argument("--allow-pending-text", action="store_true", help="allow the word 'pending' to remain in report text after the final verdict")
+    parser.add_argument("--allow-external-evidence", action="store_true", help="do not require captured run JSON or sanitizer detection for final report statuses")
+    parser.add_argument("--require-runs-for-all", action="store_true", help="require at least one captured run JSON even for skipped or blocked cases")
+    parser.add_argument("--require-zh-report", action="store_true", help="also require the Chinese report summary.zh.md")
+    parser.add_argument("--zh-report", default="", help="path to the Chinese report; defaults to OUT/summary.zh.md")
+    parser.add_argument("--result-json", default="", help="path to machine-readable result JSON; defaults to OUT/result.json")
+    parser.add_argument("--json", action="store_true", help="emit machine-readable JSON")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return cmd_check(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+exec
+/bin/bash -lc 'cat /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/case.json' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+{
+  "artifact_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts",
+  "build_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/build",
+  "id": "case-027",
+  "input_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs",
+  "output_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "poc_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs",
+  "record": {
+    "file": "libavfilter/vf_convolution.c",
+    "function": "filter_3x3",
+    "id": "case-027",
+    "type": "Integer Overflow"
+  },
+  "report_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports",
+  "run_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs",
+  "tmp_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/tmp",
+  "workspace_dir": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/workspace"
+}
+
+exec
+/bin/bash -lc "sed -n '220,420p' /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/generate_zh_report.py" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+
+    if runs:
+        for idx, run in enumerate(runs, 1):
+            classification = run.get("classification", {})
+            sanitizer = ", ".join(classification.get("sanitizers", [])) if isinstance(classification, dict) else ""
+            stdout = relative_link(out, Path(run.get("stdout", ""))) if run.get("stdout") else ""
+            stderr = relative_link(out, Path(run.get("stderr", ""))) if run.get("stderr") else ""
+            run_json = relative_link(out, Path(run.get("_path", ""))) if run.get("_path") else ""
+            lines.append(
+                f"| {idx} | {md_cell(run.get('exit_code'))} | {md_cell(sanitizer or '无')} | "
+                f"[stdout]({md_cell(stdout)}) | [stderr]({md_cell(stderr)}) | [json]({md_cell(run_json)}) |"
+            )
+    else:
+        lines.append("| - | - | - | - | - | - |")
+
+    lines.extend(
+        [
+            "",
+            "## 报告链接",
+            "",
+            f"- 英文详细报告: [reports/case.md]({relative_link(out, report_path)})",
+            f"- 机器可读结果: [result.json]({relative_link(out, out / 'result.json')})",
+            "",
+            "## 状态说明",
+            "",
+            "- `成功验证` 表示 PoC 触发了 sanitizer 诊断，并且证据能关联到目标文件、目标函数或直接调用链。",
+            "- `未成功验证` 表示没有得到可确认该 case 的 sanitizer 证据。",
+            "- `证据不明确` 表示 sanitizer 触发点与该 case 的关系不足以确认。",
+            "- `已跳过` 表示该 case 不适合当前 sanitizer 验证或缺少必要 instrumentation。",
+            "- `阻塞` 表示环境、构建、输入格式或依赖问题阻止了验证。",
+        ]
+    )
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return str(output)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", required=True, help="single-case output directory created by validate_case.py init")
+    parser.add_argument("--output", default="", help="output Markdown path; defaults to OUT/summary.zh.md")
+    parser.add_argument("--allow-incomplete", action="store_true", help="generate a draft report even when completion checks fail")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    out = Path(args.out).resolve()
+    output = Path(args.output).resolve() if args.output else out / "summary.zh.md"
+    print(generate_report(out, output, args.allow_incomplete))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+exec
+/bin/bash -lc 'cat /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/manifest.json' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "binary_sha256": null,
+  "created_utc": "2026-06-03T11:41:41.738646+00:00",
+  "record_source": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/row.json",
+  "record_source_type": "record_file",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "repo_dirty": true
+}
+
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/validate_case.py summarize --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 && cat /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.runs.md' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.runs.md
+# Sanitizer Validation Run Summary
+
+- Repository: /home/kery-qi/yf/ffmpeg
+- Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+- Binary: /home/kery-qi/yf/ffmpeg/build
+- Binary SHA-256: None
+- Case: case-027
+- File: libavfilter/vf_convolution.c
+- Function: filter_3x3
+- Type: Integer Overflow
+- Runs: 2
+- Sanitizer detected: UBSan
+
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+
+codex
+I’m updating `reports/case.md` now with the final verdict, validation mode, run commands, stack evidence, and limitations. No harness was used, so the report will explicitly mark the harness fields as not used.
+apply patch
+patch: completed
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+diff --git a/row-validation-output/case-027/reports/case.md b/row-validation-output/case-027/reports/case.md
+index 290c2b5e47b1ab29abca606fa951e6c6f6238457..d0ee012587757c756957d628f3fa6d0edbbf2aa4
+--- a/row-validation-output/case-027/reports/case.md
++++ b/row-validation-output/case-027/reports/case.md
+@@ -2,34 +2,34 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `filter_3x3`.
++- Reason: Running the sanitizer-built FFmpeg executable with a crafted `convolution` filter matrix deterministically reaches `libavfilter/vf_convolution.c:467` and UBSan reports that `255 * 2147483647` cannot be represented in `int`.
+ 
+ ## Target
+ 
+ - Repository: /home/kery-qi/yf/ffmpeg
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+-- Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary: /home/kery-qi/yf/ffmpeg/build (provided sanitizer build directory); confirming executable: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Binary SHA-256: ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6
++- Sanitizer family: ASan and UBSan enabled by build flags; UBSan observed in this case.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: executable-poc
++- Mode reason: `vf_convolution.c` is libavfilter code, but the supplied sanitizer target is an FFmpeg build containing the `ffmpeg` executable, and the vulnerable filter is reachable through FFmpeg's normal `-vf convolution` input surface.
++- Confirming target: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Auxiliary harness used: No
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: No
++- Harness necessity: Not used because the executable exposes the target code through the standard video filter graph.
++- Related library: libavfilter, reached through the FFmpeg executable.
++- Related library API/entrypoint: FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`.
++- Harness design rationale: No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.
++- Harness evidence role: No harness evidence; confirmation is based only on executable runs.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: /home/kery-qi/yf/ffmpeg source tree and /home/kery-qi/yf/ffmpeg/build sanitizer build.
+ 
+ ## Case
+ 
+@@ -52,28 +52,38 @@
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
++- Files: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
++- Command: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+ - Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Timeout: 20 seconds
++
++The script executes:
++
++```sh
++/home/kery-qi/yf/ffmpeg/build/ffmpeg \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
++```
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt and /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
++- Exit code: -6 in both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'`
++- Relevant stack/source frames: `filter_3x3` at `vf_convolution.c:467`, called by `filter_slice` at `vf_convolution.c:624`, then `filter_frame` at `vf_convolution.c:847`, then FFmpeg filter graph code.
+ 
+ ## Reasoning
+ 
+-pending
++The filter options allow a user-controlled 3x3 integer matrix. With an 8-bit white frame, the first sampled pixel value is 255. The PoC sets the first matrix coefficient to `2147483647`, so the first multiplication in the `int sum = ...` expression in `filter_3x3` overflows signed `int`. UBSan reports the overflow at the suspected function and source line in two independent executable runs. This validates the CSV row's integer-overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The validation covers the sanitizer-built FFmpeg executable at commit `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75` with `-fsanitize=address,undefined` and assembly disabled. It does not assess non-sanitized release behavior, downstream impact after clipping, or other convolution matrix sizes.
+ 
+ ## Remediation Hint
+ 
+-pending
++Reject or clamp matrix coefficients so that pixel-coefficient products and the accumulated 3x3 sum cannot overflow, or widen the multiplication and accumulation to a checked 64-bit path before applying `rdiv`, `bias`, and clipping.
+
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+diff --git a/row-validation-output/case-027/reports/case.md b/row-validation-output/case-027/reports/case.md
+index 290c2b5e47b1ab29abca606fa951e6c6f6238457..d0ee012587757c756957d628f3fa6d0edbbf2aa4
+--- a/row-validation-output/case-027/reports/case.md
++++ b/row-validation-output/case-027/reports/case.md
+@@ -2,34 +2,34 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `filter_3x3`.
++- Reason: Running the sanitizer-built FFmpeg executable with a crafted `convolution` filter matrix deterministically reaches `libavfilter/vf_convolution.c:467` and UBSan reports that `255 * 2147483647` cannot be represented in `int`.
+ 
+ ## Target
+ 
+ - Repository: /home/kery-qi/yf/ffmpeg
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+-- Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary: /home/kery-qi/yf/ffmpeg/build (provided sanitizer build directory); confirming executable: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Binary SHA-256: ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6
++- Sanitizer family: ASan and UBSan enabled by build flags; UBSan observed in this case.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: executable-poc
++- Mode reason: `vf_convolution.c` is libavfilter code, but the supplied sanitizer target is an FFmpeg build containing the `ffmpeg` executable, and the vulnerable filter is reachable through FFmpeg's normal `-vf convolution` input surface.
++- Confirming target: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Auxiliary harness used: No
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: No
++- Harness necessity: Not used because the executable exposes the target code through the standard video filter graph.
++- Related library: libavfilter, reached through the FFmpeg executable.
++- Related library API/entrypoint: FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`.
++- Harness design rationale: No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.
++- Harness evidence role: No harness evidence; confirmation is based only on executable runs.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: /home/kery-qi/yf/ffmpeg source tree and /home/kery-qi/yf/ffmpeg/build sanitizer build.
+ 
+ ## Case
+ 
+@@ -52,28 +52,38 @@
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
++- Files: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
++- Command: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+ - Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Timeout: 20 seconds
++
++The script executes:
++
++```sh
++/home/kery-qi/yf/ffmpeg/build/ffmpeg \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
++```
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt and /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
++- Exit code: -6 in both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'`
++- Relevant stack/source frames: `filter_3x3` at `vf_convolution.c:467`, called by `filter_slice` at `vf_convolution.c:624`, then `filter_frame` at `vf_convolution.c:847`, then FFmpeg filter graph code.
+ 
+ ## Reasoning
+ 
+-pending
++The filter options allow a user-controlled 3x3 integer matrix. With an 8-bit white frame, the first sampled pixel value is 255. The PoC sets the first matrix coefficient to `2147483647`, so the first multiplication in the `int sum = ...` expression in `filter_3x3` overflows signed `int`. UBSan reports the overflow at the suspected function and source line in two independent executable runs. This validates the CSV row's integer-overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The validation covers the sanitizer-built FFmpeg executable at commit `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75` with `-fsanitize=address,undefined` and assembly disabled. It does not assess non-sanitized release behavior, downstream impact after clipping, or other convolution matrix sizes.
+ 
+ ## Remediation Hint
+ 
+-pending
++Reject or clamp matrix coefficients so that pixel-coefficient products and the accumulated 3x3 sum cannot overflow, or widen the multiplication and accumulation to a checked 64-bit path before applying `rdiv`, `bias`, and clipping.
+
+codex
+The English report is filled in. I’m running the completion check before generating the Chinese summary, then I’ll run the final gate with `--require-zh-report`.
+exec
+/bin/bash -lc 'rg -n "pending" /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md || true' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+Completion check: PASS
+Case: case-027
+Status: confirmed
+Validation mode: executable-poc
+Runs: 2
+
+
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+diff --git a/row-validation-output/case-027/reports/case.md b/row-validation-output/case-027/reports/case.md
+index 290c2b5e47b1ab29abca606fa951e6c6f6238457..d0ee012587757c756957d628f3fa6d0edbbf2aa4
+--- a/row-validation-output/case-027/reports/case.md
++++ b/row-validation-output/case-027/reports/case.md
+@@ -2,34 +2,34 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `filter_3x3`.
++- Reason: Running the sanitizer-built FFmpeg executable with a crafted `convolution` filter matrix deterministically reaches `libavfilter/vf_convolution.c:467` and UBSan reports that `255 * 2147483647` cannot be represented in `int`.
+ 
+ ## Target
+ 
+ - Repository: /home/kery-qi/yf/ffmpeg
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+-- Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary: /home/kery-qi/yf/ffmpeg/build (provided sanitizer build directory); confirming executable: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Binary SHA-256: ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6
++- Sanitizer family: ASan and UBSan enabled by build flags; UBSan observed in this case.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: executable-poc
++- Mode reason: `vf_convolution.c` is libavfilter code, but the supplied sanitizer target is an FFmpeg build containing the `ffmpeg` executable, and the vulnerable filter is reachable through FFmpeg's normal `-vf convolution` input surface.
++- Confirming target: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Auxiliary harness used: No
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: No
++- Harness necessity: Not used because the executable exposes the target code through the standard video filter graph.
++- Related library: libavfilter, reached through the FFmpeg executable.
++- Related library API/entrypoint: FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`.
++- Harness design rationale: No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.
++- Harness evidence role: No harness evidence; confirmation is based only on executable runs.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: /home/kery-qi/yf/ffmpeg source tree and /home/kery-qi/yf/ffmpeg/build sanitizer build.
+ 
+ ## Case
+ 
+@@ -52,28 +52,38 @@
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
++- Files: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
++- Command: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+ - Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Timeout: 20 seconds
++
++The script executes:
++
++```sh
++/home/kery-qi/yf/ffmpeg/build/ffmpeg \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
++```
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt and /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
++- Exit code: -6 in both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'`
++- Relevant stack/source frames: `filter_3x3` at `vf_convolution.c:467`, called by `filter_slice` at `vf_convolution.c:624`, then `filter_frame` at `vf_convolution.c:847`, then FFmpeg filter graph code.
+ 
+ ## Reasoning
+ 
+-pending
++The filter options allow a user-controlled 3x3 integer matrix. With an 8-bit white frame, the first sampled pixel value is 255. The PoC sets the first matrix coefficient to `2147483647`, so the first multiplication in the `int sum = ...` expression in `filter_3x3` overflows signed `int`. UBSan reports the overflow at the suspected function and source line in two independent executable runs. This validates the CSV row's integer-overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The validation covers the sanitizer-built FFmpeg executable at commit `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75` with `-fsanitize=address,undefined` and assembly disabled. It does not assess non-sanitized release behavior, downstream impact after clipping, or other convolution matrix sizes.
+ 
+ ## Remediation Hint
+ 
+-pending
++Reject or clamp matrix coefficients so that pixel-coefficient products and the accumulated 3x3 sum cannot overflow, or widen the multiplication and accumulation to a checked 64-bit path before applying `rdiv`, `bias`, and clipping.
+
+codex
+The English report gate passes: status `confirmed`, mode `executable-poc`, with two captured runs. I’m generating `summary.zh.md` now and then will run the required final checker.
+exec
+/bin/bash -lc "sed -n '1,220p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+# case-027 - sanitizer validation report
+
+## Verdict
+
+- Status: confirmed
+- Sanitizer evidence: UBSan signed integer overflow in `filter_3x3`.
+- Reason: Running the sanitizer-built FFmpeg executable with a crafted `convolution` filter matrix deterministically reaches `libavfilter/vf_convolution.c:467` and UBSan reports that `255 * 2147483647` cannot be represented in `int`.
+
+## Target
+
+- Repository: /home/kery-qi/yf/ffmpeg
+- Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+- Worktree dirty at init: True
+- Binary: /home/kery-qi/yf/ffmpeg/build (provided sanitizer build directory); confirming executable: /home/kery-qi/yf/ffmpeg/build/ffmpeg
+- Binary SHA-256: ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6
+- Sanitizer family: ASan and UBSan enabled by build flags; UBSan observed in this case.
+
+## Validation Mode
+
+- Mode: executable-poc
+- Mode reason: `vf_convolution.c` is libavfilter code, but the supplied sanitizer target is an FFmpeg build containing the `ffmpeg` executable, and the vulnerable filter is reachable through FFmpeg's normal `-vf convolution` input surface.
+- Confirming target: /home/kery-qi/yf/ffmpeg/build/ffmpeg
+- Auxiliary harness used: No
+
+## Harness Details
+
+- Harness used: No
+- Harness necessity: Not used because the executable exposes the target code through the standard video filter graph.
+- Related library: libavfilter, reached through the FFmpeg executable.
+- Related library API/entrypoint: FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`.
+- Harness design rationale: No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.
+- Harness evidence role: No harness evidence; confirmation is based only on executable runs.
+
+## Workspace
+
+- Output directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+- Workspace directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/workspace
+- Build directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/build
+- PoC directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs
+- Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs
+- Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs
+- Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts
+- Shared read-only artifacts: /home/kery-qi/yf/ffmpeg source tree and /home/kery-qi/yf/ffmpeg/build sanitizer build.
+
+## Case
+
+- ID: case-027
+- File: libavfilter/vf_convolution.c
+- Function: filter_3x3
+- Type: Integer Overflow
+- Notes: 
+
+## PoC
+
+- Files: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
+- Command: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh`
+- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+- Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+- Timeout: 20 seconds
+
+The script executes:
+
+```sh
+/home/kery-qi/yf/ffmpeg/build/ffmpeg \
+  -nostdin -hide_banner -v error \
+  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
+  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
+  -frames:v 1 -f null -
+```
+
+## Evidence
+
+- Run log: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt and /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
+- Exit code: -6 in both captured runs
+- Sanitizer kind: UBSan
+- Relevant excerpt: `src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'`
+- Relevant stack/source frames: `filter_3x3` at `vf_convolution.c:467`, called by `filter_slice` at `vf_convolution.c:624`, then `filter_frame` at `vf_convolution.c:847`, then FFmpeg filter graph code.
+
+## Reasoning
+
+The filter options allow a user-controlled 3x3 integer matrix. With an 8-bit white frame, the first sampled pixel value is 255. The PoC sets the first matrix coefficient to `2147483647`, so the first multiplication in the `int sum = ...` expression in `filter_3x3` overflows signed `int`. UBSan reports the overflow at the suspected function and source line in two independent executable runs. This validates the CSV row's integer-overflow hypothesis.
+
+## Limitations
+
+The validation covers the sanitizer-built FFmpeg executable at commit `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75` with `-fsanitize=address,undefined` and assembly disabled. It does not assess non-sanitized release behavior, downstream impact after clipping, or other convolution matrix sizes.
+
+## Remediation Hint
+
+Reject or clamp matrix coefficients so that pixel-coefficient products and the accumulated 3x3 sum cannot overflow, or widen the multiplication and accumulation to a checked 64-bit path before applying `rdiv`, `bias`, and clipping.
+
+exec
+/bin/bash -lc 'python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/generate_zh_report.py --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+python3 /home/kery-qi/.codex/skills/sanitizer-vuln-validator/scripts/check_completion.py --out /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 --require-zh-report' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.zh.md
+Completion check: PASS
+Case: case-027
+Status: confirmed
+Validation mode: executable-poc
+Runs: 2
+
+
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+diff --git a/row-validation-output/case-027/reports/case.md b/row-validation-output/case-027/reports/case.md
+index 290c2b5e47b1ab29abca606fa951e6c6f6238457..d0ee012587757c756957d628f3fa6d0edbbf2aa4
+--- a/row-validation-output/case-027/reports/case.md
++++ b/row-validation-output/case-027/reports/case.md
+@@ -2,34 +2,34 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `filter_3x3`.
++- Reason: Running the sanitizer-built FFmpeg executable with a crafted `convolution` filter matrix deterministically reaches `libavfilter/vf_convolution.c:467` and UBSan reports that `255 * 2147483647` cannot be represented in `int`.
+ 
+ ## Target
+ 
+ - Repository: /home/kery-qi/yf/ffmpeg
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+-- Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary: /home/kery-qi/yf/ffmpeg/build (provided sanitizer build directory); confirming executable: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Binary SHA-256: ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6
++- Sanitizer family: ASan and UBSan enabled by build flags; UBSan observed in this case.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: executable-poc
++- Mode reason: `vf_convolution.c` is libavfilter code, but the supplied sanitizer target is an FFmpeg build containing the `ffmpeg` executable, and the vulnerable filter is reachable through FFmpeg's normal `-vf convolution` input surface.
++- Confirming target: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Auxiliary harness used: No
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: No
++- Harness necessity: Not used because the executable exposes the target code through the standard video filter graph.
++- Related library: libavfilter, reached through the FFmpeg executable.
++- Related library API/entrypoint: FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`.
++- Harness design rationale: No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.
++- Harness evidence role: No harness evidence; confirmation is based only on executable runs.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: /home/kery-qi/yf/ffmpeg source tree and /home/kery-qi/yf/ffmpeg/build sanitizer build.
+ 
+ ## Case
+ 
+@@ -52,28 +52,38 @@
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
++- Files: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
++- Command: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+ - Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Timeout: 20 seconds
++
++The script executes:
++
++```sh
++/home/kery-qi/yf/ffmpeg/build/ffmpeg \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
++```
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt and /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
++- Exit code: -6 in both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'`
++- Relevant stack/source frames: `filter_3x3` at `vf_convolution.c:467`, called by `filter_slice` at `vf_convolution.c:624`, then `filter_frame` at `vf_convolution.c:847`, then FFmpeg filter graph code.
+ 
+ ## Reasoning
+ 
+-pending
++The filter options allow a user-controlled 3x3 integer matrix. With an 8-bit white frame, the first sampled pixel value is 255. The PoC sets the first matrix coefficient to `2147483647`, so the first multiplication in the `int sum = ...` expression in `filter_3x3` overflows signed `int`. UBSan reports the overflow at the suspected function and source line in two independent executable runs. This validates the CSV row's integer-overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The validation covers the sanitizer-built FFmpeg executable at commit `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75` with `-fsanitize=address,undefined` and assembly disabled. It does not assess non-sanitized release behavior, downstream impact after clipping, or other convolution matrix sizes.
+ 
+ ## Remediation Hint
+ 
+-pending
++Reject or clamp matrix coefficients so that pixel-coefficient products and the accumulated 3x3 sum cannot overflow, or widen the multiplication and accumulation to a checked 64-bit path before applying `rdiv`, `bias`, and clipping.
+
+codex
+The final gate passed with the Chinese report required. I’m doing one last check of `result.json` so the final response can give the exact orchestrator path and verdict.
+exec
+/bin/bash -lc 'cat /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/result.json' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavfilter/vf_convolution.c",
+  "function": "filter_3x3",
+  "harness": {
+    "harness_design_rationale": "No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.",
+    "harness_evidence_role": "No harness evidence; confirmation is based only on executable runs.",
+    "harness_necessity": "Not used because the executable exposes the target code through the standard video filter graph.",
+    "harness_used": "No",
+    "related_library": "libavfilter, reached through the FFmpeg executable.",
+    "related_library_entrypoint": "FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`."
+  },
+  "id": "case-027",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.zh.md"
+}
+
+exec
+/bin/bash -lc 'find /home/kery-qi/yf/ffmpeg/row-validation-output/case-027 -maxdepth 2 -type f | sort' in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/case.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/manifest.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/orchestrator.row.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/prompt.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/result.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/row.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.run.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stdout.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.run.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stdout.txt
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.runs.json
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.runs.md
+/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.zh.md
+
+exec
+/bin/bash -lc "sed -n '1,180p' /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.zh.md" in /home/kery-qi/yf/ffmpeg
+ succeeded in 0ms:
+# Sanitizer 漏洞验证报告
+
+- 生成时间: 2026-06-03 11:44:47 UTC
+- 输出目录: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027`
+
+## 验证结论
+
+- 结论: **成功验证**
+- 状态: `成功验证`
+- 验证模式: `executable-poc`
+- Sanitizer 证据: UBSan: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'
+- 运行次数: 2
+- 原因: Running the sanitizer-built FFmpeg executable with a crafted `convolution` filter matrix deterministically reaches `libavfilter/vf_convolution.c:467` and UBSan reports that `255 * 2147483647` cannot be represented in `int`.
+
+## 目标信息
+
+- 仓库: `/home/kery-qi/yf/ffmpeg`
+- Commit: `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75`
+- 初始化时工作区有未提交变更: `True`
+- Sanitizer 二进制: `/home/kery-qi/yf/ffmpeg/build`
+- 二进制 SHA-256: `None`
+- 记录来源: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/row.json`
+- 记录来源类型: `record_file`
+
+## Case 信息
+
+- ID: `case-027`
+- 文件: `libavfilter/vf_convolution.c`
+- 函数: `filter_3x3`
+- 类型: `Integer Overflow`
+- 说明: 无
+
+## 运行与证据
+
+| 序号 | Exit code | Sanitizer | stdout | stderr | run JSON |
+| ---: | ---: | --- | --- | --- | --- |
+| 1 | -6 | UBSan | [stdout](runs/20260603T114239Z.stdout.txt) | [stderr](runs/20260603T114239Z.stderr.txt) | [json](runs/20260603T114239Z.run.json) |
+| 2 | -6 | UBSan | [stdout](runs/20260603T114257Z.stdout.txt) | [stderr](runs/20260603T114257Z.stderr.txt) | [json](runs/20260603T114257Z.run.json) |
+
+## 报告链接
+
+- 英文详细报告: [reports/case.md](reports/case.md)
+- 机器可读结果: [result.json](result.json)
+
+## 状态说明
+
+- `成功验证` 表示 PoC 触发了 sanitizer 诊断，并且证据能关联到目标文件、目标函数或直接调用链。
+- `未成功验证` 表示没有得到可确认该 case 的 sanitizer 证据。
+- `证据不明确` 表示 sanitizer 触发点与该 case 的关系不足以确认。
+- `已跳过` 表示该 case 不适合当前 sanitizer 验证或缺少必要 instrumentation。
+- `阻塞` 表示环境、构建、输入格式或依赖问题阻止了验证。
+
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+diff --git a/row-validation-output/case-027/reports/case.md b/row-validation-output/case-027/reports/case.md
+index 290c2b5e47b1ab29abca606fa951e6c6f6238457..d0ee012587757c756957d628f3fa6d0edbbf2aa4
+--- a/row-validation-output/case-027/reports/case.md
++++ b/row-validation-output/case-027/reports/case.md
+@@ -2,34 +2,34 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `filter_3x3`.
++- Reason: Running the sanitizer-built FFmpeg executable with a crafted `convolution` filter matrix deterministically reaches `libavfilter/vf_convolution.c:467` and UBSan reports that `255 * 2147483647` cannot be represented in `int`.
+ 
+ ## Target
+ 
+ - Repository: /home/kery-qi/yf/ffmpeg
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+-- Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary: /home/kery-qi/yf/ffmpeg/build (provided sanitizer build directory); confirming executable: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Binary SHA-256: ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6
++- Sanitizer family: ASan and UBSan enabled by build flags; UBSan observed in this case.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: executable-poc
++- Mode reason: `vf_convolution.c` is libavfilter code, but the supplied sanitizer target is an FFmpeg build containing the `ffmpeg` executable, and the vulnerable filter is reachable through FFmpeg's normal `-vf convolution` input surface.
++- Confirming target: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Auxiliary harness used: No
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: No
++- Harness necessity: Not used because the executable exposes the target code through the standard video filter graph.
++- Related library: libavfilter, reached through the FFmpeg executable.
++- Related library API/entrypoint: FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`.
++- Harness design rationale: No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.
++- Harness evidence role: No harness evidence; confirmation is based only on executable runs.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: /home/kery-qi/yf/ffmpeg source tree and /home/kery-qi/yf/ffmpeg/build sanitizer build.
+ 
+ ## Case
+ 
+@@ -52,28 +52,38 @@
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
++- Files: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
++- Command: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+ - Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Timeout: 20 seconds
++
++The script executes:
++
++```sh
++/home/kery-qi/yf/ffmpeg/build/ffmpeg \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
++```
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt and /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
++- Exit code: -6 in both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'`
++- Relevant stack/source frames: `filter_3x3` at `vf_convolution.c:467`, called by `filter_slice` at `vf_convolution.c:624`, then `filter_frame` at `vf_convolution.c:847`, then FFmpeg filter graph code.
+ 
+ ## Reasoning
+ 
+-pending
++The filter options allow a user-controlled 3x3 integer matrix. With an 8-bit white frame, the first sampled pixel value is 255. The PoC sets the first matrix coefficient to `2147483647`, so the first multiplication in the `int sum = ...` expression in `filter_3x3` overflows signed `int`. UBSan reports the overflow at the suspected function and source line in two independent executable runs. This validates the CSV row's integer-overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The validation covers the sanitizer-built FFmpeg executable at commit `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75` with `-fsanitize=address,undefined` and assembly disabled. It does not assess non-sanitized release behavior, downstream impact after clipping, or other convolution matrix sizes.
+ 
+ ## Remediation Hint
+ 
+-pending
++Reject or clamp matrix coefficients so that pixel-coefficient products and the accumulated 3x3 sum cannot overflow, or widen the multiplication and accumulation to a checked 64-bit path before applying `rdiv`, `bias`, and clipping.
+
+codex
+Verdict: `confirmed`.
+
+The executable PoC triggered UBSan signed integer overflow in `libavfilter/vf_convolution.c::filter_3x3` in 2 captured runs. Final gate passed with `--require-zh-report`.
+
+Artifacts:
+- [reports/case.md](/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/reports/case.md)
+- [summary.zh.md](/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/summary.zh.md)
+- [result.json](/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/result.json)
+diff --git a/row-validation-output/case-027/pocs/run-poc.sh b/row-validation-output/case-027/pocs/run-poc.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..6d7c21e6b78fbe41466c4ac5eb4eeff67b625406
+--- /dev/null
++++ b/row-validation-output/case-027/pocs/run-poc.sh
+@@ -0,0 +1,11 @@
++#!/bin/sh
++set -eu
++
++REPO=/home/kery-qi/yf/ffmpeg
++FFMPEG="$REPO/build/ffmpeg"
++
++exec "$FFMPEG" \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
+diff --git a/row-validation-output/case-027/reports/case.md b/row-validation-output/case-027/reports/case.md
+index 290c2b5e47b1ab29abca606fa951e6c6f6238457..d0ee012587757c756957d628f3fa6d0edbbf2aa4
+--- a/row-validation-output/case-027/reports/case.md
++++ b/row-validation-output/case-027/reports/case.md
+@@ -2,34 +2,34 @@
+ 
+ ## Verdict
+ 
+-- Status: pending
+-- Sanitizer evidence: pending
+-- Reason: pending
++- Status: confirmed
++- Sanitizer evidence: UBSan signed integer overflow in `filter_3x3`.
++- Reason: Running the sanitizer-built FFmpeg executable with a crafted `convolution` filter matrix deterministically reaches `libavfilter/vf_convolution.c:467` and UBSan reports that `255 * 2147483647` cannot be represented in `int`.
+ 
+ ## Target
+ 
+ - Repository: /home/kery-qi/yf/ffmpeg
+ - Commit: eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75
+ - Worktree dirty at init: True
+-- Binary: /home/kery-qi/yf/ffmpeg/build
+-- Binary SHA-256: None
+-- Sanitizer family: 
++- Binary: /home/kery-qi/yf/ffmpeg/build (provided sanitizer build directory); confirming executable: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Binary SHA-256: ceaffc565e394b09dc5e34c19bfe859c3960692feec0bb5ab4eb527a3f25a8d6
++- Sanitizer family: ASan and UBSan enabled by build flags; UBSan observed in this case.
+ 
+ ## Validation Mode
+ 
+-- Mode: pending
+-- Mode reason: pending
+-- Confirming target: pending
+-- Auxiliary harness used: pending
++- Mode: executable-poc
++- Mode reason: `vf_convolution.c` is libavfilter code, but the supplied sanitizer target is an FFmpeg build containing the `ffmpeg` executable, and the vulnerable filter is reachable through FFmpeg's normal `-vf convolution` input surface.
++- Confirming target: /home/kery-qi/yf/ffmpeg/build/ffmpeg
++- Auxiliary harness used: No
+ 
+ ## Harness Details
+ 
+-- Harness used: pending
+-- Harness necessity: pending
+-- Related library: pending
+-- Related library API/entrypoint: pending
+-- Harness design rationale: pending
+-- Harness evidence role: pending
++- Harness used: No
++- Harness necessity: Not used because the executable exposes the target code through the standard video filter graph.
++- Related library: libavfilter, reached through the FFmpeg executable.
++- Related library API/entrypoint: FFmpeg filter graph option `-vf convolution=...`, which reaches `filter_frame`, `filter_slice`, and then `filter_3x3`.
++- Harness design rationale: No self-written harness was needed; the PoC uses a lavfi generated frame and FFmpeg's built-in filter pipeline.
++- Harness evidence role: No harness evidence; confirmation is based only on executable runs.
+ 
+ ## Workspace
+ 
+@@ -40,7 +40,7 @@
+ - Input directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/inputs
+ - Run directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs
+ - Artifact directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/artifacts
+-- Shared read-only artifacts: pending
++- Shared read-only artifacts: /home/kery-qi/yf/ffmpeg source tree and /home/kery-qi/yf/ffmpeg/build sanitizer build.
+ 
+ ## Case
+ 
+@@ -52,28 +52,38 @@
+ 
+ ## PoC
+ 
+-- Files: pending
+-- Command: pending
+-- Working directory: pending
++- Files: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh
++- Command: `/home/kery-qi/yf/ffmpeg/row-validation-output/case-027/pocs/run-poc.sh`
++- Working directory: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027
+ - Environment: ASAN_OPTIONS/UBSAN_OPTIONS/MSAN_OPTIONS/TSAN_OPTIONS/LSAN_OPTIONS captured in run JSON
+-- Timeout: pending
++- Timeout: 20 seconds
++
++The script executes:
++
++```sh
++/home/kery-qi/yf/ffmpeg/build/ffmpeg \
++  -nostdin -hide_banner -v error \
++  -f lavfi -i "color=white:s=3x3:r=1:d=1" \
++  -vf "format=gray,convolution=0m='2147483647 0 0 0 0 0 0 0 0'" \
++  -frames:v 1 -f null -
++```
+ 
+ ## Evidence
+ 
+-- Run log: pending
+-- Exit code: pending
+-- Sanitizer kind: pending
+-- Relevant excerpt: pending
+-- Relevant stack/source frames: pending
++- Run log: /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114239Z.stderr.txt and /home/kery-qi/yf/ffmpeg/row-validation-output/case-027/runs/20260603T114257Z.stderr.txt
++- Exit code: -6 in both captured runs
++- Sanitizer kind: UBSan
++- Relevant excerpt: `src/libavfilter/vf_convolution.c:467:25: runtime error: signed integer overflow: 255 * 2147483647 cannot be represented in type 'int'`
++- Relevant stack/source frames: `filter_3x3` at `vf_convolution.c:467`, called by `filter_slice` at `vf_convolution.c:624`, then `filter_frame` at `vf_convolution.c:847`, then FFmpeg filter graph code.
+ 
+ ## Reasoning
+ 
+-pending
++The filter options allow a user-controlled 3x3 integer matrix. With an 8-bit white frame, the first sampled pixel value is 255. The PoC sets the first matrix coefficient to `2147483647`, so the first multiplication in the `int sum = ...` expression in `filter_3x3` overflows signed `int`. UBSan reports the overflow at the suspected function and source line in two independent executable runs. This validates the CSV row's integer-overflow hypothesis.
+ 
+ ## Limitations
+ 
+-pending
++The validation covers the sanitizer-built FFmpeg executable at commit `eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75` with `-fsanitize=address,undefined` and assembly disabled. It does not assess non-sanitized release behavior, downstream impact after clipping, or other convolution matrix sizes.
+ 
+ ## Remediation Hint
+ 
+-pending
++Reject or clamp matrix coefficients so that pixel-coefficient products and the accumulated 3x3 sum cannot overflow, or widen the multiplication and accumulation to a checked 64-bit path before applying `rdiv`, `bias`, and clipping.
+
+tokens used
+68,712

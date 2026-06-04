@@ -1,0 +1,12 @@
+{
+  "file": "coders/png.c",
+  "function": "WriteOneJNGImage",
+  "id": "case-028",
+  "runs": 6,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

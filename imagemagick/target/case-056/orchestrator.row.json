@@ -1,0 +1,10 @@
+{
+  "case_id": "case-056",
+  "row": {
+    "file": "coders/tiff.c",
+    "function": "WriteGROUP4Image",
+    "id": "case-056",
+    "type": "Memory Leak"
+  },
+  "row_number": 56
+}

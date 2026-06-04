@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/ffmpeg/build",
+  "complete": true,
+  "file": "libavfilter/vf_convolution.c",
+  "function": "filter_slice",
+  "harness": {
+    "harness_design_rationale": "Not applicable",
+    "harness_evidence_role": "Not applicable",
+    "harness_necessity": "Not applicable; the executable exposes the vulnerable filter through normal CLI filtergraph input.",
+    "harness_used": "No",
+    "related_library": "Not applicable",
+    "related_library_entrypoint": "Not applicable"
+  },
+  "id": "case-014",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-014",
+  "repo": "/home/kery-qi/yf/ffmpeg",
+  "repo_commit": "eaddd1d7140bab19e5a4403d3c0f61fe5f59cb75",
+  "report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-014/reports/case.md",
+  "result_json": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-014/result.json",
+  "run_count": 3,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/ffmpeg/row-validation-output/case-014/summary.zh.md"
+}

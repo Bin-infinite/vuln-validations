@@ -1,0 +1,9 @@
+../libr/util/str.c:910:36: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'
+    #0 0x7c4c6c83f2bc in r_str_append /home/kery-qi/yf/radare2-latest-1c97488/build/../libr/util/str.c:910:36
+    #1 0x5b187def3988 in main /home/kery-qi/yf/radare2/latest-validation-output/case-027/pocs/r_str_append_overflow_harness.c:108:14
+    #2 0x7c4c6c02a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7c4c6c02a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x5b187de1a384 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-027/build/r_str_append_overflow_harness.latest-rerun+0x2c384) (BuildId: 997de2930b17fb9132b570f5594d01ef0fa992c1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../libr/util/str.c:910:36 
+==1605878==WARNING: AddressSanitizer failed to allocate 0xffffffff80000001 bytes

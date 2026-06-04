@@ -1,0 +1,10 @@
+{
+  "case_id": "case-032",
+  "row": {
+    "file": "libr/core/cfile.c",
+    "function": "r_core_bin_load",
+    "id": "case-032",
+    "type": "Use After Free"
+  },
+  "row_number": 32
+}

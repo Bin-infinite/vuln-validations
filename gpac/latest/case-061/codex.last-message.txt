@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case was validated in `library-harness` mode. The confirming UBSan evidence is a null store in `svg_parse_strokedasharray` at `src/scenegraph/svg_attributes.c:2968`, reached through `gf_svg_parse_attribute`.
+
+Final gate passed with Chinese report required. `result.json` is at:
+
+`/tmp/gpac-latest-recheck-20260604/cases/case-061/result.json`

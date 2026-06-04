@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018/artifacts",
+  "build_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018/build",
+  "id": "case-018",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018/pocs",
+  "record": {
+    "file": "libr/core/disasm.c",
+    "function": "r_core_disasm_pde",
+    "id": "case-018",
+    "type": "Use After Free"
+  },
+  "report_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018/reports",
+  "run_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018/runs",
+  "tmp_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018/tmp",
+  "workspace_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-018/workspace"
+}

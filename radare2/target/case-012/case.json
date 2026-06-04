@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012/artifacts",
+  "build_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012/build",
+  "id": "case-012",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012/pocs",
+  "record": {
+    "file": "libr/io/p/io_dsc.c",
+    "function": "rebase_bytes_v2",
+    "id": "case-012",
+    "type": "Divide By Zero"
+  },
+  "report_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012/reports",
+  "run_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012/runs",
+  "tmp_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012/tmp",
+  "workspace_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-012/workspace"
+}

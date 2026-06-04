@@ -1,0 +1,42 @@
+{
+  "case_id": "case-001",
+  "codex_returncode": null,
+  "duration_seconds": 0.00031,
+  "finished_utc": "2026-06-03T11:44:48.801078+00:00",
+  "last_message": "/tmp/gpac-latest-recheck-20260604/cases/case-001/codex.last-message.txt",
+  "out_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-001",
+  "prompt": "/tmp/gpac-latest-recheck-20260604/cases/case-001/prompt.txt",
+  "result": {
+    "binary": "/tmp/gpac-latest-wt/bin/gcc",
+    "complete": true,
+    "file": "src/laser/lsr_dec.c",
+    "function": "lsr_read_id",
+    "id": "case-001",
+    "issues": [],
+    "mode": "library-harness",
+    "ok": true,
+    "out": "/tmp/gpac-latest-recheck-20260604/cases/case-001",
+    "repo": "/tmp/gpac-latest-wt",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/tmp/gpac-latest-recheck-20260604/cases/case-001/reports/case.md",
+    "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-001/result.json",
+    "run_count": 2,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Out-of-bounds Read",
+    "warnings": [],
+    "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-001/summary.zh.md"
+  },
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-001/result.json",
+  "row": {
+    "file": "src/laser/lsr_dec.c",
+    "function": "lsr_read_id",
+    "id": "case-001",
+    "type": "Out-of-bounds Read"
+  },
+  "row_number": 1,
+  "started_utc": "2026-06-03T11:44:48.800768+00:00",
+  "status": "skipped-existing",
+  "stderr": "/tmp/gpac-latest-recheck-20260604/cases/case-001/codex.stderr.txt",
+  "stdout": "/tmp/gpac-latest-recheck-20260604/cases/case-001/codex.stdout.txt"
+}

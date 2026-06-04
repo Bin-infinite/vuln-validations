@@ -1,0 +1,45 @@
+allocated output packet size=3
+=================================================================
+==811241==ERROR: AddressSanitizer: global-buffer-overflow on address 0x57d41804acb0 at pc 0x57d417fcd126 bp 0x7ffc81dcbb30 sp 0x7ffc81dcb2f0
+READ of size 4294967294 at 0x57d41804acb0 thread T0
+    #0 0x57d417fcd125 in __asan_memcpy (/home/kery-qi/yf/gpac/row-validation-output/case-069/build/mhasmx_overflow_harness+0xc6125) (BuildId: d0be0737f248c71f0967be607ae57075289bc915)
+    #1 0x57d41800ede5 in mhasmx_process /home/kery-qi/yf/gpac/src/filters/rewrite_mhas.c:199:3
+    #2 0x57d41800dc32 in main /home/kery-qi/yf/gpac/row-validation-output/case-069/pocs/mhasmx_overflow_harness.c:145:15
+    #3 0x7b097162a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x7b097162a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x57d417f34424 in _start (/home/kery-qi/yf/gpac/row-validation-output/case-069/build/mhasmx_overflow_harness+0x2d424) (BuildId: d0be0737f248c71f0967be607ae57075289bc915)
+
+0x57d41804acb0 is located 0 bytes after global variable 'g_input' defined in '/home/kery-qi/yf/gpac/row-validation-output/case-069/pocs/mhasmx_overflow_harness.c:31' (0x57d41804aca0) of size 16
+SUMMARY: AddressSanitizer: global-buffer-overflow (/home/kery-qi/yf/gpac/row-validation-output/case-069/build/mhasmx_overflow_harness+0xc6125) (BuildId: d0be0737f248c71f0967be607ae57075289bc915) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x57d41804aa00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x57d41804aa80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x57d41804ab00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x57d41804ab80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x57d41804ac00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x57d41804ac80: 00 00 00 00 00 00[f9]f9 00 00 00 00 00 00 00 00
+  0x57d41804ad00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x57d41804ad80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x57d41804ae00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x57d41804ae80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x57d41804af00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==811241==ABORTING

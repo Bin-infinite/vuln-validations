@@ -1,0 +1,8 @@
+In file included from /home/kery-qi/yf/gpac/row-validation-output/case-052/pocs/gf_bs_write_data_overflow.c:4:
+In file included from /home/kery-qi/yf/gpac/include/gpac/bitstream.h:48:
+In file included from /home/kery-qi/yf/gpac/include/gpac/tools.h:33:
+In file included from /home/kery-qi/yf/gpac/include/gpac/setup.h:59:
+/home/kery-qi/yf/gpac/include/gpac/configuration.h:232:2: error: "Unknown target platform used with static configuration file"
+  232 | #error "Unknown target platform used with static configuration file"
+      |  ^
+1 error generated.

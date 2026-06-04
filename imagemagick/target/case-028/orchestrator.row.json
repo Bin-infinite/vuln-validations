@@ -1,0 +1,10 @@
+{
+  "case_id": "case-028",
+  "row": {
+    "file": "coders/png.c",
+    "function": "WriteOneJNGImage",
+    "id": "case-028",
+    "type": "Memory Leak"
+  },
+  "row_number": 28
+}

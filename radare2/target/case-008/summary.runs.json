@@ -1,0 +1,10 @@
+{
+  "file": "libr/core/cmd_anal.inc.c",
+  "function": "core_anal_bytes",
+  "id": "case-008",
+  "runs": 3,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

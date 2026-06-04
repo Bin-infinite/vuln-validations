@@ -1,0 +1,10 @@
+{
+  "case_id": "case-018",
+  "row": {
+    "file": "coders/icon.c",
+    "function": "WriteICONImage",
+    "id": "case-018",
+    "type": "Memory Leak"
+  },
+  "row_number": 18
+}

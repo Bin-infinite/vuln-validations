@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/openjpeg/build/bin",
+  "complete": true,
+  "file": "src/bin/jp2/opj_compress.c",
+  "function": "parse_cmdline_encoder",
+  "harness": {
+    "harness_design_rationale": "Not used",
+    "harness_evidence_role": "Not used",
+    "harness_necessity": "Not used; executable-contained code was validated through the sanitizer-built executable.",
+    "harness_used": "No",
+    "related_library": "Not used",
+    "related_library_entrypoint": "Not used"
+  },
+  "id": "case-006",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006",
+  "repo": "/home/kery-qi/yf/openjpeg",
+  "repo_commit": "6c4a29b00211eb0430fa0e5e890f1ce5c80f409f",
+  "report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/reports/case.md",
+  "result_json": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/result.json",
+  "run_count": 4,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Buffer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/openjpeg/row-validation-output/case-006/summary.zh.md"
+}

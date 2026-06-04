@@ -1,0 +1,10 @@
+{
+  "case_id": "case-027",
+  "row": {
+    "file": "libr/util/str.c",
+    "function": "r_str_append",
+    "id": "case-027",
+    "type": "Integer Overflow"
+  },
+  "row_number": 27
+}

@@ -1,0 +1,15 @@
+../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2: runtime error: call to function x86_sha256_update through pointer to incorrect function type 'void (*)(void *, unsigned long, const unsigned char *)'
+/home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:135: note: x86_sha256_update defined here
+    #0 0x7b929a587160 in wrap_x86_hash_fast /home/kery-qi/yf/gnutls/build/lib/accelerated/x86/../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2
+    #1 0x7b929a1aae3f in _gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/hash_int.c:133:7
+    #2 0x7b929a25376e in gnutls_hash_fast /home/kery-qi/yf/gnutls/build/lib/../../lib/crypto-api.c:997:8
+    #3 0x7b929a3e3282 in write_attributes /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2285:9
+    #4 0x7b929a3e09f7 in gnutls_pkcs7_sign /home/kery-qi/yf/gnutls/build/lib/x509/../../../lib/x509/pkcs7.c:2476:6
+    #5 0x5561782a0c7b in build_imported_pkcs7 /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:133:8
+    #6 0x5561782a0c7b in main /home/kery-qi/yf/gnutls/row-validation-output/case-002/pocs/pkcs7_siginfo_fail_harness.c:171:8
+    #7 0x7b9299a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7b9299a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5561781c64c4 in _start (/home/kery-qi/yf/gnutls/row-validation-output/case-002/build/pkcs7_siginfo_fail_harness+0x2d4c4) (BuildId: b65a9b8493cfe1ba3d40185bc78b7e480a337d86)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../../../../lib/accelerated/x86/sha-x86-ssse3.c:352:2 
+get_signature_info ret=0 (Success.), fail_after=0, alloc_count=23

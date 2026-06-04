@@ -1,0 +1,12 @@
+{
+  "file": "MagickCore/feature.c",
+  "function": "RenderHoughLines",
+  "id": "case-033",
+  "runs": 5,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

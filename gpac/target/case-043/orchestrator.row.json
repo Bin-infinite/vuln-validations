@@ -1,0 +1,10 @@
+{
+  "case_id": "case-043",
+  "row": {
+    "file": "src/filters/reframe_amr.c",
+    "function": "amrdmx_process",
+    "id": "case-043",
+    "type": "Integer Overflow"
+  },
+  "row_number": 43
+}

@@ -1,0 +1,1 @@
+bash -lc $'clang -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer \t\t$(pkg-config --cflags r_util) \t\t-o \'/home/kery-qi/yf/radare2/latest-validation-output/case-029/build/r_str_word_get0set_overflow\' \t\t\'/home/kery-qi/yf/radare2/latest-validation-output/case-029/pocs/r_str_word_get0set_overflow.c\' \t\t$(pkg-config --libs r_util)' 

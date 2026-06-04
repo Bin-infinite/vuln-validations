@@ -1,0 +1,50 @@
+{
+  "case_id": "case-043",
+  "codex_returncode": null,
+  "duration_seconds": 0.000705,
+  "finished_utc": "2026-06-03T11:44:48.849224+00:00",
+  "last_message": "/tmp/gpac-latest-recheck-20260604/cases/case-043/codex.last-message.txt",
+  "out_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-043",
+  "prompt": "/tmp/gpac-latest-recheck-20260604/cases/case-043/prompt.txt",
+  "result": {
+    "binary": "/tmp/gpac-latest-wt/bin/gcc",
+    "complete": true,
+    "file": "src/filters/reframe_amr.c",
+    "function": "amrdmx_process",
+    "harness": {
+      "harness_design_rationale": "not applicable; no harness was written",
+      "harness_evidence_role": "not applicable; confirmation is based only on sanitizer-built executable runs",
+      "harness_necessity": "no harness was needed because the executable filter graph can inject a file packet and route it through `rfamr`",
+      "harness_used": "no",
+      "related_library": "not applicable; executable-level validation",
+      "related_library_entrypoint": "not applicable; executable-level validation"
+    },
+    "id": "case-043",
+    "issues": [],
+    "mode": "executable-poc",
+    "ok": true,
+    "out": "/tmp/gpac-latest-recheck-20260604/cases/case-043",
+    "repo": "/tmp/gpac-latest-wt",
+    "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+    "report": "/tmp/gpac-latest-recheck-20260604/cases/case-043/reports/case.md",
+    "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-043/result.json",
+    "run_count": 5,
+    "sanitizer_detected": true,
+    "status": "confirmed",
+    "type": "Integer Overflow",
+    "warnings": [],
+    "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-043/summary.zh.md"
+  },
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-043/result.json",
+  "row": {
+    "file": "src/filters/reframe_amr.c",
+    "function": "amrdmx_process",
+    "id": "case-043",
+    "type": "Integer Overflow"
+  },
+  "row_number": 43,
+  "started_utc": "2026-06-03T11:44:48.848519+00:00",
+  "status": "skipped-existing",
+  "stderr": "/tmp/gpac-latest-recheck-20260604/cases/case-043/codex.stderr.txt",
+  "stdout": "/tmp/gpac-latest-recheck-20260604/cases/case-043/codex.stdout.txt"
+}

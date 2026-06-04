@@ -1,0 +1,52 @@
+=================================================================
+==1719536==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x5020000001f1 at pc 0x636ad333f108 bp 0x7ffdeeab21d0 sp 0x7ffdeeab1990
+WRITE of size 16 at 0x5020000001f1 thread T0
+    #0 0x636ad333f107 in __asan_memcpy (/tmp/gpac-latest-recheck-20260604/cases/case-052/build/gf_bs_write_data_overflow+0xc5107) (BuildId: 9b8130e6c62c506700e4652fb2697346fe08bfce)
+    #1 0x7f28636fb203 in gf_bs_write_data /tmp/gpac-latest-wt/src/utils/bitstream.c:1184:4
+    #2 0x636ad337f83c in main /tmp/gpac-latest-recheck-20260604/cases/case-052/pocs/gf_bs_write_data_overflow.c:19:12
+    #3 0x7f286282a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x7f286282a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x636ad32a6374 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-052/build/gf_bs_write_data_overflow+0x2c374) (BuildId: 9b8130e6c62c506700e4652fb2697346fe08bfce)
+
+0x5020000001f1 is located 0 bytes after 1-byte region [0x5020000001f0,0x5020000001f1)
+allocated by thread T0 here:
+    #0 0x636ad33411c3 in malloc (/tmp/gpac-latest-recheck-20260604/cases/case-052/build/gf_bs_write_data_overflow+0xc71c3) (BuildId: 9b8130e6c62c506700e4652fb2697346fe08bfce)
+    #1 0x7f28636f4850 in gf_bs_new /tmp/gpac-latest-wt/src/utils/bitstream.c:164:29
+    #2 0x636ad337f824 in main /tmp/gpac-latest-recheck-20260604/cases/case-052/pocs/gf_bs_write_data_overflow.c:13:24
+    #3 0x7f286282a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #4 0x7f286282a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #5 0x636ad32a6374 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-052/build/gf_bs_write_data_overflow+0x2c374) (BuildId: 9b8130e6c62c506700e4652fb2697346fe08bfce)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow (/tmp/gpac-latest-recheck-20260604/cases/case-052/build/gf_bs_write_data_overflow+0xc5107) (BuildId: 9b8130e6c62c506700e4652fb2697346fe08bfce) in __asan_memcpy
+Shadow bytes around the buggy address:
+  0x501fffffff00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x501fffffff80: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x502000000000: fa fa 00 00 fa fa 00 07 fa fa 00 00 fa fa 00 00
+  0x502000000080: fa fa 00 05 fa fa 00 00 fa fa 00 04 fa fa 00 07
+  0x502000000100: fa fa 00 00 fa fa 00 00 fa fa 00 07 fa fa 00 07
+=>0x502000000180: fa fa 00 04 fa fa 00 02 fa fa 00 01 fa fa[01]fa
+  0x502000000200: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000280: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000300: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000380: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+  0x502000000400: fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa fa
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1719536==ABORTING

@@ -1,0 +1,6 @@
+{
+  "file": "coders/miff.c",
+  "function": "WriteMIFFImage",
+  "id": "case-017",
+  "type": "Memory Leak"
+}

@@ -1,0 +1,12 @@
+[31mCouldn't find any modules in lib path /tmp/gpac-latest-recheck-20260604/cases/case-049/build/gpac
+[0m[33mCouldn't find any modules in HOME path (app path /home/kery-qi/.gpac/modules)
+[0mcase049: before gf_sg_script_to_node_field
+scenegraph/vrml_js.c:2985:28: runtime error: null pointer passed as argument 1, which is declared to never be null
+/usr/include/string.h:157:33: note: nonnull attribute specified here
+    #0 0x58f6eddc40bd in gf_sg_script_to_node_field /tmp/gpac-latest-wt/src/scenegraph/vrml_js.c:2985:21
+    #1 0x58f6edd48420 in main /tmp/gpac-latest-recheck-20260604/cases/case-049/pocs/case049_direct_sfstring_harness.c:44:2
+    #2 0x787786c2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x787786c2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x58f6edc6edf4 in _start (/tmp/gpac-latest-recheck-20260604/cases/case-049/build/case049_direct_sfstring_harness+0xaa9df4) (BuildId: f37b3fd5434a7ee3852204c4e9d6a007f81b1f79)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior scenegraph/vrml_js.c:2985:28 

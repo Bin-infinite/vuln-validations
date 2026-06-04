@@ -1,0 +1,62 @@
+[33mUnknown stream type 0xE1
+[0m=================================================================
+==1716325==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000001276 at pc 0x79e69fe3e6d0 bp 0x7ffce00c0e30 sp 0x7ffce00c0e28
+READ of size 1 at 0x502000001276 thread T0
+    #0 0x79e69fe3e6cf in amrdmx_process /tmp/gpac-latest-wt/src/filters/reframe_amr.c:457:9
+    #1 0x79e69fa4f15a in gf_filter_process_task /tmp/gpac-latest-wt/src/filter_core/filter.c:3253:7
+    #2 0x79e69fa22344 in gf_fs_thread_proc /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2418:3
+    #3 0x79e69fa1ff34 in gf_fs_run /tmp/gpac-latest-wt/src/filter_core/filter_session.c:2726:3
+    #4 0x56294b1b117b in gpac_main /tmp/gpac-latest-wt/applications/gpac/gpac.c:1585:7
+    #5 0x79e69de2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x79e69de2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x56294b0d33c4 in _start (/tmp/gpac-latest-wt/bin/gcc/gpac+0x523c4) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+
+0x502000001276 is located 1 bytes after 5-byte region [0x502000001270,0x502000001275)
+allocated by thread T0 here:
+    #0 0x56294b16e630 in realloc (/tmp/gpac-latest-wt/bin/gcc/gpac+0xed630) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+    #1 0x79e69fa08856 in parse_data_format /tmp/gpac-latest-wt/src/filter_core/filter_props.c:132:15
+    #2 0x79e69fa076bc in gf_props_parse_value /tmp/gpac-latest-wt/src/filter_core/filter_props.c
+    #3 0x79e69fa426f2 in gf_filter_parse_prop_solve_env_var /tmp/gpac-latest-wt/src/filter_core/filter.c:1216:9
+    #4 0x79e69fa65455 in filter_parse_dyn_args /tmp/gpac-latest-wt/src/filter_core/filter.c:2085:12
+    #5 0x79e69fa3ed4d in gf_filter_parse_args /tmp/gpac-latest-wt/src/filter_core/filter.c:2451:2
+    #6 0x79e69fa3b958 in gf_filter_new_finalize /tmp/gpac-latest-wt/src/filter_core/filter.c:552:2
+    #7 0x79e69fa39fe6 in gf_filter_new /tmp/gpac-latest-wt/src/filter_core/filter.c:483:7
+    #8 0x79e69fa1ad78 in gf_fs_load_filter_internal /tmp/gpac-latest-wt/src/filter_core/filter_session.c:1393:13
+    #9 0x56294b1b0d3d in gpac_main /tmp/gpac-latest-wt/applications/gpac/gpac.c:1426:15
+    #10 0x79e69de2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x79e69de2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x56294b0d33c4 in _start (/tmp/gpac-latest-wt/bin/gcc/gpac+0x523c4) (BuildId: 06e345d6f58bf34ce5f5fcdf70e825d3b4eb48da)
+
+SUMMARY: AddressSanitizer: heap-buffer-overflow /tmp/gpac-latest-wt/src/filters/reframe_amr.c:457:9 in amrdmx_process
+Shadow bytes around the buggy address:
+  0x502000000f80: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000001000: fa fa 00 00 fa fa 00 07 fa fa 00 00 fa fa 00 00
+  0x502000001080: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000001100: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000001180: fa fa 00 00 fa fa 00 00 fa fa 04 fa fa fa 05 fa
+=>0x502000001200: fa fa 00 00 fa fa 04 fa fa fa fd fa fa fa[05]fa
+  0x502000001280: fa fa 04 fa fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000001300: fa fa 05 fa fa fa 00 00 fa fa 00 00 fa fa fd fd
+  0x502000001380: fa fa 05 fa fa fa fd fd fa fa 00 00 fa fa 00 00
+  0x502000001400: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+  0x502000001480: fa fa 00 00 fa fa 00 00 fa fa 00 00 fa fa 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==1716325==ABORTING

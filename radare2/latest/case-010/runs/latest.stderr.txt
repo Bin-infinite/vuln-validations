@@ -1,0 +1,9 @@
+/home/kery-qi/yf/radare2-latest-1c97488/libr/util/format.c:900:37: runtime error: signed integer overflow: 2147483646 + 2 cannot be represented in type 'int'
+    #0 0x55e40f9d4c1c in r_print_format_hexpairs /home/kery-qi/yf/radare2-latest-1c97488/libr/util/format.c:900:37
+    #1 0x55e40f9e1ef4 in main /home/kery-qi/yf/radare2/latest-validation-output/case-010/build/hexpairs_direct_latest.c:25:12
+    #2 0x7c79a1a2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #3 0x7c79a1a2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #4 0x55e40f8ea624 in _start (/home/kery-qi/yf/radare2/latest-validation-output/case-010/build/hexpairs_direct_harness+0x3d624) (BuildId: 52d07e2a153e4b87f339e6805589e1789e0afb7b)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /home/kery-qi/yf/radare2-latest-1c97488/libr/util/format.c:900:37 
+timeout: the monitored command dumped core

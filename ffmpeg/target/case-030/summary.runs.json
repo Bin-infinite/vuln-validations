@@ -1,0 +1,10 @@
+{
+  "file": "libavformat/mov.c",
+  "function": "mov_build_index",
+  "id": "case-030",
+  "runs": 3,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

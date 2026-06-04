@@ -1,0 +1,10 @@
+{
+  "file": "src/laser/lsr_dec.c",
+  "function": "lsr_read_id",
+  "id": "case-001",
+  "runs": 2,
+  "sanitizers_detected": [
+    "ASan"
+  ],
+  "type": "Out-of-bounds Read"
+}

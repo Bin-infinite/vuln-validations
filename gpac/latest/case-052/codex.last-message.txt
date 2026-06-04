@@ -1,0 +1,8 @@
+Verdict: `confirmed`.
+
+ASan reproduced a `heap-buffer-overflow` in `gf_bs_write_data` via a library harness linked against the sanitizer-built `libgpac.so`. The final completion gate passed with Chinese report required.
+
+Artifacts:
+- English report: `/tmp/gpac-latest-recheck-20260604/cases/case-052/reports/case.md`
+- Chinese summary: `/tmp/gpac-latest-recheck-20260604/cases/case-052/summary.zh.md`
+- Result JSON: `/tmp/gpac-latest-recheck-20260604/cases/case-052/result.json`

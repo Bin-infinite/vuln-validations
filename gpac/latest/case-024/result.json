@@ -1,0 +1,29 @@
+{
+  "binary": "/tmp/gpac-latest-wt/bin/gcc",
+  "complete": true,
+  "file": "src/media_tools/isom_tools.c",
+  "function": "gf_media_split_svc",
+  "harness": {
+    "harness_design_rationale": "not applicable",
+    "harness_evidence_role": "no harness evidence was used",
+    "harness_necessity": "not applicable; confirmation came from the real sanitizer-built executable.",
+    "harness_used": "no",
+    "related_library": "`/tmp/gpac-latest-wt/bin/gcc/libgpac.so.16.16.0`",
+    "related_library_entrypoint": "`gf_media_split_svc`, reached through MP4Box import handling."
+  },
+  "id": "case-024",
+  "issues": [],
+  "mode": "executable-poc",
+  "ok": true,
+  "out": "/tmp/gpac-latest-recheck-20260604/cases/case-024",
+  "repo": "/tmp/gpac-latest-wt",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/tmp/gpac-latest-recheck-20260604/cases/case-024/reports/case.md",
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-024/result.json",
+  "run_count": 4,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-024/summary.zh.md"
+}

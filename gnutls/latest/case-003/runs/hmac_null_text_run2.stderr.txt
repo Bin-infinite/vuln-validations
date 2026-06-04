@@ -1,0 +1,7 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==1693943==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x786ef12a3019 bp 0x786eef402100 sp 0x7ffc20a5a650 T0)
+==1693943==The signal is caused by a READ memory access.
+==1693943==Hint: address points to the zero page.
+/usr/bin/llvm-symbolizer-18: symbol lookup error: /home/kery-qi/yf/gnutls-latest-scratch/build-latest-asan/lib/.libs/libgnutls.so.30: undefined symbol: __asan_option_detect_stack_use_after_return
+==1693943==WARNING: Can't read from symbolizer at fd 3

@@ -1,0 +1,10 @@
+{
+  "case_id": "case-001",
+  "row": {
+    "file": "src/laser/lsr_dec.c",
+    "function": "lsr_read_id",
+    "id": "case-001",
+    "type": "Out-of-bounds Read"
+  },
+  "row_number": 1
+}

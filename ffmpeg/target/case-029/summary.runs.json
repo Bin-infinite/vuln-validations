@@ -1,0 +1,10 @@
+{
+  "file": "libavcodec/g723_1_parser.c",
+  "function": "g723_1_parse",
+  "id": "case-029",
+  "runs": 2,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

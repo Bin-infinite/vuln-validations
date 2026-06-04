@@ -1,0 +1,10 @@
+{
+  "binary": "/home/kery-qi/yf/gnutls/build/src",
+  "binary_sha256": null,
+  "created_utc": "2026-06-03T11:33:33.992789+00:00",
+  "record_source": "/home/kery-qi/yf/gnutls/row-validation-output/case-002/row.json",
+  "record_source_type": "record_file",
+  "repo": "/home/kery-qi/yf/gnutls",
+  "repo_commit": "e21700cebd9f02c89b760fbc4001761c686b490a",
+  "repo_dirty": true
+}

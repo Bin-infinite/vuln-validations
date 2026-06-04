@@ -1,0 +1,2 @@
+ERROR: ld.so: object '/tmp/gpac-latest-recheck-20260604/cases/case-061/build/fail_gf_list_new_malloc.so' from LD_PRELOAD cannot be preloaded (cannot open shared object file): ignored.
+gf_svg_parse_attribute returned 0

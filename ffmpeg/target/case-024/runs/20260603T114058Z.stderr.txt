@@ -1,0 +1,13 @@
+Input #0, lavfi, from 'anullsrc=channel_layout=stereo:sample_rate=48000':
+  Duration: N/A, start: 0.000000, bitrate: 768 kb/s
+  Stream #0:0: Audio: pcm_u8, 48000 Hz, stereo, u8, 768 kb/s
+Stream mapping:
+  Stream #0:0 -> #0:0 (pcm_u8 (native) -> flac (native))
+[iamf @ 0x516000000980] Inconsistent amount of labels in submix 0 from Mix Presentation id #1
+[out#0/iamf @ 0x511000000540] Could not write header (incorrect codec parameters ?): Invalid argument
+[af#0:0 @ 0x50e00006a0e0] Error sending frames to consumers: Invalid argument
+[af#0:0 @ 0x50e00006a0e0] Task finished with error code: -22 (Invalid argument)
+[af#0:0 @ 0x50e00006a0e0] Terminating thread with return code -22 (Invalid argument)
+[out#0/iamf @ 0x511000000540] Nothing was written into output file, because at least one of its streams received no packets.
+size=       0KiB time=00:00:00.00 bitrate=N/A speed=   0x    
+Conversion failed!

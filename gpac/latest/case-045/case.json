@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045/build",
+  "id": "case-045",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045/pocs",
+  "record": {
+    "file": "src/isomedia/isom_read.c",
+    "function": "gf_isom_release_segment",
+    "id": "case-045",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-045/workspace"
+}

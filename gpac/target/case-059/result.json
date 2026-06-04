@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc",
+  "complete": true,
+  "file": "src/utils/xml_bin_custom.c",
+  "function": "gf_xml_parse_bit_sequence_bs",
+  "harness": {
+    "harness_design_rationale": "the harness allocates a valid dynamic write `GF_BitStream` with `gf_bs_new`, passes `NULL` only for `bsroot`, and calls the target entrypoint once. This isolates the suspected null-root dereference from unrelated parser setup.",
+    "harness_evidence_role": "confirming evidence for the library-harness validation mode.",
+    "harness_necessity": "the case targets an exported library parser function rather than a single required CLI-only input surface, so a minimal library harness is appropriate to validate the public API behavior directly.",
+    "harness_used": "yes",
+    "related_library": "/home/kery-qi/yf/gpac/build/sanitizer/bin/gcc/libgpac.so.16.16.0",
+    "related_library_entrypoint": "`GF_Err gf_xml_parse_bit_sequence_bs(GF_XMLNode *bsroot, const char *parent_url, const char *base_media, GF_BitStream *bs)`"
+  },
+  "id": "case-059",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/gpac/row-validation-output/case-059",
+  "repo": "/home/kery-qi/yf/gpac",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/home/kery-qi/yf/gpac/row-validation-output/case-059/reports/case.md",
+  "result_json": "/home/kery-qi/yf/gpac/row-validation-output/case-059/result.json",
+  "run_count": 2,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/gpac/row-validation-output/case-059/summary.zh.md"
+}

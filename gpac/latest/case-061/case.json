@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061/build",
+  "id": "case-061",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061/pocs",
+  "record": {
+    "file": "src/scenegraph/svg_attributes.c",
+    "function": "svg_parse_strokedasharray",
+    "id": "case-061",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-061/workspace"
+}

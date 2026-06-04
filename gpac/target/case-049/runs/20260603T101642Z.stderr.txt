@@ -1,0 +1,9 @@
+In file included from /home/kery-qi/yf/gpac/row-validation-output/case-049/pocs/case049_load_bt_harness.c:5:
+In file included from /home/kery-qi/yf/gpac/include/gpac/scene_manager.h:50:
+In file included from /home/kery-qi/yf/gpac/include/gpac/isomedia.h:74:
+In file included from /home/kery-qi/yf/gpac/include/gpac/tools.h:33:
+In file included from /home/kery-qi/yf/gpac/include/gpac/setup.h:59:
+/home/kery-qi/yf/gpac/include/gpac/configuration.h:232:2: error: "Unknown target platform used with static configuration file"
+  232 | #error "Unknown target platform used with static configuration file"
+      |  ^
+1 error generated.

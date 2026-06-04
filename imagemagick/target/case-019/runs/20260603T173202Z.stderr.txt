@@ -1,0 +1,61 @@
+viff_leak_harness: InsufficientImageDataInFile `/home/kery-qi/yf/imagemagick/row-validation-output/case-019/inputs/paletted-256.png' @ error/viff.c/ReadVIFFImage/433.
+
+=================================================================
+==1249943==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 13024 byte(s) in 1 object(s) allocated from:
+    #0 0x5e1b84891263 in malloc (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0xc7263) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+    #1 0x7078df8e8dd5 in AcquireMagickMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:559:10
+    #2 0x7078df8e8dd5 in AcquireCriticalMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:635:10
+    #3 0x7078df879307 in AcquireImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:333:28
+    #4 0x5e1b848cf865 in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:63:13
+    #5 0x7078de82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7078de82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5e1b847f6414 in _start (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+
+Direct leak of 56 byte(s) in 1 object(s) allocated from:
+    #0 0x5e1b84891263 in malloc (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0xc7263) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+    #1 0x7078df8e8dd5 in AcquireMagickMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:559:10
+    #2 0x7078df8e8dd5 in AcquireCriticalMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:635:10
+    #3 0x7078df7b90f8 in AcquireExceptionInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/exception.c:121:31
+    #4 0x5e1b848cf85d in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:62:13
+    #5 0x7078de82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #6 0x7078de82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #7 0x5e1b847f6414 in _start (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5e1b84891d4b in posix_memalign (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0xc7d4b) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+    #1 0x7078dfafb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7078dfafb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7078df8b84ba in NewLinkedList /home/kery-qi/yf/imagemagick/build/../MagickCore/linked-list.c:747:24
+    #4 0x7078df7b91d5 in InitializeExceptionInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/exception.c:740:34
+    #5 0x7078df7b9106 in AcquireExceptionInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/exception.c:122:3
+    #6 0x5e1b848cf85d in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:62:13
+    #7 0x7078de82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7078de82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5e1b847f6414 in _start (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x5e1b84891d4b in posix_memalign (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0xc7d4b) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+    #1 0x7078dfafb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7078dfafb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7078df7b9209 in InitializeExceptionInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/exception.c:741:24
+    #4 0x7078df7b9106 in AcquireExceptionInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/exception.c:122:3
+    #5 0x5e1b848cf85d in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:62:13
+    #6 0x7078de82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #7 0x7078de82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #8 0x5e1b847f6414 in _start (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+
+Indirect leak of 56 byte(s) in 1 object(s) allocated from:
+    #0 0x5e1b84891263 in malloc (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0xc7263) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+    #1 0x7078df8e8dd5 in AcquireMagickMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:559:10
+    #2 0x7078df8e8dd5 in AcquireCriticalMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:635:10
+    #3 0x7078df8b837f in NewLinkedList /home/kery-qi/yf/imagemagick/build/../MagickCore/linked-list.c:740:32
+    #4 0x7078df7b91d5 in InitializeExceptionInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/exception.c:740:34
+    #5 0x7078df7b9106 in AcquireExceptionInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/exception.c:122:3
+    #6 0x5e1b848cf85d in main /home/kery-qi/yf/imagemagick/row-validation-output/case-019/pocs/viff_leak_harness.c:62:13
+    #7 0x7078de82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #8 0x7078de82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #9 0x5e1b847f6414 in _start (/home/kery-qi/yf/imagemagick/row-validation-output/case-019/build/viff_leak_harness+0x2c414) (BuildId: 2de87a8d33b8d4c4d6c0791820c6199abb19ac6e)
+
+SUMMARY: AddressSanitizer: 13264 byte(s) leaked in 5 allocation(s).

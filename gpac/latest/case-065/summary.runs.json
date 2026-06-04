@@ -1,0 +1,10 @@
+{
+  "file": "src/media_tools/isom_tools.c",
+  "function": "gf_media_get_color_info",
+  "id": "case-065",
+  "runs": 3,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Null Pointer Dereference"
+}

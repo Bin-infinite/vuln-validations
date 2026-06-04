@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046/artifacts",
+  "build_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046/build",
+  "id": "case-046",
+  "input_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046/inputs",
+  "output_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046",
+  "poc_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046/pocs",
+  "record": {
+    "file": "src/isomedia/isom_write.c",
+    "function": "gf_isom_clone_track",
+    "id": "case-046",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046/reports",
+  "run_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046/runs",
+  "tmp_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046/tmp",
+  "workspace_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-046/workspace"
+}

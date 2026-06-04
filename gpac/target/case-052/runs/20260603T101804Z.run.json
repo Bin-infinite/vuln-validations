@@ -1,0 +1,31 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-052/artifacts",
+  "classification": {
+    "findings": [],
+    "sanitizer_detected": false,
+    "sanitizers": []
+  },
+  "command": [
+    "/home/kery-qi/yf/gpac/row-validation-output/case-052/pocs/run_gf_bs_write_data_overflow.sh"
+  ],
+  "cwd": "/home/kery-qi/yf/gpac/row-validation-output/case-052",
+  "duration_seconds": 0.1208,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": 1,
+  "finished_utc": "2026-06-03T10:18:05.050158+00:00",
+  "id": "case-052",
+  "input_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-052/inputs",
+  "output_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-052",
+  "poc_dir": "/home/kery-qi/yf/gpac/row-validation-output/case-052/pocs",
+  "started_utc": "2026-06-03T10:18:04.929358+00:00",
+  "stderr": "/home/kery-qi/yf/gpac/row-validation-output/case-052/runs/20260603T101804Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/gpac/row-validation-output/case-052/runs/20260603T101804Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 20.0
+}

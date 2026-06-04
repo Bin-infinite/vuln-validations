@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014/build",
+  "id": "case-014",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014/pocs",
+  "record": {
+    "file": "src/filters/reframe_amr.c",
+    "function": "amrdmx_process",
+    "id": "case-014",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-014/workspace"
+}

@@ -1,0 +1,11 @@
+{
+  "file": "src/filters/mux_gsf.c",
+  "function": "gsfmx_send_packets",
+  "id": "case-042",
+  "runs": 5,
+  "sanitizers_detected": [
+    "UBSan",
+    "ASan"
+  ],
+  "type": "Integer Overflow"
+}

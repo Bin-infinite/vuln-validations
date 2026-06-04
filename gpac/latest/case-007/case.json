@@ -1,0 +1,18 @@
+{
+  "artifact_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007/artifacts",
+  "build_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007/build",
+  "id": "case-007",
+  "input_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007/inputs",
+  "output_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007",
+  "poc_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007/pocs",
+  "record": {
+    "file": "src/filters/encrypt_cenc_isma.c",
+    "function": "cenc_encrypt_packet",
+    "id": "case-007",
+    "type": "Null Pointer Dereference"
+  },
+  "report_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007/reports",
+  "run_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007/runs",
+  "tmp_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007/tmp",
+  "workspace_dir": "/tmp/gpac-latest-recheck-20260604/cases/case-007/workspace"
+}

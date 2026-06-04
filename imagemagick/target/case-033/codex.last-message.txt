@@ -1,0 +1,5 @@
+Verdict: `confirmed`.
+
+The PoC reproduced the `RenderHoughLines` memory leak through the sanitized `magick` executable using `-hough-lines` plus a width-limit failure path. Final gate passed with Chinese report generated.
+
+`result.json`: [/home/kery-qi/yf/imagemagick/row-validation-output/case-033/result.json](/home/kery-qi/yf/imagemagick/row-validation-output/case-033/result.json)

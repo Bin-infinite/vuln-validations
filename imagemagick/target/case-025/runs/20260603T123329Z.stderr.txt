@@ -1,0 +1,472 @@
+../MagickCore/splay-tree.c:372:43: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x7ca62171a8c1 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:372:43
+    #1 0x7ca62153d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x7ca621487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x7ca6211c1f8f in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:313:13
+    #4 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #5 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #6 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #7 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #8 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #9 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:372:43 
+../MagickCore/splay-tree.c:373:7: runtime error: call to function ConstantString through pointer to incorrect function type 'void *(*)(void *)'
+/home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:680: note: ConstantString defined here
+    #0 0x7ca62171a8fc in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:373:7
+    #1 0x7ca62153d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #2 0x7ca621487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #3 0x7ca6211c1f8f in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:313:13
+    #4 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #5 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #6 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #7 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #8 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #9 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #10 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #11 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior ../MagickCore/splay-tree.c:373:7 
+
+=================================================================
+==1109940==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 13512 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6214e8dd5 in AcquireMagickMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:559:10
+    #2 0x7ca6214e8dd5 in AcquireCriticalMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:635:10
+    #3 0x7ca62147cfab in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:817:25
+    #4 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #5 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #6 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #7 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #8 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #9 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #10 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #11 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #12 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #13 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #14 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #15 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 13024 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6214e8dd5 in AcquireMagickMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:559:10
+    #2 0x7ca6214e8dd5 in AcquireCriticalMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:635:10
+    #3 0x7ca621486325 in AcquireImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:333:28
+    #4 0x7ca621486325 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:947:14
+    #5 0x7ca62147d486 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:831:27
+    #6 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #7 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #8 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #9 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #10 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #11 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #12 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #13 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #14 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #15 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 9624 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6214e8c9b in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:300:7
+    #2 0x7ca6214e8c9b in AcquireAlignedMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:378:10
+    #3 0x7ca6210db967 in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:193:28
+    #4 0x7ca62175c456 in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1033:20
+    #5 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #6 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #7 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #8 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #9 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #10 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #11 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #12 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #13 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 9624 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6214e8c9b in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:300:7
+    #2 0x7ca6214e8c9b in AcquireAlignedMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:378:10
+    #3 0x7ca6210db967 in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:193:28
+    #4 0x7ca6210dd5d2 in ClonePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:514:28
+    #5 0x7ca62147e6ea in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:912:22
+    #6 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #7 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #8 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #9 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #10 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #11 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #12 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #13 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #14 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #15 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 4099 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca62177ed9b in AcquireString /home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:109:24
+    #2 0x7ca621780072 in CloneString /home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:266:20
+    #3 0x7ca621486656 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:958:12
+    #4 0x7ca62147d486 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:831:27
+    #5 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #6 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #7 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #8 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #9 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #10 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #11 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #12 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #13 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #14 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #15 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #16 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 4097 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca62177ed9b in AcquireString /home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:109:24
+    #2 0x7ca621780072 in CloneString /home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:266:20
+    #3 0x7ca621486730 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:962:12
+    #4 0x7ca62147d486 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:831:27
+    #5 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #6 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #7 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #8 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #9 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #10 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #11 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #12 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #13 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #14 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #15 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #16 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 1040 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca621553f84 in AcquirePixelChannelMap /home/kery-qi/yf/imagemagick/build/../MagickCore/pixel.c:101:35
+    #2 0x7ca62155414b in ClonePixelChannelMap /home/kery-qi/yf/imagemagick/build/../MagickCore/pixel.c:139:13
+    #3 0x7ca62147d75d in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:843:28
+    #4 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #5 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #6 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #7 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #8 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #9 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #10 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #11 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #12 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #13 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #14 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #15 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 296 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6214e8dd5 in AcquireMagickMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:559:10
+    #2 0x7ca6214e8dd5 in AcquireCriticalMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:635:10
+    #3 0x7ca6210b6fd5 in CloneBlobInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/blob.c:577:27
+    #4 0x7ca62147dab0 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:861:25
+    #5 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #6 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #7 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #8 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #9 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #10 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #11 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #12 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #13 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #14 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #15 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #16 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 192 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6210dc549 in AcquirePixelCacheNexus /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:268:29
+    #2 0x7ca6210dbbf1 in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:208:26
+    #3 0x7ca6210dd5d2 in ClonePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:514:28
+    #4 0x7ca62147e6ea in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:912:22
+    #5 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #6 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #7 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #8 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #9 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #10 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #11 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #12 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #13 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #14 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #15 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #16 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 192 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6210dc549 in AcquirePixelCacheNexus /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:268:29
+    #2 0x7ca6210dbbf1 in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:208:26
+    #3 0x7ca62175c456 in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1033:20
+    #4 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #5 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #6 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #7 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #8 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #9 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #10 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #11 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #12 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 88 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6214e8dd5 in AcquireMagickMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:559:10
+    #2 0x7ca6214e8dd5 in AcquireCriticalMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:635:10
+    #3 0x7ca62171ac19 in NewSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:1144:32
+    #4 0x7ca62171a4e5 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:360:14
+    #5 0x7ca62153d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #6 0x7ca621487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #7 0x7ca62147d486 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:831:27
+    #8 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #9 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #10 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #11 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #12 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #13 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #14 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #15 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #16 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #17 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #18 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #19 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 87 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca621782938 in ConstantString /home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:692:26
+    #2 0x7ca62171a672 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:373:7
+    #3 0x7ca62153d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #4 0x7ca621487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #5 0x7ca62147d486 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:831:27
+    #6 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #7 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #8 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #9 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #10 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #11 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #12 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #13 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #14 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #15 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6216fb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7ca6216fb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7ca6210dbd88 in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:225:25
+    #4 0x7ca62175c456 in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1033:20
+    #5 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #6 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #7 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #8 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #9 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #10 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #11 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #12 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #13 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6216fb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7ca6216fb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7ca6210dbdfd in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:227:30
+    #4 0x7ca6210dd5d2 in ClonePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:514:28
+    #5 0x7ca62147e6ea in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:912:22
+    #6 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #7 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #8 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #9 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #10 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #11 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #12 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #13 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #14 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #15 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6216fb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7ca6216fb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7ca6210dbd88 in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:225:25
+    #4 0x7ca6210dd5d2 in ClonePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:514:28
+    #5 0x7ca62147e6ea in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:912:22
+    #6 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #7 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #8 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #9 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #10 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #11 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #12 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #13 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #14 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #15 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6216fb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7ca6216fb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7ca62147dd56 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:867:26
+    #4 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #5 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #6 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #7 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #8 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #9 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #10 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #11 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #12 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #13 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #14 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #15 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6216fb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7ca6216fb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7ca6210b752c in GetBlobInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/blob.c:1819:24
+    #4 0x7ca6210b6fe3 in CloneBlobInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/blob.c:578:3
+    #5 0x7ca62147dab0 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:861:25
+    #6 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #7 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #8 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #9 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #10 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #11 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #12 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #13 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #14 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #15 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6216fb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7ca6216fb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7ca62171ae12 in NewSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:1155:25
+    #4 0x7ca62171a4e5 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:360:14
+    #5 0x7ca62153d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #6 0x7ca621487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #7 0x7ca62147d486 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:831:27
+    #8 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #9 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #10 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #11 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #12 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #13 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #14 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #15 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #16 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #17 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #18 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #19 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6216fb88e in AcquireSemaphoreMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:154:7
+    #2 0x7ca6216fb88e in AcquireSemaphoreInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/semaphore.c:200:36
+    #3 0x7ca6210dbdfd in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:227:30
+    #4 0x7ca62175c456 in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1033:20
+    #5 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #6 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #7 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #8 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #9 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #10 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #11 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #12 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #13 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 32 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6217175cb in AddValueToSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:189:21
+    #2 0x7ca62171a681 in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:372:12
+    #3 0x7ca62153d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #4 0x7ca621487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #5 0x7ca62147d486 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:831:27
+    #6 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #7 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #8 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #9 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #10 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #11 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #12 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #13 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #14 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #15 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6214e8c9b in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:300:7
+    #2 0x7ca6214e8c9b in AcquireAlignedMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:378:10
+    #3 0x7ca6210dc52c in AcquirePixelCacheNexus /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:264:29
+    #4 0x7ca6210dbbf1 in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:208:26
+    #5 0x7ca6210dd5d2 in ClonePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:514:28
+    #6 0x7ca62147e6ea in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:912:22
+    #7 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #8 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #9 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #10 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #11 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #12 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #13 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #14 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #15 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #16 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #17 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #18 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 16 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0d5b in posix_memalign (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8d5b) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca6214e8c9b in AcquireAlignedMemory_POSIX /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:300:7
+    #2 0x7ca6214e8c9b in AcquireAlignedMemory /home/kery-qi/yf/imagemagick/build/../MagickCore/memory.c:378:10
+    #3 0x7ca6210dc52c in AcquirePixelCacheNexus /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:264:29
+    #4 0x7ca6210dbbf1 in AcquirePixelCache /home/kery-qi/yf/imagemagick/build/../MagickCore/cache.c:208:26
+    #5 0x7ca62175c456 in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1033:20
+    #6 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #7 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #8 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #9 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #10 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #11 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #12 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+Indirect leak of 9 byte(s) in 1 object(s) allocated from:
+    #0 0x639791cc0273 in malloc (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0xc8273) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+    #1 0x7ca621782938 in ConstantString /home/kery-qi/yf/imagemagick/build/../MagickCore/string.c:692:26
+    #2 0x7ca62171a5fc in CloneSplayTree /home/kery-qi/yf/imagemagick/build/../MagickCore/splay-tree.c:372:43
+    #3 0x7ca62153d6c3 in CloneImageOptions /home/kery-qi/yf/imagemagick/build/../MagickCore/option.c:2378:27
+    #4 0x7ca621487494 in CloneImageInfo /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:1012:10
+    #5 0x7ca62147d486 in CloneImage /home/kery-qi/yf/imagemagick/build/../MagickCore/image.c:831:27
+    #6 0x7ca621d4a54e in ReadYUVImage /home/kery-qi/yf/imagemagick/build/../coders/yuv.c:208:18
+    #7 0x7ca6211c333a in ReadImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:736:15
+    #8 0x7ca62175c59a in ReadStream /home/kery-qi/yf/imagemagick/build/../MagickCore/stream.c:1051:9
+    #9 0x7ca6211c1fed in PingImage /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:315:9
+    #10 0x7ca6211c2609 in PingImages /home/kery-qi/yf/imagemagick/build/../MagickCore/constitute.c:416:10
+    #11 0x7ca62012733c in IdentifyImageCommand /home/kery-qi/yf/imagemagick/build/../MagickWand/identify.c:309:18
+    #12 0x7ca6201b4076 in MagickCommandGenesis /home/kery-qi/yf/imagemagick/build/../MagickWand/magick-cli.c:177:14
+    #13 0x639791d01003 in MagickMain /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:162:10
+    #14 0x639791d01003 in main /home/kery-qi/yf/imagemagick/build/../utilities/magick.c:193:10
+    #15 0x7ca61e82a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #16 0x7ca61e82a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #17 0x639791c25424 in _start (/home/kery-qi/yf/imagemagick/build/utilities/.libs/magick+0x2d424) (BuildId: a63db77944462911dfbfa9898cf680591778bdf1)
+
+SUMMARY: AddressSanitizer: 56396 byte(s) leaked in 23 allocation(s).

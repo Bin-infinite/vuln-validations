@@ -1,0 +1,7 @@
+Verdict: `confirmed`.
+
+The case was validated with `library-harness` mode. The PoC opens a crafted MP4 through libgpac and triggers UBSan in `gf_isom_release_segment` at `src/isomedia/isom_read.c:3473`.
+
+Final gate passed with `--require-zh-report`.
+
+`result.json`: `/tmp/gpac-latest-recheck-20260604/cases/case-045/result.json`

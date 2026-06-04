@@ -1,0 +1,9 @@
+Verdict: `confirmed`.
+
+The final gate passed with `--require-zh-report`. Machine-readable result is at:
+
+`/home/kery-qi/yf/gpac/row-validation-output/case-028/result.json`
+
+Reports written:
+`/home/kery-qi/yf/gpac/row-validation-output/case-028/reports/case.md`
+`/home/kery-qi/yf/gpac/row-validation-output/case-028/summary.zh.md`

@@ -1,0 +1,8 @@
+Verdict: `confirmed`.
+
+The sanitizer-built `MP4Box` executable reproduced a UBSan null pointer member access in `gf_media_split_svc` at `src/media_tools/isom_tools.c:1881`, reached through the real `:svcmode=split` import path. Final completion gate passed.
+
+Artifacts:
+- English report: `/tmp/gpac-latest-recheck-20260604/cases/case-024/reports/case.md`
+- Chinese summary: `/tmp/gpac-latest-recheck-20260604/cases/case-024/summary.zh.md`
+- Orchestrator result: `/tmp/gpac-latest-recheck-20260604/cases/case-024/result.json`

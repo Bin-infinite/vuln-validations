@@ -1,0 +1,10 @@
+{
+  "file": "libavfilter/vf_estdif.c",
+  "function": "deinterlace_slice",
+  "id": "case-012",
+  "runs": 5,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

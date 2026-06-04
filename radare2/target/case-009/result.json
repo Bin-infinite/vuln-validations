@@ -1,0 +1,29 @@
+{
+  "binary": "/home/kery-qi/yf/radare2/build",
+  "complete": true,
+  "file": "libr/util/format2.c",
+  "function": "r_print_format_hexpairs",
+  "harness": {
+    "harness_design_rationale": "the harness allocates an `RPrint`, supplies a fixed 16-byte buffer, and calls `r_print_format2(..., \"b[2147483647]X\", R_PRINT_JSON, NULL, NULL)`. JSON mode avoids massive hexpair text output while still exercising `r_print_format_hexpairs`; the leading `b` makes `i == 1`, so adding the `X` field's returned `INT_MAX` count overflows deterministically.",
+    "harness_evidence_role": "confirming evidence",
+    "harness_necessity": "the vulnerable helper is static and the executable command path is blocked by an older formatter preflight before the `r_print_format2` call; calling the exported library API is the smallest stable way to validate the row's `format2.c` code.",
+    "harness_used": "yes",
+    "related_library": "`/home/kery-qi/yf/radare2/build/libr/util/libr_util.so.6.0.0`",
+    "related_library_entrypoint": "`r_print_format2(RPrint *p, ut64 seek, const ut8 *buf, int len, const char *fmt, int mode, const char *setval, const char *field)`"
+  },
+  "id": "case-009",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/home/kery-qi/yf/radare2/row-validation-output/case-009",
+  "repo": "/home/kery-qi/yf/radare2",
+  "repo_commit": "a2bb4f058c410f9ef988f9ce13b37303b9d739e8",
+  "report": "/home/kery-qi/yf/radare2/row-validation-output/case-009/reports/case.md",
+  "result_json": "/home/kery-qi/yf/radare2/row-validation-output/case-009/result.json",
+  "run_count": 5,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Integer Overflow",
+  "warnings": [],
+  "zh_report": "/home/kery-qi/yf/radare2/row-validation-output/case-009/summary.zh.md"
+}

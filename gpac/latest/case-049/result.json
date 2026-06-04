@@ -1,0 +1,29 @@
+{
+  "binary": "/tmp/gpac-latest-wt/bin/gcc",
+  "complete": true,
+  "file": "src/scenegraph/vrml_js.c",
+  "function": "gf_sg_script_to_node_field",
+  "harness": {
+    "harness_design_rationale": "The harness creates a QuickJS context, constructs an `SFString` field whose `buffer` is non-null, passes a failing `JSValue` (`JS_EXCEPTION`) that makes `JS_ToCString` return `NULL`, and calls the target function. This reaches the unchecked `strcmp(sval, s->buffer)` path without unrelated scene loading state.",
+    "harness_evidence_role": "confirming evidence",
+    "harness_necessity": "The real `gpac` executable accepted crafted scene inputs but did not produce a sanitizer finding linked to `gf_sg_script_to_node_field`; the harness was needed to validate the library conversion routine directly.",
+    "harness_used": "yes",
+    "related_library": "`/tmp/gpac-latest-wt/bin/gcc/libgpac_static.a` and source file `src/scenegraph/vrml_js.c`",
+    "related_library_entrypoint": "`gf_sg_script_to_node_field(JSContext *, JSValue, GF_FieldInfo *, GF_Node *, GF_JSField *)`"
+  },
+  "id": "case-049",
+  "issues": [],
+  "mode": "library-harness",
+  "ok": true,
+  "out": "/tmp/gpac-latest-recheck-20260604/cases/case-049",
+  "repo": "/tmp/gpac-latest-wt",
+  "repo_commit": "1d334557b18021a3aef3d17e1e72a0808d3e4e46",
+  "report": "/tmp/gpac-latest-recheck-20260604/cases/case-049/reports/case.md",
+  "result_json": "/tmp/gpac-latest-recheck-20260604/cases/case-049/result.json",
+  "run_count": 23,
+  "sanitizer_detected": true,
+  "status": "confirmed",
+  "type": "Null Pointer Dereference",
+  "warnings": [],
+  "zh_report": "/tmp/gpac-latest-recheck-20260604/cases/case-049/summary.zh.md"
+}

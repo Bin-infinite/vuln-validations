@@ -1,0 +1,10 @@
+{
+  "case_id": "case-018",
+  "row": {
+    "file": "libr/core/disasm.c",
+    "function": "r_core_disasm_pde",
+    "id": "case-018",
+    "type": "Use After Free"
+  },
+  "row_number": 18
+}

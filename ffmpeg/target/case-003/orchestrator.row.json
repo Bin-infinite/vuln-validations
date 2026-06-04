@@ -1,0 +1,10 @@
+{
+  "case_id": "case-003",
+  "row": {
+    "file": "libavformat/hlsenc.c",
+    "function": "parse_playlist",
+    "id": "case-003",
+    "type": "Integer Overflow"
+  },
+  "row_number": 3
+}

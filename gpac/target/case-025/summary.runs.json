@@ -1,0 +1,11 @@
+{
+  "file": "src/isomedia/track.c",
+  "function": "MergeTrack",
+  "id": "case-025",
+  "runs": 5,
+  "sanitizers_detected": [
+    "ASan",
+    "LSan"
+  ],
+  "type": "Memory Leak"
+}

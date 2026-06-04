@@ -1,0 +1,10 @@
+{
+  "file": "libavfilter/vf_w3fdif.c",
+  "function": "config_input",
+  "id": "case-020",
+  "runs": 4,
+  "sanitizers_detected": [
+    "UBSan"
+  ],
+  "type": "Integer Overflow"
+}

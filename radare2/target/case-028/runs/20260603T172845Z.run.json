@@ -1,0 +1,31 @@
+{
+  "artifact_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-028/artifacts",
+  "classification": {
+    "findings": [],
+    "sanitizer_detected": false,
+    "sanitizers": []
+  },
+  "command": [
+    "/home/kery-qi/yf/radare2/row-validation-output/case-028/pocs/r_str_replace_int_overflow_harness"
+  ],
+  "cwd": "/home/kery-qi/yf/radare2/row-validation-output/case-028",
+  "duration_seconds": 1.09759,
+  "env": {
+    "ASAN_OPTIONS": "abort_on_error=1:symbolize=1:detect_leaks=0:allocator_may_return_null=1",
+    "LSAN_OPTIONS": "detect_leaks=0",
+    "MSAN_OPTIONS": "halt_on_error=1:symbolize=1",
+    "TSAN_OPTIONS": "halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "exit_code": -6,
+  "finished_utc": "2026-06-03T17:28:46.391122+00:00",
+  "id": "case-028",
+  "input_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-028/inputs",
+  "output_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-028",
+  "poc_dir": "/home/kery-qi/yf/radare2/row-validation-output/case-028/pocs",
+  "started_utc": "2026-06-03T17:28:45.293532+00:00",
+  "stderr": "/home/kery-qi/yf/radare2/row-validation-output/case-028/runs/20260603T172845Z.stderr.txt",
+  "stdout": "/home/kery-qi/yf/radare2/row-validation-output/case-028/runs/20260603T172845Z.stdout.txt",
+  "timed_out": false,
+  "timeout_seconds": 10.0
+}
